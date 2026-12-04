@@ -130,7 +130,8 @@ async function reset() {
 
       <template v-else>
         <div class="relative overflow-hidden rounded-3xl bg-haven-blue text-haven-white shadow-xl p-6 member-card">
-          <!-- Moving sheen: a live card moves, a screenshot doesn't. -->
+          <!-- Moving sheen: a live card moves, a screenshot doesn't. It sweeps back
+               and forth, so there's no jump when the loop restarts. -->
           <div class="member-card__sheen" aria-hidden="true"></div>
 
           <div class="relative flex items-start justify-between gap-4">
@@ -186,7 +187,7 @@ async function reset() {
   position: absolute;
   inset: -50%;
   background: linear-gradient(115deg, transparent 40%, rgba(255, 191, 56, 0.18) 50%, transparent 60%);
-  animation: sheen 4s linear infinite;
+  animation: sheen 4s ease-in-out infinite alternate;
 }
 
 @keyframes sheen {
