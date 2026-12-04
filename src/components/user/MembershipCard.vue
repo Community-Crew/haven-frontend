@@ -102,9 +102,13 @@ const summaryClass = 'px-3 py-3 font-bold text-haven-blue dark:text-haven-white 
       </h3>
     </div>
 
-    <p v-if="statusKey" class="px-6 py-4 text-xs md:text-sm font-medium text-haven-blue/80 dark:text-white/80">
-      {{ $t(`profile.membership.status.${statusKey}`) }}
-    </p>
+    <div v-if="statusKey" class="px-6 py-4 text-xs md:text-sm font-medium text-haven-blue/80 dark:text-white/80">
+      <p>{{ $t(`profile.membership.status.${statusKey}`) }}</p>
+      <router-link v-if="membership?.status === 'active' && membership?.member_number" :to="{name: 'user.member-card'}"
+                   class="inline-block mt-3 px-4 py-2 rounded-xl bg-haven-blue text-haven-white dark:bg-haven-white dark:text-haven-blue font-black">
+        {{ $t('member_card.show') }}
+      </router-link>
+    </div>
 
     <form v-else-if="isOpen" class="px-6 py-4 space-y-4 text-xs md:text-sm" @submit.prevent="apply">
       <p class="font-medium text-haven-blue/80 dark:text-white/80">

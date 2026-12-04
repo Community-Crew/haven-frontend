@@ -1,4 +1,5 @@
 import type {RouteRecordRaw} from "vue-router";
+import {useProfileStore} from "@/stores/profile.ts";
 
 export const userRoutes: Array<RouteRecordRaw> = [
     {
@@ -8,6 +9,21 @@ export const userRoutes: Array<RouteRecordRaw> = [
                 path: 'profile',
                 name: 'user.profile',
                 component: () => import('@/views/dashboard/user/ProfileView.vue')
+            },
+            {
+                // Beneficiaries and ereleden who moved out are members too,
+                // see the former-resident rule in the router guard.
+                path: 'member-card',
+                name: 'user.member-card',
+                component: () => import('@/views/dashboard/user/MemberCardView.vue')
+            },
+            {
+                path: 'member-card/scan',
+                name: 'user.member-card.scan',
+                component: () => import('@/views/dashboard/user/MemberCardScanView.vue'),
+                // The API refuses anyone else too; this just keeps them off
+                // a camera page that can't do anything for them.
+                beforeEnter: () => useProfileStore().profile?.can_check_member_cards ? true : {name: 'user.profile'},
             },
             {
                 path: 'activate',

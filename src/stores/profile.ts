@@ -11,12 +11,14 @@ interface UserProfile {
     birth_date: string | null
     membership: {
         status: string
+        member_number: number | null
         identity_verified: boolean
         documents_accepted: boolean
         is_beneficiary: boolean
         is_honorary: boolean
     } | null
     is_former_resident: boolean
+    can_check_member_cards?: boolean
     postal_address: PostalAddress | null
     anonymizes_at: string | null
     is_activated: boolean

@@ -118,6 +118,11 @@ async function handleLogout() {
         <div class="min-w-0 md:col-span-2 md:col-start-2 md:row-span-2 md:row-start-1 space-y-6">
           <ContactDetailsCard/>
           <MembershipCard/>
+          <router-link v-if="userProfile?.can_check_member_cards" :to="{name: 'user.member-card.scan'}"
+                       class="flex items-center justify-between gap-4 px-6 py-4 rounded-2xl bg-haven-yellow text-haven-blue font-black text-sm shadow-sm">
+            <span>{{ $t('member_card.scan.open') }}</span>
+            <span aria-hidden="true">→</span>
+          </router-link>
 
           <div class="bg-white/40 dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm overflow-hidden">
             <div class="px-6 py-4 border-b border-gray-100 dark:border-white/10 bg-white/60 dark:bg-white/5">

@@ -32,7 +32,7 @@
 		</dict>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>Used to take a photo when checking in or out of a room reservation.</string>
+	<string>Used to take a photo when checking in or out of a room reservation, and to scan member cards.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

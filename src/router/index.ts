@@ -76,9 +76,9 @@ router.beforeEach(async (to) => {
         return {name: 'home.index'};
     }
 
-    // Former residents keep only their profile, to stay on as a beneficiary.
+    // Former residents keep only their profile (and member card), to stay on as a beneficiary.
     if (!profileStore.isActivated && profileStore.isFormerResident && !bypassActivationCheck) {
-        return to.name === 'user.profile' ? true : {name: 'user.profile'};
+        return to.name === 'user.profile' || to.name === 'user.member-card' ? true : {name: 'user.profile'};
     }
 
     if (!profileStore.isActivated && !bypassActivationCheck) {
