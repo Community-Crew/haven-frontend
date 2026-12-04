@@ -310,6 +310,34 @@
     "reset": "Lost phone? Reset card",
     "reset_confirm": "Reset your card? Codes from your old phone or wallet stop working.",
     "reset_failed": "Could not reset your card. Try again later.",
-    "show": "Show member card"
+    "show": "Show member card",
+    "scan": {
+      "open": "Scan member cards",
+      "title": "Scan member cards",
+      "subtitle": "Point the camera at someone's member card.",
+      "count": "{count} scanned",
+      "starting": "Starting camera…",
+      "checking": "Checking…",
+      "camera_denied": "Camera access was refused. Allow it in your phone's settings, or type the code below.",
+      "camera_unavailable": "The camera couldn't be started. Type the code below instead.",
+      "retry": "Try again",
+      "valid": "Valid member",
+      "valid_repeat": "Scanned before",
+      "expired": "Code expired",
+      "inactive": "Not an active member",
+      "invalid": "Not a member card",
+      "offline": "No connection",
+      "valid_hint": "Next scan in a moment.",
+      "repeat_hint": "This exact code was already scanned. Fine at a second door; here, ask to see the card live.",
+      "expired_hint": "Probably a screenshot. Ask them to open the card in the app.",
+      "inactive_hint": "Their membership is suspended or has ended.",
+      "invalid_hint": "This QR code isn't a Haven member card.",
+      "offline_hint": "The card couldn't be checked. Check your connection and scan again.",
+      "can_vote": "Can vote at the ALV",
+      "cannot_vote": "No voting rights",
+      "tap_next": "Tap to scan the next",
+      "manual_placeholder": "Or type the code: HAVEN1:…",
+      "check": "Check"
+    }
   }
 }

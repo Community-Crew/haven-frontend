@@ -19,6 +19,19 @@ export interface MemberCard {
     wallets?: { google: boolean; apple: boolean };
 }
 
+export interface MemberCardCheck {
+    result: 'valid' | 'invalid' | 'expired' | 'inactive';
+    message: string;
+    repeat: boolean;
+    member: {
+        member_number: number;
+        name: string;
+        member_type: string | null;
+        has_voting_rights: boolean;
+        status: string;
+    } | null;
+}
+
 // Kept on the device so the card still works without a connection, e.g. in
 // a basement or at a busy event. Cleared on logout.
 const STORAGE_KEY = 'member_card'
@@ -54,6 +67,12 @@ export const memberCardService = {
     reset: async (): Promise<MemberCard> => {
         const response = await privateApi.post('/user/member-card/reset')
         await Preferences.set({key: STORAGE_KEY, value: JSON.stringify(response.data.data)})
+
+        return response.data.data
+    },
+
+    check: async (code: string): Promise<MemberCardCheck> => {
+        const response = await privateApi.post('/member-card/check', {code})
 
         return response.data.data
     },

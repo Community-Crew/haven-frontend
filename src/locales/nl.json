@@ -310,6 +310,34 @@
     "reset": "Telefoon kwijt? Pas resetten",
     "reset_confirm": "Je pas resetten? Codes van je oude telefoon of wallet werken dan niet meer.",
     "reset_failed": "Je pas kon niet worden gereset. Probeer het later opnieuw.",
-    "show": "Ledenpas tonen"
+    "show": "Ledenpas tonen",
+    "scan": {
+      "open": "Ledenpassen scannen",
+      "title": "Ledenpassen scannen",
+      "subtitle": "Richt de camera op iemands ledenpas.",
+      "count": "{count} gescand",
+      "starting": "Camera starten…",
+      "checking": "Controleren…",
+      "camera_denied": "Toegang tot de camera is geweigerd. Sta het toe in de instellingen van je telefoon, of typ de code hieronder.",
+      "camera_unavailable": "De camera kon niet starten. Typ de code hieronder.",
+      "retry": "Opnieuw proberen",
+      "valid": "Geldig lid",
+      "valid_repeat": "Al gescand",
+      "expired": "Code verlopen",
+      "inactive": "Geen actief lid",
+      "invalid": "Geen ledenpas",
+      "offline": "Geen verbinding",
+      "valid_hint": "Zo meteen de volgende.",
+      "repeat_hint": "Precies deze code is al gescand. Prima bij een tweede deur; vraag hier om de pas live te laten zien.",
+      "expired_hint": "Waarschijnlijk een screenshot. Vraag of ze de pas in de app openen.",
+      "inactive_hint": "Het lidmaatschap is geschorst of beëindigd.",
+      "invalid_hint": "Deze QR-code is geen Haven-ledenpas.",
+      "offline_hint": "De pas kon niet worden gecontroleerd. Controleer je verbinding en scan opnieuw.",
+      "can_vote": "Stemrecht op de ALV",
+      "cannot_vote": "Geen stemrecht",
+      "tap_next": "Tik voor de volgende",
+      "manual_placeholder": "Of typ de code: HAVEN1:…",
+      "check": "Controleren"
+    }
   }
 }

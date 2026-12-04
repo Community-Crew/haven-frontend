@@ -18,6 +18,7 @@ interface UserProfile {
         is_honorary: boolean
     } | null
     is_former_resident: boolean
+    can_check_member_cards?: boolean
     postal_address: PostalAddress | null
     anonymizes_at: string | null
     is_activated: boolean

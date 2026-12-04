@@ -7,9 +7,11 @@ import AppLayout from '@/layouts/AppLayout.vue'
 import {memberCardService, type MemberCard} from '@/services/memberCardService'
 import {totp} from '@/utils/totp'
 import {openLink} from '@/utils/openLink'
+import {useProfileStore} from '@/stores/profile'
 
 const router = useRouter()
 const {t} = useI18n()
+const canScan = computed(() => !!useProfileStore().profile?.can_check_member_cards)
 
 const card = ref<MemberCard | null>(null)
 const isLoaded = ref(false)
@@ -101,13 +103,19 @@ async function reset() {
 <template>
   <AppLayout>
     <div class="max-w-md mx-auto space-y-6">
-      <div>
-        <h2 class="text-2xl font-black text-haven-blue dark:text-haven-white md:text-3xl">
-          {{ $t('member_card.title') }}
-        </h2>
-        <p class="text-xs md:text-sm text-haven-blue/70 dark:text-haven-white/70 font-medium">
-          {{ $t('member_card.subtitle') }}
-        </p>
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-haven-blue dark:text-haven-white md:text-3xl">
+            {{ $t('member_card.title') }}
+          </h2>
+          <p class="text-xs md:text-sm text-haven-blue/70 dark:text-haven-white/70 font-medium">
+            {{ $t('member_card.subtitle') }}
+          </p>
+        </div>
+        <router-link v-if="canScan" :to="{name: 'user.member-card.scan'}"
+                     class="shrink-0 px-3 py-2 rounded-xl bg-haven-yellow text-haven-blue text-xs font-black">
+          {{ $t('member_card.scan.open') }}
+        </router-link>
       </div>
 
       <p v-if="!isLoaded" class="text-sm text-haven-blue/70 dark:text-white/70">{{ $t('member_card.loading') }}</p>

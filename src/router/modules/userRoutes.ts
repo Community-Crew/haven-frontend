@@ -1,4 +1,5 @@
 import type {RouteRecordRaw} from "vue-router";
+import {useProfileStore} from "@/stores/profile.ts";
 
 export const userRoutes: Array<RouteRecordRaw> = [
     {
@@ -15,6 +16,14 @@ export const userRoutes: Array<RouteRecordRaw> = [
                 path: 'member-card',
                 name: 'user.member-card',
                 component: () => import('@/views/dashboard/user/MemberCardView.vue')
+            },
+            {
+                path: 'member-card/scan',
+                name: 'user.member-card.scan',
+                component: () => import('@/views/dashboard/user/MemberCardScanView.vue'),
+                // The API refuses anyone else too; this just keeps them off
+                // a camera page that can't do anything for them.
+                beforeEnter: () => useProfileStore().profile?.can_check_member_cards ? true : {name: 'user.profile'},
             },
             {
                 path: 'activate',
