@@ -255,6 +255,7 @@ export const logout = async (): Promise<void> => {
     const profileStore = useProfileStore();
     profileStore.clearProfile();
     await clearTokens();
+    await Preferences.remove({key: 'member_card'});
 
     if (Capacitor.isNativePlatform()) {
         // keycloak.logout() routes through the same auto-detected 'cordova'

@@ -291,5 +291,25 @@
     "no_results": "No questions match your search.",
     "load_failed": "The FAQ couldn't be loaded. Please try again later.",
     "empty": "There are no questions yet."
+  },
+  "member_card": {
+    "title": "Member card",
+    "subtitle": "Show this at the door. The code changes every 30 seconds, so a screenshot won't work.",
+    "loading": "Loading your card…",
+    "no_card": "You'll get a member card once the board has approved your membership.",
+    "load_failed": "Could not load your member card. Check your connection and try again.",
+    "to_profile": "Go to your profile",
+    "member": "Member",
+    "since": "member since {date}",
+    "qr_alt": "Member card QR code",
+    "refreshes": "new code in {seconds}s",
+    "voting": "You can vote at the general meeting (ALV).",
+    "no_voting": "Your membership type has no voting rights at the general meeting.",
+    "add_google_wallet": "Add to Google Wallet",
+    "wallet_failed": "Could not add the card to Google Wallet. Try again later.",
+    "reset": "Lost phone? Reset card",
+    "reset_confirm": "Reset your card? Codes from your old phone or wallet stop working.",
+    "reset_failed": "Could not reset your card. Try again later.",
+    "show": "Show member card"
   }
 }

@@ -10,6 +10,13 @@ export const userRoutes: Array<RouteRecordRaw> = [
                 component: () => import('@/views/dashboard/user/ProfileView.vue')
             },
             {
+                // Beneficiaries and ereleden who moved out are members too,
+                // see the former-resident rule in the router guard.
+                path: 'member-card',
+                name: 'user.member-card',
+                component: () => import('@/views/dashboard/user/MemberCardView.vue')
+            },
+            {
                 path: 'activate',
                 name: 'user.activate',
                 component: () => import('@/views/dashboard/user/ActivateView.vue'),

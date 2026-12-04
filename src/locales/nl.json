@@ -291,5 +291,25 @@
     "no_results": "Geen vragen gevonden.",
     "load_failed": "De veelgestelde vragen konden niet geladen worden. Probeer het later opnieuw.",
     "empty": "Er zijn nog geen vragen."
+  },
+  "member_card": {
+    "title": "Ledenpas",
+    "subtitle": "Laat deze zien bij de deur. De code verandert elke 30 seconden, dus een screenshot werkt niet.",
+    "loading": "Je pas wordt geladen…",
+    "no_card": "Je krijgt een ledenpas zodra het bestuur je lidmaatschap heeft goedgekeurd.",
+    "load_failed": "Je ledenpas kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
+    "to_profile": "Naar je profiel",
+    "member": "Lid",
+    "since": "lid sinds {date}",
+    "qr_alt": "QR-code van je ledenpas",
+    "refreshes": "nieuwe code over {seconds}s",
+    "voting": "Je hebt stemrecht op de algemene ledenvergadering (ALV).",
+    "no_voting": "Jouw soort lidmaatschap heeft geen stemrecht op de ALV.",
+    "add_google_wallet": "Toevoegen aan Google Wallet",
+    "wallet_failed": "De pas kon niet aan Google Wallet worden toegevoegd. Probeer het later opnieuw.",
+    "reset": "Telefoon kwijt? Pas resetten",
+    "reset_confirm": "Je pas resetten? Codes van je oude telefoon of wallet werken dan niet meer.",
+    "reset_failed": "Je pas kon niet worden gereset. Probeer het later opnieuw.",
+    "show": "Ledenpas tonen"
   }
 }
