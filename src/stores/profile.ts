@@ -102,6 +102,10 @@ export const useProfileStore = defineStore('profile', {
             this.profile = await userService.updateContactDetails(details)
         },
 
+        async deleteAccount() {
+            this.profile = await userService.deleteAccount()
+        },
+
         async applyForMembership(application: MembershipApplication) {
             this.profile = await userService.applyForMembership(application)
         },

@@ -5,6 +5,7 @@ import {logout} from '@/services/keycloak'
 import AppLayout from "@/layouts/AppLayout.vue"
 import ContactDetailsCard from "@/components/user/ContactDetailsCard.vue"
 import MembershipCard from "@/components/user/MembershipCard.vue"
+import DeleteAccountCard from "@/components/user/DeleteAccountCard.vue"
 import type {Locale, Theme, UserSettings} from '@/types/userSettings.ts'
 
 const profileStore = useProfileStore()
@@ -175,6 +176,8 @@ async function handleLogout() {
               {{ $t('profile.settings.save_failed') }}
             </p>
           </div>
+
+          <DeleteAccountCard/>
 
         </div>
 
