@@ -245,6 +245,32 @@
       "cancel": "Annuleren",
       "failed": "Verwijderen is niet gelukt. Probeer het later opnieuw.",
       "done": "Je account is gesloten. Op {date} verwijderen we je gegevens definitief. Je krijgt hierover een mail."
+    },
+    "sublet": {
+      "title": "Onderverhuur",
+      "intro": "Verhuur je je kamer tijdelijk onder? Vul de periode in. Je krijgt een code voor je subletter, waarmee die een eigen account voor jouw kamer activeert. Met het aanmaken van de code geef je toestemming.",
+      "starts_on": "Eerste dag",
+      "ends_on": "Laatste dag",
+      "pause_notice": "Zodra je subletter de code gebruikt, is je eigen account vanaf de eerste dag gepauzeerd: je kunt dan niet reserveren. Na de laatste dag stopt de onderverhuur vanzelf en kun je weer alles.",
+      "create": "Code aanmaken",
+      "code_explainer": "Geef deze code aan je subletter. Die maakt een account aan in de app en vult de code in op het activatiescherm. De code werkt één keer.",
+      "share": "Code delen",
+      "copied": "Gekopieerd",
+      "share_text": "Je sublet-code voor Haven: {code}. Maak een account aan in de Haven-app en vul deze code in bij het activeren.",
+      "waiting": "Onderverhuur van {from} t/m {until}. Je subletter heeft de code nog niet gebruikt.",
+      "claimed": "{name} huurt je kamer onder van {from} t/m {until}. Vanaf {from} is je account gepauzeerd.",
+      "running": "{name} huurt je kamer onder t/m {until}. Tot die tijd is je account gepauzeerd: je kunt niet reserveren.",
+      "subletter_upcoming": "Je huurt deze kamer onder van {from} t/m {until}. Vanaf {from} kun je de app helemaal gebruiken.",
+      "subletter_running": "Je huurt deze kamer onder t/m {until}. Daarna stopt je toegang en krijg je een mail.",
+      "end": "Onderverhuur beëindigen",
+      "end_confirm": "Weet je het zeker? {name} verliest dan meteen de toegang en jij kunt de app weer helemaal gebruiken.",
+      "end_now": "Nu beëindigen",
+      "cancel_code": "Code intrekken",
+      "cancel_confirm": "De code werkt daarna niet meer.",
+      "keep": "Niet beëindigen",
+      "invalid_start": "De eerste dag kan niet in het verleden liggen.",
+      "invalid_end": "De laatste dag moet na de eerste dag liggen.",
+      "failed": "Dat is niet gelukt. Probeer het later opnieuw."
     }
   },
   "public_wip": {

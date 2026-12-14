@@ -64,6 +64,15 @@ privateApi.interceptors.response.use(
                 if (router.currentRoute.value.name !== 'user.privacy-policy-accept') {
                     router.push({name: 'user.privacy-policy-accept'});
                 }
+            } else if (errorData?.errors === 'ACCOUNT_PAUSED_FOR_SUBLET' || errorData?.errors === 'SUBLET_NOT_STARTED') {
+                // Their unit is sublet (or their sublet hasn't started): the
+                // sublet card on the profile says why and until when.
+                const profileStore = useProfileStore();
+                profileStore.fetchProfile();
+
+                if (router.currentRoute.value.name !== 'user.profile') {
+                    router.push({name: 'user.profile'});
+                }
             } else {
                 console.error('Permission Denied: You do not have the required role or access right for this.');
             }
