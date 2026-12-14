@@ -235,6 +235,16 @@
       "theme_light": "Licht",
       "theme_dark": "Donker",
       "save_failed": "Je instellingen konden niet worden opgeslagen. Probeer het opnieuw."
+    },
+    "delete_account": {
+      "title": "Account verwijderen",
+      "description": "Je account wordt meteen gesloten: je kunt de app niet meer gebruiken en een lidmaatschap of sublet stopt. Na 30 dagen verwijderen we je account en persoonsgegevens definitief; tot die tijd kun je de bevestigingsmail beantwoorden als het een vergissing was.",
+      "start": "Account verwijderen",
+      "confirm_check": "Ik begrijp dat mijn account wordt gesloten en mijn gegevens daarna worden verwijderd.",
+      "confirm": "Definitief verwijderen",
+      "cancel": "Annuleren",
+      "failed": "Verwijderen is niet gelukt. Probeer het later opnieuw.",
+      "done": "Je account is gesloten. Op {date} verwijderen we je gegevens definitief. Je krijgt hierover een mail."
     }
   },
   "public_wip": {

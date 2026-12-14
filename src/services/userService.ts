@@ -34,6 +34,14 @@ export const userService = {
         return response.data?.data || response.data;
     },
 
+    // Closes the account now; the data is removed on the returned
+    // profile's anonymizes_at. The backend requires confirm: true.
+    deleteAccount: async () => {
+        const response = await privateApi.delete('/user', {data: {confirm: true}});
+
+        return response.data?.data || response.data;
+    },
+
     activateAccount: async (code: string, phone: string) => {
         const response = await privateApi.post('/user/activate', {code, phone});
 

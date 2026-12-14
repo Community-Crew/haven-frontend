@@ -235,6 +235,16 @@
       "theme_light": "Light",
       "theme_dark": "Dark",
       "save_failed": "Could not save your settings. Please try again."
+    },
+    "delete_account": {
+      "title": "Delete account",
+      "description": "Your account is closed straight away: you can no longer use the app, and any membership or sublet ends. After 30 days we permanently remove your account and personal data; until then you can reply to the confirmation email if it was a mistake.",
+      "start": "Delete account",
+      "confirm_check": "I understand my account will be closed and my data removed afterwards.",
+      "confirm": "Delete permanently",
+      "cancel": "Cancel",
+      "failed": "Deleting didn't work. Please try again later.",
+      "done": "Your account is closed. On {date} we permanently remove your data. You'll get an email about it."
     }
   },
   "public_wip": {
