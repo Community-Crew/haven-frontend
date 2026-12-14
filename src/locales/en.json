@@ -245,6 +245,32 @@
       "cancel": "Cancel",
       "failed": "Deleting didn't work. Please try again later.",
       "done": "Your account is closed. On {date} we permanently remove your data. You'll get an email about it."
+    },
+    "sublet": {
+      "title": "Subletting",
+      "intro": "Subletting your room for a while? Enter the period. You get a code for your subletter, who uses it to activate their own account for your room. Creating the code is your permission.",
+      "starts_on": "First day",
+      "ends_on": "Last day",
+      "pause_notice": "Once your subletter uses the code, your own account is paused from the first day: you can't make reservations. After the last day the sublet ends by itself and you can use everything again.",
+      "create": "Create code",
+      "code_explainer": "Give this code to your subletter. They create an account in the app and enter the code on the activation screen. The code works once.",
+      "share": "Share code",
+      "copied": "Copied",
+      "share_text": "Your Haven sublet code: {code}. Create an account in the Haven app and enter this code when activating.",
+      "waiting": "Sublet from {from} to {until}. Your subletter hasn't used the code yet.",
+      "claimed": "{name} sublets your room from {from} to {until}. Your account is paused from {from}.",
+      "running": "{name} sublets your room until {until}. Until then your account is paused: you can't make reservations.",
+      "subletter_upcoming": "You sublet this room from {from} to {until}. From {from} you can use the whole app.",
+      "subletter_running": "You sublet this room until {until}. After that your access ends and you'll get an email.",
+      "end": "End sublet",
+      "end_confirm": "Are you sure? {name} loses access straight away and you can use the whole app again.",
+      "end_now": "End now",
+      "cancel_code": "Withdraw code",
+      "cancel_confirm": "The code won't work anymore.",
+      "keep": "Don't end",
+      "invalid_start": "The first day can't be in the past.",
+      "invalid_end": "The last day must be after the first day.",
+      "failed": "That didn't work. Please try again later."
     }
   },
   "public_wip": {

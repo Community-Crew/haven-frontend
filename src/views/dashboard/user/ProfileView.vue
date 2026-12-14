@@ -6,6 +6,7 @@ import AppLayout from "@/layouts/AppLayout.vue"
 import ContactDetailsCard from "@/components/user/ContactDetailsCard.vue"
 import MembershipCard from "@/components/user/MembershipCard.vue"
 import DeleteAccountCard from "@/components/user/DeleteAccountCard.vue"
+import SubletCard from "@/components/user/SubletCard.vue"
 import type {Locale, Theme, UserSettings} from '@/types/userSettings.ts'
 
 const profileStore = useProfileStore()
@@ -118,6 +119,7 @@ async function handleLogout() {
 
         <div class="min-w-0 md:col-span-2 md:col-start-2 md:row-span-2 md:row-start-1 space-y-6">
           <ContactDetailsCard/>
+          <SubletCard/>
           <MembershipCard/>
           <router-link v-if="userProfile?.can_check_member_cards" :to="{name: 'user.member-card.scan'}"
                        class="flex items-center justify-between gap-4 px-6 py-4 rounded-2xl bg-haven-yellow text-haven-blue font-black text-sm shadow-sm">

@@ -34,6 +34,19 @@ export const userService = {
         return response.data?.data || response.data;
     },
 
+    // Gives the resident a one-time code for their subletter; creating it
+    // is the resident's OK.
+    createSublet: async (startsOn: string, endsOn: string) => {
+        const response = await privateApi.post('/user/sublet', {starts_on: startsOn, ends_on: endsOn});
+
+        return response.data?.data || response.data;
+    },
+
+    // Ends the sublet now, or cancels an unused code.
+    endSublet: async () => {
+        await privateApi.delete('/user/sublet');
+    },
+
     // Closes the account now; the data is removed on the returned
     // profile's anonymizes_at. The backend requires confirm: true.
     deleteAccount: async () => {

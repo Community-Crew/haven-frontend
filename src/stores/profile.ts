@@ -2,6 +2,7 @@ import {defineStore} from 'pinia'
 import {userService, type MembershipApplication, type PostalAddress} from '@/services/userService'
 import {applyLocale, applyTheme} from '@/utils/preferences.ts'
 import type {UserSettings} from '@/types/userSettings.ts'
+import type {Sublet} from '@/types/sublet.ts'
 
 interface UserProfile {
     id: number
@@ -34,6 +35,11 @@ interface UserProfile {
         subunit: string | null
     } | null
     settings: UserSettings
+    // Open sublet they're the resident or subletter of.
+    sublet: Sublet | null
+    // Their unit is sublet right now: reservations etc. are blocked until
+    // this date (inclusive).
+    paused_until: string | null
 }
 
 const applySettings = (settings: UserSettings) => {
@@ -100,6 +106,17 @@ export const useProfileStore = defineStore('profile', {
 
         async updateContactDetails(details: { phone?: string; birth_date?: string; postal_address?: PostalAddress }) {
             this.profile = await userService.updateContactDetails(details)
+        },
+
+        // Both change sublet and paused_until, so the profile is re-read.
+        async createSublet(startsOn: string, endsOn: string) {
+            await userService.createSublet(startsOn, endsOn)
+            await this.fetchProfile()
+        },
+
+        async endSublet() {
+            await userService.endSublet()
+            await this.fetchProfile()
         },
 
         async deleteAccount() {
