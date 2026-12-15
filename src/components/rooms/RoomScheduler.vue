@@ -6,6 +6,8 @@ import { isProofOfWorkError, useProofOfWork } from '@/composables/useProofOfWork
 import { isRoomRulesError, roomService } from "@/services/roomService.ts"
 import RoomRulesCheckbox from '@/components/rooms/RoomRulesCheckbox.vue'
 import RoomRulesPopup from '@/components/rooms/RoomRulesPopup.vue'
+import PhoneInput from '@/components/user/PhoneInput.vue'
+import { useProfileStore } from '@/stores/profile'
 import type { Reservation } from '@/types/reservations'
 import type { RoomRules } from '@/types/room'
 import {
@@ -59,6 +61,32 @@ const shareName = ref<boolean>(true)
 const roomRules = ref<RoomRules | null>(null)
 const rulesAccepted = ref(false)
 const needsRulesAcceptance = computed(() => !!roomRules.value?.rules_hash && !rulesAccepted.value)
+
+// Reserving needs a real phone number (StoreReservationRequest). Asked for
+// here instead of sending the resident off to their profile. The backend
+// also rejects a stored number that turned out not to be real
+// (`phone_required`), which opens the same form.
+const profileStore = useProfileStore()
+const phoneRejected = ref(false)
+const needsPhone = computed(() => phoneRejected.value || (!!profileStore.profile && !profileStore.profile.phone))
+const phoneInput = ref('')
+const phoneSaving = ref(false)
+const phoneError = ref<string | null>(null)
+
+const savePhone = async () => {
+  phoneSaving.value = true
+  phoneError.value = null
+  try {
+    await profileStore.updateContactDetails({ phone: phoneInput.value })
+    phoneRejected.value = false
+  } catch (err: any) {
+    phoneError.value = err.response?.data?.errors?.phone
+        ? t('profile.contact.invalid_phone')
+        : t('profile.contact.save_failed')
+  } finally {
+    phoneSaving.value = false
+  }
+}
 
 // A failed load isn't fatal: the API refuses the booking if the room does
 // have rules, and handleBookingSubmit then loads them again.
@@ -351,7 +379,7 @@ const computedTimeBounds = computed(() => {
 })
 
 const handleBookingSubmit = async () => {
-  if (!computedTimeBounds.value || !reservationName.value.trim() || needsRulesAcceptance.value) return
+  if (!computedTimeBounds.value || !reservationName.value.trim() || needsRulesAcceptance.value || needsPhone.value) return
 
   try {
     isSubmitting.value = true
@@ -389,6 +417,9 @@ const handleBookingSubmit = async () => {
     if (isRoomRulesError(err)) {
       await loadRoomRules()
       feedbackMessage.value = t('room_rules.changed')
+    } else if (err.response?.data?.errors?.phone) {
+      phoneRejected.value = true
+      feedbackMessage.value = t('room_scheduler.phone_required')
     } else {
       feedbackMessage.value = err.response?.data?.message || t('room_scheduler.error_fallback')
     }
@@ -517,6 +548,32 @@ const handleBookingSubmit = async () => {
         </div>
       </div>
 
+      <form
+          v-if="needsPhone"
+          class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2 text-xs dark:bg-amber-500/10 dark:border-amber-500/30"
+          @submit.prevent="savePhone"
+      >
+        <label for="scheduler-phone" class="block font-bold text-haven-blue dark:text-slate-100">
+          {{ $t('room_scheduler.phone_required') }}
+        </label>
+        <p class="text-slate-500 dark:text-slate-400 font-medium">{{ $t('room_scheduler.phone_required_description') }}</p>
+        <PhoneInput
+            id="scheduler-phone"
+            v-model="phoneInput"
+            required
+            :disabled="phoneSaving"
+            input-class="w-full border-2 border-haven-blue rounded-xl px-3 py-2 text-base md:text-xs font-bold bg-white focus:outline-none dark:bg-white/10 dark:border-white/10 dark:text-white"
+        />
+        <p v-if="phoneError" class="font-bold text-haven-red">{{ phoneError }}</p>
+        <button
+            type="submit"
+            :disabled="phoneSaving || !phoneInput"
+            class="px-4 py-2 rounded-xl bg-haven-blue text-white dark:bg-haven-yellow dark:text-haven-blue font-black uppercase tracking-wider disabled:opacity-40 cursor-pointer"
+        >
+          {{ $t('profile.contact.save') }}
+        </button>
+      </form>
+
       <template v-if="roomRules?.rules_hash">
         <RoomRulesPopup :rules="roomRules" class="lg:hidden"/>
         <RoomRulesCheckbox v-model="rulesAccepted"/>
@@ -524,7 +581,7 @@ const handleBookingSubmit = async () => {
 
       <button
           @click="handleBookingSubmit"
-          :disabled="isSubmitting || !reservationName.trim() || needsRulesAcceptance"
+          :disabled="isSubmitting || !reservationName.trim() || needsRulesAcceptance || needsPhone"
           class="w-full py-3 bg-haven-blue text-white dark:bg-haven-yellow dark:text-haven-blue dark:border-haven-yellow dark:shadow-none text-xs font-black uppercase tracking-widest rounded-xl border-2 border-haven-blue shadow-[3px_3px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
       >
         {{ isSubmitting ? $t('room_scheduler.btn_submitting') : $t('room_scheduler.btn_confirm') }}

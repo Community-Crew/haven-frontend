@@ -42,6 +42,8 @@
     "share_name_description": "Laat andere bewoners in Haven weten wie wat aan het doen is in de gemeenschappelijke ruimtes! Dit word alleen gedeeld met bewoners van Haven.",
     "btn_submitting": "Even Apeldoorn bellen...",
     "btn_confirm": "Reserveer",
+    "phone_required": "Vul eerst je telefoonnummer in om te reserveren.",
+    "phone_required_description": "Zo kunnen we je bereiken als er iets met je reservering is. Heb je een buitenlands nummer? Kies dan eerst je land.",
     "error_fallback": "Er is iets misgegaan bij het reserveren van de ruimte!",
     "past_slot": "Verstreken"
   },
@@ -220,6 +222,7 @@
       "saved": "Opgeslagen.",
       "save_failed": "Je gegevens konden niet worden opgeslagen. Probeer het opnieuw.",
       "invalid_phone": "Vul een geldig telefoonnummer in.",
+      "phone_country": "Land van je telefoonnummer",
       "invalid_address": "Controleer je adres. Het land is een code van twee letters, zoals NL.",
       "address_line": "Straat en huisnummer",
       "postal_code": "Postcode",

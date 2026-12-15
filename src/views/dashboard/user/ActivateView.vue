@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useProfileStore } from '@/stores/profile'
 import { userService } from '@/services/userService'
 import AppLayout from '@/layouts/AppLayout.vue'
+import PhoneInput from '@/components/user/PhoneInput.vue'
 import {useI18n} from "vue-i18n";
 
 const route = useRoute()
@@ -113,14 +114,11 @@ async function handleActivation() {
             <label for="activation-phone" class="block text-xs font-black uppercase text-haven-blue/70">
               {{ $t('profile.contact.phone') }}
             </label>
-            <input
+            <PhoneInput
                 id="activation-phone"
-                type="tel"
-                required
                 v-model="phone"
-                autocomplete="tel"
-                placeholder="06 12345678"
-                class="block w-full border-2 border-haven-blue rounded-xl px-4 py-3 text-base font-bold text-slate-700 placeholder-slate-300 transition-colors focus:outline-none focus:bg-slate-50 disabled:bg-slate-50 disabled:text-slate-400"
+                required
+                input-class="block w-full border-2 border-haven-blue rounded-xl px-4 py-3 text-base font-bold text-slate-700 placeholder-slate-300 transition-colors focus:outline-none focus:bg-slate-50 disabled:bg-slate-50 disabled:text-slate-400"
                 :disabled="isLoading"
             />
           </div>
