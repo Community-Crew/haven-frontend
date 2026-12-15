@@ -11,6 +11,12 @@ export interface MembershipDocuments {
     rules: MembershipDocument | null;
 }
 
+export interface PhoneVerification {
+    code: string;
+    whatsapp_url: string;
+    expires_at: string;
+}
+
 export interface PostalAddress {
     line: string;
     postal_code: string;
@@ -53,6 +59,12 @@ export const userService = {
         const response = await privateApi.delete('/user', {data: {confirm: true}});
 
         return response.data?.data || response.data;
+    },
+
+    // Opens nothing itself: the caller sends the resident to whatsapp_url.
+    startPhoneVerification: async (): Promise<PhoneVerification> => {
+        const response = await privateApi.post('/user/phone-verification');
+        return response.data.data;
     },
 
     activateAccount: async (code: string, phone: string) => {

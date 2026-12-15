@@ -9,6 +9,9 @@ interface UserProfile {
     name: string
     email: string
     phone: string | null
+    phone_verified?: boolean
+    phone_verification_required?: boolean
+    phone_verification_available?: boolean
     birth_date: string | null
     membership: {
         status: string
@@ -66,7 +69,9 @@ export const useProfileStore = defineStore('profile', {
         isMissingContactDetails: (state) => {
             const profile = state.profile
             if (!profile?.is_activated) return false
-            return !profile.phone || (!!profile.membership && !profile.birth_date)
+            return !profile.phone
+                || (!!profile.membership && !profile.birth_date)
+                || (!!profile.phone_verification_required && !profile.phone_verified)
         },
     },
 

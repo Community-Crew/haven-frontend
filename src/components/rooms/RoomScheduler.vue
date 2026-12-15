@@ -7,6 +7,7 @@ import { isRoomRulesError, roomService } from "@/services/roomService.ts"
 import RoomRulesCheckbox from '@/components/rooms/RoomRulesCheckbox.vue'
 import RoomRulesPopup from '@/components/rooms/RoomRulesPopup.vue'
 import PhoneInput from '@/components/user/PhoneInput.vue'
+import PhoneVerification from '@/components/user/PhoneVerification.vue'
 import { useProfileStore } from '@/stores/profile'
 import type { Reservation } from '@/types/reservations'
 import type { RoomRules } from '@/types/room'
@@ -65,10 +66,12 @@ const needsRulesAcceptance = computed(() => !!roomRules.value?.rules_hash && !ru
 // Reserving needs a real phone number (StoreReservationRequest). Asked for
 // here instead of sending the resident off to their profile. The backend
 // also rejects a stored number that turned out not to be real
-// (`phone_required`), which opens the same form.
+// (`phone_required`), which opens the same form. Once the board requires
+// it, the number also has to be verified over WhatsApp (`phone_unverified`).
 const profileStore = useProfileStore()
 const phoneRejected = ref(false)
 const needsPhone = computed(() => phoneRejected.value || (!!profileStore.profile && !profileStore.profile.phone))
+const needsVerification = computed(() => !needsPhone.value && !!profileStore.profile?.phone_verification_required && !profileStore.profile.phone_verified)
 const phoneInput = ref('')
 const phoneSaving = ref(false)
 const phoneError = ref<string | null>(null)
@@ -379,7 +382,7 @@ const computedTimeBounds = computed(() => {
 })
 
 const handleBookingSubmit = async () => {
-  if (!computedTimeBounds.value || !reservationName.value.trim() || needsRulesAcceptance.value || needsPhone.value) return
+  if (!computedTimeBounds.value || !reservationName.value.trim() || needsRulesAcceptance.value || needsPhone.value || needsVerification.value) return
 
   try {
     isSubmitting.value = true
@@ -417,6 +420,10 @@ const handleBookingSubmit = async () => {
     if (isRoomRulesError(err)) {
       await loadRoomRules()
       feedbackMessage.value = t('room_rules.changed')
+    } else if (err.response?.data?.errors?.phone?.[0] === 'phone_unverified') {
+      // The board just switched verification on: the profile says why.
+      await profileStore.fetchProfile()
+      feedbackMessage.value = t('room_scheduler.phone_unverified')
     } else if (err.response?.data?.errors?.phone) {
       phoneRejected.value = true
       feedbackMessage.value = t('room_scheduler.phone_required')
@@ -574,6 +581,14 @@ const handleBookingSubmit = async () => {
         </button>
       </form>
 
+      <div
+          v-else-if="needsVerification"
+          class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2 text-xs dark:bg-amber-500/10 dark:border-amber-500/30"
+      >
+        <p class="font-bold text-haven-blue dark:text-slate-100">{{ $t('room_scheduler.phone_unverified') }}</p>
+        <PhoneVerification/>
+      </div>
+
       <template v-if="roomRules?.rules_hash">
         <RoomRulesPopup :rules="roomRules" class="lg:hidden"/>
         <RoomRulesCheckbox v-model="rulesAccepted"/>
@@ -581,7 +596,7 @@ const handleBookingSubmit = async () => {
 
       <button
           @click="handleBookingSubmit"
-          :disabled="isSubmitting || !reservationName.trim() || needsRulesAcceptance || needsPhone"
+          :disabled="isSubmitting || !reservationName.trim() || needsRulesAcceptance || needsPhone || needsVerification"
           class="w-full py-3 bg-haven-blue text-white dark:bg-haven-yellow dark:text-haven-blue dark:border-haven-yellow dark:shadow-none text-xs font-black uppercase tracking-widest rounded-xl border-2 border-haven-blue shadow-[3px_3px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
       >
         {{ isSubmitting ? $t('room_scheduler.btn_submitting') : $t('room_scheduler.btn_confirm') }}
