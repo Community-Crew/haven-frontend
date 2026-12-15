@@ -203,8 +203,9 @@ const checkStatusBadgeClasses = (status: ReservationCheck['verification_status']
 
 // Mirrors ReservationCheckService::guardCanSubmit() on the backend: check-in
 // only opens GRACE_MINUTES before the reservation starts and is refused
-// outright once it has ended, and check-out closes CHECK_OUT_GRACE_HOURS
-// after that - these just decide whether to show the button at all instead
+// outright once it has ended, and check-out closes at the backend's
+// check_out_until (CHECK_OUT_GRACE_HOURS after the end is only a fallback
+// for older backends) - these just decide whether to show the button at all instead
 // of letting the resident hit a 422.
 const GRACE_MINUTES = 15;
 const CHECK_OUT_GRACE_HOURS = 1;
@@ -220,6 +221,9 @@ const isCheckInWindowClosed = (res: Reservation) => {
 };
 
 const isCheckOutWindowClosed = (res: Reservation) => {
+  if (res.check_out_until) {
+    return new Date() > new Date(res.check_out_until);
+  }
   const deadline = new Date(res.end_at);
   deadline.setHours(deadline.getHours() + CHECK_OUT_GRACE_HOURS);
   return new Date() > deadline;

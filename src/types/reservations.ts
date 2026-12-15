@@ -15,6 +15,10 @@ export interface Reservation {
     id: number;
     start_at: string;
     end_at: string;
+    // Last moment a check-out is accepted (an hour after end_at, or 08:00
+    // the next morning for a reservation ending at 24:00). Older backends
+    // don't send it.
+    check_out_until?: string;
     name: string;
     room_id: number;
     status?: string;
