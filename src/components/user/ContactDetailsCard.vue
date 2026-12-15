@@ -4,6 +4,7 @@ import {useProfileStore} from '@/stores/profile'
 import type {PostalAddress} from '@/services/userService'
 import PostalAddressFields from '@/components/user/PostalAddressFields.vue'
 import PhoneInput from '@/components/user/PhoneInput.vue'
+import PhoneVerification from '@/components/user/PhoneVerification.vue'
 
 const profileStore = useProfileStore()
 const profile = computed(() => profileStore.profile)
@@ -71,6 +72,7 @@ const inputClass = 'w-full px-3 py-2 rounded-lg border border-haven-blue/20 dark
           {{ $t('profile.contact.phone') }}
         </label>
         <PhoneInput id="contact-phone" v-model="phone" required :input-class="inputClass"/>
+        <PhoneVerification class="pt-1"/>
       </div>
 
       <div v-if="isMember" class="space-y-1">
