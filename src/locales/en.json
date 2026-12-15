@@ -42,6 +42,8 @@
     "share_name_description": "Let other residents in Haven know who is doing what in the communal spaces! This is only shared with Haven residents.",
     "btn_submitting": "Talking to the mainframe!",
     "btn_confirm": "Reserve",
+    "phone_required": "Enter your phone number to make a reservation.",
+    "phone_required_description": "So we can reach you if something comes up with your reservation. Got a foreign number? Pick your country first.",
     "error_fallback": "Something went wrong with reserving the room!",
     "past_slot": "Passed"
   },
@@ -220,6 +222,7 @@
       "saved": "Saved.",
       "save_failed": "Could not save your details. Please try again.",
       "invalid_phone": "Please enter a valid phone number.",
+      "phone_country": "Country of your phone number",
       "invalid_address": "Please check your address. The country is a two-letter code, like NL.",
       "address_line": "Street and house number",
       "postal_code": "Postal code",

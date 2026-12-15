@@ -3,6 +3,7 @@ import {computed, ref, watch} from 'vue'
 import {useProfileStore} from '@/stores/profile'
 import type {PostalAddress} from '@/services/userService'
 import PostalAddressFields from '@/components/user/PostalAddressFields.vue'
+import PhoneInput from '@/components/user/PhoneInput.vue'
 
 const profileStore = useProfileStore()
 const profile = computed(() => profileStore.profile)
@@ -69,7 +70,7 @@ const inputClass = 'w-full px-3 py-2 rounded-lg border border-haven-blue/20 dark
         <label for="contact-phone" class="block font-semibold text-haven-blue/70 dark:text-white/70">
           {{ $t('profile.contact.phone') }}
         </label>
-        <input id="contact-phone" v-model="phone" type="tel" autocomplete="tel" required :class="inputClass"/>
+        <PhoneInput id="contact-phone" v-model="phone" required :input-class="inputClass"/>
       </div>
 
       <div v-if="isMember" class="space-y-1">
