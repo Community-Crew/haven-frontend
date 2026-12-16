@@ -404,7 +404,8 @@
     },
     "also_resident": "lives at Haven",
     "resident_line": "Lives at Haven",
-    "resident_explainer": "You're a resident but not a member of the association. Become a member from your profile to vote at the general meeting."
+    "resident_explainer": "You're a resident but not a member of the association. Become a member from your profile to vote at the general meeting.",
+    "not_resident": "Does not live at Haven"
   },
   "activities": {
     "title": "Sign up",

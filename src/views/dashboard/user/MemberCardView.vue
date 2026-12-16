@@ -148,6 +148,11 @@ async function reset() {
              :class="isMember ? 'text-haven-yellow' : 'text-haven-blue'">
             {{ isMember ? $t('member_card.kind.member') : $t('member_card.kind.resident') }}
           </p>
+          <!-- A member who moved out: at a residents-only door that matters. -->
+          <p v-if="isMember && !card.is_resident"
+             class="relative mt-3 inline-block px-3 py-1 rounded-xl border-2 border-haven-yellow text-haven-yellow text-2xl font-black uppercase leading-tight">
+            {{ $t('member_card.not_resident') }}
+          </p>
 
           <h3 class="relative mt-4 text-2xl font-black leading-tight [overflow-wrap:anywhere]">{{ card.name }}</h3>
           <p class="relative text-sm font-semibold" :class="isMember ? 'text-haven-white/80' : 'text-haven-blue/80'">

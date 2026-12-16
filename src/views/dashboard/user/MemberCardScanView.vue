@@ -238,6 +238,10 @@ onBeforeUnmount(() => {
                 :class="kind === 'member' ? 'bg-haven-blue text-haven-yellow' : 'bg-haven-yellow text-haven-blue'">
             {{ kind === 'member' ? $t('member_card.kind.member') : $t('member_card.kind.resident') }}
           </span>
+          <span v-if="outcome.result === 'valid' && kind === 'member' && 'member' in outcome && !outcome.member?.is_resident"
+                class="mt-2 self-start px-3 py-1 rounded-xl border-2 border-white text-2xl font-black uppercase leading-tight">
+            {{ $t('member_card.not_resident') }}
+          </span>
           <span v-if="checkIn" class="mt-4 self-start px-3 py-2 rounded-xl text-lg font-black"
                 :class="checkIn.result === 'checked_in' ? 'bg-white text-emerald-700' : 'bg-white text-red-700'">
             {{ $t(`member_card.scan.check_in.${checkIn.result}`) }}

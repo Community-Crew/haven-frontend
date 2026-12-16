@@ -404,7 +404,8 @@
     },
     "also_resident": "woont in Haven",
     "resident_line": "Woont in Haven",
-    "resident_explainer": "Je bent bewoner, maar geen lid van de vereniging. Word lid via je profiel om te stemmen op de ALV."
+    "resident_explainer": "Je bent bewoner, maar geen lid van de vereniging. Word lid via je profiel om te stemmen op de ALV.",
+    "not_resident": "Woont niet in Haven"
   },
   "activities": {
     "title": "Aanmelden",
