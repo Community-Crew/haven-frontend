@@ -1,14 +1,26 @@
 import {Preferences} from '@capacitor/preferences'
 import {privateApi} from './api.ts'
 
-export interface MemberCard {
-    member_number: number;
+export type PassKind = 'member' | 'resident'
+
+/** Who a pass belongs to: on the pass itself, and what a scan shows. */
+export interface PassHolder {
+    kind: PassKind | null;
     name: string;
+    is_resident: boolean;
+    is_member: boolean;
+    member_number: number | null;
     member_type: string | null;
+    membership_status: string | null;
     has_voting_rights: boolean;
     is_beneficiary: boolean;
     is_honorary: boolean;
     member_since: string | null;
+}
+
+/** The Haven pass: for residents (BEWONER) and active members (LID). */
+export interface MemberCard extends PassHolder {
+    kind: PassKind;
     code: {
         algorithm: 'TOTP_SHA1';
         secret: string;
@@ -23,13 +35,7 @@ export interface MemberCardCheck {
     result: 'valid' | 'invalid' | 'expired' | 'inactive';
     message: string;
     repeat: boolean;
-    member: {
-        member_number: number;
-        name: string;
-        member_type: string | null;
-        has_voting_rights: boolean;
-        status: string;
-    } | null;
+    member: PassHolder | null;
 }
 
 // Kept on the device so the card still works without a connection, e.g. in

@@ -3,8 +3,36 @@ import {computed, onBeforeUnmount, onMounted, ref} from 'vue'
 import AppLayout from '@/layouts/AppLayout.vue'
 import {memberCardService, type MemberCardCheck} from '@/services/memberCardService'
 import {createQrReader, type QrReader} from '@/utils/qrScanner'
+import {activityService, type ActivityCheckIn} from '@/services/activityService'
+import {agendaService} from '@/services/agendaService'
+import type {AgendaItem} from '@/types/agendaItem'
 
 type Outcome = MemberCardCheck | { result: 'offline' }
+
+// With an activity picked, every scan also checks the person in there.
+const activities = ref<AgendaItem[]>([])
+const activityId = ref<number | null>(null)
+const checkIn = ref<ActivityCheckIn | null>(null)
+
+async function loadActivities() {
+  try {
+    const cutoff = Date.now() - 6 * 3600 * 1000
+    const response = await agendaService.getAgendas()
+    activities.value = (response.data ?? [])
+        .flatMap((agenda: { items?: AgendaItem[] }) => agenda.items ?? [])
+        .filter((item: AgendaItem) => item.registration && new Date(item.end_date.replace(/-/g, '/')).getTime() >= cutoff)
+        .sort((a: AgendaItem, b: AgendaItem) => a.start_date.localeCompare(b.start_date))
+  } catch (error) {
+    console.error('Could not load activities:', error)
+  }
+}
+
+const activityLabel = (item: AgendaItem) => {
+  const start = new Date(item.start_date.replace(/-/g, '/'))
+  return `${start.toLocaleDateString([], {day: '2-digit', month: 'short'})} ${start.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})} · ${item.title}`
+}
+
+const kind = computed(() => outcome.value && 'member' in outcome.value ? outcome.value.member?.kind ?? null : null)
 
 const video = ref<HTMLVideoElement | null>(null)
 const cameraError = ref<'denied' | 'unavailable' | null>(null)
@@ -29,8 +57,12 @@ let lastValueAt = 0
 const tone = computed(() => {
   const value = outcome.value
   if (!value) return null
-  if (value.result === 'valid') return value.repeat ? 'warn' : 'ok'
-  return 'bad'
+  if (value.result !== 'valid') return 'bad'
+  // At an activity, being on the list is what counts.
+  if (checkIn.value && checkIn.value.result !== 'checked_in') {
+    return ['already_checked_in', 'waitlisted'].includes(checkIn.value.result) ? 'warn' : 'bad'
+  }
+  return value.repeat ? 'warn' : 'ok'
 })
 
 const toneClass = computed(() => ({
@@ -88,8 +120,14 @@ async function check(code: string) {
   lastValue = code
   lastValueAt = Date.now()
   isChecking.value = true
+  checkIn.value = null
   try {
-    outcome.value = await memberCardService.check(code.trim())
+    const [pass, entry] = await Promise.all([
+      memberCardService.check(code.trim()),
+      activityId.value ? activityService.checkIn(activityId.value, code.trim()) : Promise.resolve(null),
+    ])
+    outcome.value = pass
+    checkIn.value = entry
   } catch (error: any) {
     console.error('Could not check the card:', error)
     outcome.value = {result: 'offline'}
@@ -102,7 +140,8 @@ async function check(code: string) {
   // Valid cards clear by themselves, so a queue keeps moving; anything else
   // stays until it's been read and tapped away.
   if (resumeTimer) clearTimeout(resumeTimer)
-  if (outcome.value?.result === 'valid' && !outcome.value.repeat) {
+  const checkedInFine = !checkIn.value || checkIn.value.result === 'checked_in'
+  if (outcome.value?.result === 'valid' && !outcome.value.repeat && checkedInFine) {
     resumeTimer = setTimeout(next, 3000)
   }
 }
@@ -111,6 +150,7 @@ function next() {
   if (resumeTimer) clearTimeout(resumeTimer)
   resumeTimer = null
   outcome.value = null
+  checkIn.value = null
 }
 
 async function submitManual() {
@@ -127,6 +167,7 @@ function onVisibilityChange() {
 
 onMounted(() => {
   startCamera()
+  loadActivities()
   document.addEventListener('visibilitychange', onVisibilityChange)
 })
 
@@ -153,6 +194,14 @@ onBeforeUnmount(() => {
           {{ $t('member_card.scan.count', {count: scannedCount}) }}
         </p>
       </div>
+
+      <select v-if="activities.length" v-model="activityId" :aria-label="$t('member_card.scan.activity')"
+              class="w-full px-3 py-2 rounded-lg border border-haven-blue/20 dark:border-white/20 bg-white dark:bg-slate-900 text-base md:text-sm font-bold text-haven-blue dark:text-haven-white">
+        <option :value="null">{{ $t('member_card.scan.pass_only') }}</option>
+        <option v-for="item in activities" :key="item.id" :value="item.id">
+          {{ $t('member_card.scan.check_in_at', {activity: activityLabel(item)}) }}
+        </option>
+      </select>
 
       <div class="relative overflow-hidden rounded-3xl bg-black aspect-[3/4] shadow-xl">
         <video ref="video" class="absolute inset-0 h-full w-full object-cover" playsinline muted></video>
@@ -183,10 +232,21 @@ onBeforeUnmount(() => {
             <template v-if="outcome.result === 'valid'">{{ outcome.repeat ? $t('member_card.scan.valid_repeat') : $t('member_card.scan.valid') }}</template>
             <template v-else>{{ $t(`member_card.scan.${outcome.result}`) }}</template>
           </span>
+          <!-- LID or BEWONER, as big as the pass itself shows it, in its colours. -->
+          <span v-if="outcome.result === 'valid' && kind"
+                class="mt-4 self-start px-4 py-1 rounded-2xl text-5xl font-black tracking-wider leading-tight"
+                :class="kind === 'member' ? 'bg-haven-blue text-haven-yellow' : 'bg-haven-yellow text-haven-blue'">
+            {{ kind === 'member' ? $t('member_card.kind.member') : $t('member_card.kind.resident') }}
+          </span>
+          <span v-if="checkIn" class="mt-4 self-start px-3 py-2 rounded-xl text-lg font-black"
+                :class="checkIn.result === 'checked_in' ? 'bg-white text-emerald-700' : 'bg-white text-red-700'">
+            {{ $t(`member_card.scan.check_in.${checkIn.result}`) }}
+          </span>
           <template v-if="'member' in outcome && outcome.member">
             <span class="mt-4 text-2xl font-black [overflow-wrap:anywhere]">{{ outcome.member.name }}</span>
-            <span class="mt-1 text-sm font-semibold text-white/90">
+            <span v-if="outcome.member.is_member" class="mt-1 text-sm font-semibold text-white/90">
               #{{ outcome.member.member_number }}<span v-if="outcome.member.member_type"> · {{ outcome.member.member_type }}</span>
+              <span v-if="outcome.member.is_resident"> · {{ $t('member_card.also_resident') }}</span>
             </span>
             <span class="mt-1 text-sm font-black">
               {{ outcome.member.has_voting_rights ? $t('member_card.scan.can_vote') : $t('member_card.scan.cannot_vote') }}
