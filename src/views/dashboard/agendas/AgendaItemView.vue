@@ -132,7 +132,7 @@ const handleBackClick = () => {
           </div>
         </div>
 
-        <ActivityRegistration v-if="agendaItem.registration" :item="agendaItem"/>
+        <ActivityRegistration v-if="agendaItem.registration" :item="agendaItem" :agenda-slug="route.params.agendaSlug as string"/>
 
         <div>
           <h4 class="text-xs font-black uppercase text-slate-400 dark:text-slate-500 tracking-wide mb-1">{{ $t('agendas.description') }}</h4>

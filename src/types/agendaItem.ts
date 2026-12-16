@@ -22,4 +22,16 @@ export interface AgendaItemRegistrationInfo {
     waitlist_count: number;
     deadline: string | null;
     is_open: boolean;
+    questions: RegistrationQuestion[];
 }
+
+export interface RegistrationQuestion {
+    id: string;
+    label: string;
+    // boolean is a tick box; required then means it must be ticked.
+    type: 'short' | 'long' | 'choice' | 'boolean';
+    options: string[];
+    required: boolean;
+}
+
+export type RegistrationAnswers = Record<string, string | boolean>

@@ -23,7 +23,10 @@ export const userRoutes: Array<RouteRecordRaw> = [
                 component: () => import('@/views/dashboard/user/MemberCardScanView.vue'),
                 // The API refuses anyone else too; this just keeps them off
                 // a camera page that can't do anything for them.
-                beforeEnter: () => useProfileStore().profile?.can_check_member_cards ? true : {name: 'user.profile'},
+                beforeEnter: () => {
+                    const profile = useProfileStore().profile
+                    return profile?.can_check_member_cards || profile?.can_check_in_activities ? true : {name: 'user.profile'}
+                },
             },
             {
                 path: 'activate',

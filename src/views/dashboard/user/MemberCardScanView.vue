@@ -3,36 +3,44 @@ import {computed, onBeforeUnmount, onMounted, ref} from 'vue'
 import AppLayout from '@/layouts/AppLayout.vue'
 import {memberCardService, type MemberCardCheck} from '@/services/memberCardService'
 import {createQrReader, type QrReader} from '@/utils/qrScanner'
-import {activityService, type ActivityCheckIn} from '@/services/activityService'
-import {agendaService} from '@/services/agendaService'
-import type {AgendaItem} from '@/types/agendaItem'
+import {activityService, type ActivityCheckIn, type CheckInActivity} from '@/services/activityService'
+import {useRoute} from 'vue-router'
+import {useProfileStore} from '@/stores/profile'
 
-type Outcome = MemberCardCheck | { result: 'offline' }
+// Organisers have no right to check passes in general, only to check people
+// in at their own activity: they always scan for an activity.
+type Outcome = MemberCardCheck | { result: 'offline' } | { result: 'activity' }
+
+const route = useRoute()
+const canCheckPasses = computed(() => !!useProfileStore().profile?.can_check_member_cards)
 
 // With an activity picked, every scan also checks the person in there.
-const activities = ref<AgendaItem[]>([])
+const activities = ref<CheckInActivity[]>([])
 const activityId = ref<number | null>(null)
 const checkIn = ref<ActivityCheckIn | null>(null)
 
 async function loadActivities() {
   try {
-    const cutoff = Date.now() - 6 * 3600 * 1000
-    const response = await agendaService.getAgendas()
-    activities.value = (response.data ?? [])
-        .flatMap((agenda: { items?: AgendaItem[] }) => agenda.items ?? [])
-        .filter((item: AgendaItem) => item.registration && new Date(item.end_date.replace(/-/g, '/')).getTime() >= cutoff)
-        .sort((a: AgendaItem, b: AgendaItem) => a.start_date.localeCompare(b.start_date))
+    activities.value = await activityService.checkInActivities()
+    const requested = Number(route.query.activity)
+    if (activities.value.some(item => item.id === requested)) activityId.value = requested
+    else if (!canCheckPasses.value) activityId.value = activities.value[0]?.id ?? null
   } catch (error) {
     console.error('Could not load activities:', error)
   }
 }
 
-const activityLabel = (item: AgendaItem) => {
+const activityLabel = (item: CheckInActivity) => {
   const start = new Date(item.start_date.replace(/-/g, '/'))
   return `${start.toLocaleDateString([], {day: '2-digit', month: 'short'})} ${start.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})} · ${item.title}`
 }
 
-const kind = computed(() => outcome.value && 'member' in outcome.value ? outcome.value.member?.kind ?? null : null)
+const kind = computed(() => outcome.value && 'member' in outcome.value ? outcome.value.member?.kind ?? null : checkIn.value?.kind ?? null)
+const isResident = computed(() => outcome.value && 'member' in outcome.value ? outcome.value.member?.is_resident : checkIn.value?.is_resident)
+const holderName = computed(() => outcome.value && 'member' in outcome.value ? outcome.value.member?.name : checkIn.value?.name)
+// Without a pass check, the check-in says whether the pass itself was fine.
+const passValid = computed(() => outcome.value?.result === 'valid'
+    || (outcome.value?.result === 'activity' && !!checkIn.value && !['invalid', 'expired'].includes(checkIn.value.result)))
 
 const video = ref<HTMLVideoElement | null>(null)
 const cameraError = ref<'denied' | 'unavailable' | null>(null)
@@ -57,12 +65,12 @@ let lastValueAt = 0
 const tone = computed(() => {
   const value = outcome.value
   if (!value) return null
-  if (value.result !== 'valid') return 'bad'
+  if (!passValid.value) return 'bad'
   // At an activity, being on the list is what counts.
   if (checkIn.value && checkIn.value.result !== 'checked_in') {
     return ['already_checked_in', 'waitlisted'].includes(checkIn.value.result) ? 'warn' : 'bad'
   }
-  return value.repeat ? 'warn' : 'ok'
+  return 'repeat' in value && value.repeat ? 'warn' : 'ok'
 })
 
 const toneClass = computed(() => ({
@@ -123,11 +131,11 @@ async function check(code: string) {
   checkIn.value = null
   try {
     const [pass, entry] = await Promise.all([
-      memberCardService.check(code.trim()),
+      canCheckPasses.value ? memberCardService.check(code.trim()) : Promise.resolve(null),
       activityId.value ? activityService.checkIn(activityId.value, code.trim()) : Promise.resolve(null),
     ])
-    outcome.value = pass
     checkIn.value = entry
+    outcome.value = pass ?? {result: 'activity'}
   } catch (error: any) {
     console.error('Could not check the card:', error)
     outcome.value = {result: 'offline'}
@@ -135,13 +143,13 @@ async function check(code: string) {
     isChecking.value = false
     scannedCount.value++
   }
-  navigator.vibrate?.(outcome.value?.result === 'valid' ? 60 : [80, 60, 80])
+  navigator.vibrate?.(tone.value === 'ok' ? 60 : [80, 60, 80])
 
   // Valid cards clear by themselves, so a queue keeps moving; anything else
   // stays until it's been read and tapped away.
   if (resumeTimer) clearTimeout(resumeTimer)
   const checkedInFine = !checkIn.value || checkIn.value.result === 'checked_in'
-  if (outcome.value?.result === 'valid' && !outcome.value.repeat && checkedInFine) {
+  if (tone.value === 'ok' && checkedInFine) {
     resumeTimer = setTimeout(next, 3000)
   }
 }
@@ -195,9 +203,12 @@ onBeforeUnmount(() => {
         </p>
       </div>
 
+      <p v-if="!canCheckPasses && !activities.length" class="text-sm font-bold text-haven-blue/70 dark:text-white/70">
+        {{ $t('member_card.scan.no_activities') }}
+      </p>
       <select v-if="activities.length" v-model="activityId" :aria-label="$t('member_card.scan.activity')"
               class="w-full px-3 py-2 rounded-lg border border-haven-blue/20 dark:border-white/20 bg-white dark:bg-slate-900 text-base md:text-sm font-bold text-haven-blue dark:text-haven-white">
-        <option :value="null">{{ $t('member_card.scan.pass_only') }}</option>
+        <option v-if="canCheckPasses" :value="null">{{ $t('member_card.scan.pass_only') }}</option>
         <option v-for="item in activities" :key="item.id" :value="item.id">
           {{ $t('member_card.scan.check_in_at', {activity: activityLabel(item)}) }}
         </option>
@@ -230,15 +241,16 @@ onBeforeUnmount(() => {
                 class="absolute inset-0 flex flex-col justify-end p-6 text-left text-white cursor-pointer" :class="toneClass">
           <span class="text-4xl font-black leading-none">
             <template v-if="outcome.result === 'valid'">{{ outcome.repeat ? $t('member_card.scan.valid_repeat') : $t('member_card.scan.valid') }}</template>
+            <template v-else-if="outcome.result === 'activity'">{{ passValid ? $t('member_card.scan.valid') : $t(`member_card.scan.${checkIn?.result ?? 'invalid'}`) }}</template>
             <template v-else>{{ $t(`member_card.scan.${outcome.result}`) }}</template>
           </span>
           <!-- LID or BEWONER, as big as the pass itself shows it, in its colours. -->
-          <span v-if="outcome.result === 'valid' && kind"
+          <span v-if="passValid && kind"
                 class="mt-4 self-start px-4 py-1 rounded-2xl text-[min(3rem,12vw)] font-black tracking-wider leading-tight"
                 :class="kind === 'member' ? 'bg-haven-blue text-haven-yellow' : 'bg-haven-yellow text-haven-blue'">
             {{ kind === 'member' ? $t('member_card.kind.member') : $t('member_card.kind.resident') }}
           </span>
-          <span v-if="outcome.result === 'valid' && kind === 'member' && 'member' in outcome && !outcome.member?.is_resident"
+          <span v-if="passValid && kind === 'member' && isResident === false"
                 class="mt-2 self-start px-3 py-1 rounded-xl border-2 border-white text-[min(1.5rem,6.5vw)] font-black uppercase leading-tight">
             {{ $t('member_card.not_resident') }}
           </span>
@@ -256,7 +268,8 @@ onBeforeUnmount(() => {
               {{ outcome.member.has_voting_rights ? $t('member_card.scan.can_vote') : $t('member_card.scan.cannot_vote') }}
             </span>
           </template>
-          <span class="mt-4 text-sm font-medium text-white/90">
+          <span v-if="outcome.result === 'activity' && holderName" class="mt-4 text-2xl font-black [overflow-wrap:anywhere]">{{ holderName }}</span>
+          <span v-if="outcome.result !== 'activity'" class="mt-4 text-sm font-medium text-white/90">
             {{ outcome.result === 'valid' && outcome.repeat ? $t('member_card.scan.repeat_hint') : $t(`member_card.scan.${outcome.result}_hint`) }}
           </span>
           <span class="mt-6 text-xs font-black uppercase tracking-widest text-white/80">{{ $t('member_card.scan.tap_next') }}</span>

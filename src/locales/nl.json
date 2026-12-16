@@ -397,7 +397,8 @@
         "not_registered": "Niet aangemeld",
         "invalid": "Niet ingecheckt",
         "expired": "Niet ingecheckt"
-      }
+      },
+      "no_activities": "Er zijn nu geen activiteiten waarbij jij kunt inchecken."
     },
     "kind": {
       "member": "LID",
@@ -435,7 +436,27 @@
       "REGISTRATION_CLOSED": "Aanmelden is gesloten.",
       "REGISTRATION_NOT_ELIGIBLE": "Deze activiteit is niet voor jou open.",
       "ACTIVITY_STARTED": "De activiteit is al begonnen.",
-      "generic": "Dat lukte niet. Probeer het later opnieuw."
+      "generic": "Dat lukte niet. Probeer het later opnieuw.",
+      "NOT_REGISTERED": "Je bent niet aangemeld."
+    },
+    "choose": "Kies…",
+    "must_tick": "Dit moet je aanvinken om je aan te melden.",
+    "answer_invalid": "Vul dit in.",
+    "save_answers": "Antwoorden opslaan",
+    "edit_answers": "Antwoorden wijzigen",
+    "back": "Terug",
+    "yes": "ja",
+    "no": "nee",
+    "participants": {
+      "open": "Deelnemers",
+      "scan": "Inchecken",
+      "title": "Deelnemers",
+      "counts": "{registered} aangemeld · {checked_in} ingecheckt · {waiting} op de wachtlijst",
+      "waitlisted": "wachtlijst #{position}",
+      "checked_in": "ingecheckt",
+      "empty": "Nog niemand aangemeld.",
+      "forbidden": "Alleen de organisator, de commissie en het bestuur kunnen de deelnemers zien.",
+      "privacy": "Deel deze antwoorden niet verder dan nodig. Ze worden 30 dagen na de activiteit gewist."
     }
   }
 }

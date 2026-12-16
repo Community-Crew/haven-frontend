@@ -1,4 +1,5 @@
 import {privateApi} from './api.ts'
+import type {RegistrationAnswers, RegistrationQuestion} from '@/types/agendaItem'
 
 export type RegistrationRefusal = 'REGISTRATION_CLOSED' | 'REGISTRATION_NOT_ELIGIBLE'
 
@@ -10,6 +11,30 @@ export interface MyRegistration {
     can_cancel: boolean;
     refusal: RegistrationRefusal | null;
     spots_left: number | null;
+    answers: RegistrationAnswers | null;
+    // Organiser, commission or board: may see who's coming.
+    can_manage: boolean;
+}
+
+export interface Participants {
+    questions: RegistrationQuestion[];
+    // Totals per choice and yes/no question, over who's signed up.
+    summary: { id: string; label: string; counts: Record<string, number> }[];
+    participants: {
+        name: string;
+        status: 'registered' | 'waitlisted';
+        waitlist_position: number | null;
+        signed_up_at: string;
+        checked_in_at: string | null;
+        answers: RegistrationAnswers;
+    }[];
+}
+
+export interface CheckInActivity {
+    id: number;
+    title: string;
+    start_date: string;
+    end_date: string;
 }
 
 export interface UpcomingActivity {
@@ -29,6 +54,7 @@ export interface ActivityCheckIn {
     result: 'checked_in' | 'already_checked_in' | 'waitlisted' | 'not_registered' | 'invalid' | 'expired';
     name: string | null;
     kind: 'member' | 'resident' | null;
+    is_resident: boolean | null;
     checked_in_at: string | null;
 }
 
@@ -38,8 +64,23 @@ export const activityService = {
         return response.data.data
     },
 
-    register: async (itemId: number): Promise<MyRegistration> => {
-        const response = await privateApi.post(`/agenda-items/${itemId}/registration`)
+    register: async (itemId: number, answers: RegistrationAnswers = {}): Promise<MyRegistration> => {
+        const response = await privateApi.post(`/agenda-items/${itemId}/registration`, {answers})
+        return response.data.data
+    },
+
+    updateAnswers: async (itemId: number, answers: RegistrationAnswers): Promise<MyRegistration> => {
+        const response = await privateApi.patch(`/agenda-items/${itemId}/registration`, {answers})
+        return response.data.data
+    },
+
+    participants: async (itemId: number): Promise<Participants> => {
+        const response = await privateApi.get(`/agenda-items/${itemId}/participants`)
+        return response.data.data
+    },
+
+    checkInActivities: async (): Promise<CheckInActivity[]> => {
+        const response = await privateApi.get('/activities/check-in')
         return response.data.data
     },
 

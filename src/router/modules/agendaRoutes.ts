@@ -15,6 +15,12 @@ export const agendaRoutes: Array<RouteRecordRaw> = [
                 path: 'agenda/:agendaSlug/items/:itemId',
                 name: 'agenda.item',
                 component: () => import('@/views/dashboard/agendas/AgendaItemView.vue'),
+            },
+            {
+                // The API decides who may see it (organiser, commission, board).
+                path: 'agenda/:agendaSlug/items/:itemId/participants',
+                name: 'agenda.item.participants',
+                component: () => import('@/views/dashboard/agendas/ActivityParticipantsView.vue'),
             }
         ]
     }

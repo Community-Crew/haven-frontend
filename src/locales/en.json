@@ -397,7 +397,8 @@
         "not_registered": "Not signed up",
         "invalid": "Not checked in",
         "expired": "Not checked in"
-      }
+      },
+      "no_activities": "There are no activities right now where you can check people in."
     },
     "kind": {
       "member": "MEMBER",
@@ -435,7 +436,27 @@
       "REGISTRATION_CLOSED": "Sign-up is closed.",
       "REGISTRATION_NOT_ELIGIBLE": "This activity isn't open to you.",
       "ACTIVITY_STARTED": "The activity has already started.",
-      "generic": "That didn't work. Please try again later."
+      "generic": "That didn't work. Please try again later.",
+      "NOT_REGISTERED": "You are not signed up."
+    },
+    "choose": "Choose…",
+    "must_tick": "Tick this to sign up.",
+    "answer_invalid": "Please fill this in.",
+    "save_answers": "Save answers",
+    "edit_answers": "Change answers",
+    "back": "Back",
+    "yes": "yes",
+    "no": "no",
+    "participants": {
+      "open": "Participants",
+      "scan": "Check in",
+      "title": "Participants",
+      "counts": "{registered} signed up · {checked_in} checked in · {waiting} waiting",
+      "waitlisted": "waiting list #{position}",
+      "checked_in": "checked in",
+      "empty": "Nobody signed up yet.",
+      "forbidden": "Only the organiser, the commission and the board can see the participants.",
+      "privacy": "Don't share these answers further than needed. They are wiped 30 days after the activity."
     }
   }
 }

@@ -128,7 +128,7 @@ async function handleLogout() {
             <span class="text-xs tracking-widest">{{ userProfile.pass_kind === 'member' ? $t('member_card.kind.member') : $t('member_card.kind.resident') }} →</span>
           </router-link>
           <MembershipCard/>
-          <router-link v-if="userProfile?.can_check_member_cards" :to="{name: 'user.member-card.scan'}"
+          <router-link v-if="userProfile?.can_check_member_cards || userProfile?.can_check_in_activities" :to="{name: 'user.member-card.scan'}"
                        class="flex items-center justify-between gap-4 px-6 py-4 rounded-2xl bg-haven-yellow text-haven-blue font-black text-sm shadow-sm">
             <span>{{ $t('member_card.scan.open') }}</span>
             <span aria-hidden="true">→</span>
