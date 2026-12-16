@@ -31,12 +31,14 @@ onMounted(async () => {
   user.value = await userService.getCurrentUser();
 })
 
-// Former residents only have their profile left (and the agenda while a member).
 const profileStore = useProfileStore()
-// Former residents only get the agenda, and only while they're a member.
+// Former residents only have their profile left, plus the agenda and their
+// pass while they're a member.
 const visibleItems = computed(() => {
-  if (!profileStore.isFormerResident) return navigationItems
-  return profileStore.profile?.pass_kind === 'member' ? navigationItems.filter(item => item.to === 'agenda.index') : []
+  const hasPass = !!profileStore.profile?.pass_kind
+  const items = navigationItems.filter(item => !item.needsPass || hasPass)
+  if (!profileStore.isFormerResident) return items
+  return profileStore.profile?.pass_kind === 'member' ? items.filter(item => ['agenda.index', 'user.member-card'].includes(item.to)) : []
 })
 
 const mobilePrimaryItems = computed(() =>

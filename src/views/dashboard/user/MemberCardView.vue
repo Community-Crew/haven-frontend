@@ -55,8 +55,19 @@ watch(card, () => {
 })
 
 onMounted(async () => {
+  // Show the pass kept on the phone straight away, then refresh it: at a
+  // door, waiting for the network is what makes it slow.
+  const stored = await memberCardService.stored()
+  // A card stored by an app version from before the pass has no kind: it
+  // would show as BEWONER until refreshed, so wait for the fresh one.
+  if (stored?.kind) {
+    card.value = stored
+    isLoaded.value = true
+  }
+
   try {
-    card.value = await memberCardService.get()
+    const fresh = await memberCardService.get()
+    if (JSON.stringify(fresh) !== JSON.stringify(card.value)) card.value = fresh
   } catch (e) {
     console.error('Could not load member card:', e)
     error.value = 'member_card.load_failed'
@@ -144,13 +155,14 @@ async function reset() {
             <p v-if="isMember && card.member_number" class="font-mono text-sm font-black">#{{ card.member_number }}</p>
           </div>
 
-          <p class="relative mt-3 text-6xl font-black leading-none tracking-wider"
+          <!-- Scales with the screen, so BEWONER fits a narrow phone too. -->
+          <p class="relative mt-3 text-[min(3.75rem,13vw)] font-black leading-none tracking-wider"
              :class="isMember ? 'text-haven-yellow' : 'text-haven-blue'">
             {{ isMember ? $t('member_card.kind.member') : $t('member_card.kind.resident') }}
           </p>
           <!-- A member who moved out: at a residents-only door that matters. -->
           <p v-if="isMember && !card.is_resident"
-             class="relative mt-3 inline-block px-3 py-1 rounded-xl border-2 border-haven-yellow text-haven-yellow text-2xl font-black uppercase leading-tight">
+             class="relative mt-3 inline-block px-3 py-1 rounded-xl border-2 border-haven-yellow text-haven-yellow text-[min(1.5rem,6.5vw)] font-black uppercase leading-tight">
             {{ $t('member_card.not_resident') }}
           </p>
 
