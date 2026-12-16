@@ -173,6 +173,10 @@ onMounted(() => {
               <span :class="[getAgendaBadgeStyle(item.agenda.id).bg, getAgendaBadgeStyle(item.agenda.id).text, 'inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-md tracking-wider']">
                 {{ item.agenda.name }}
               </span>
+              <span v-if="item.registration?.is_open"
+                    class="ml-1 inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-md tracking-wider bg-haven-blue text-haven-white dark:bg-haven-white dark:text-haven-blue">
+                {{ item.registration.spots_left === 0 ? $t('activities.badge_waitlist') : $t('activities.badge_open') }}
+              </span>
               <h3 class="text-base font-black text-haven-blue dark:text-slate-100 leading-tight">{{ item.title }}</h3>
             </div>
 

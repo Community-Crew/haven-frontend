@@ -120,8 +120,15 @@ async function handleLogout() {
         <div class="min-w-0 md:col-span-2 md:col-start-2 md:row-span-2 md:row-start-1 space-y-6">
           <ContactDetailsCard/>
           <SubletCard/>
+          <!-- Colour of the pass itself: blue for members, yellow for residents. -->
+          <router-link v-if="userProfile?.pass_kind" :to="{name: 'user.member-card'}"
+                       class="flex items-center justify-between gap-4 px-6 py-4 rounded-2xl font-black text-sm shadow-sm"
+                       :class="userProfile.pass_kind === 'member' ? 'bg-haven-blue text-haven-white' : 'bg-haven-yellow text-haven-blue'">
+            <span>{{ $t('member_card.show') }}</span>
+            <span class="text-xs tracking-widest">{{ userProfile.pass_kind === 'member' ? $t('member_card.kind.member') : $t('member_card.kind.resident') }} →</span>
+          </router-link>
           <MembershipCard/>
-          <router-link v-if="userProfile?.can_check_member_cards" :to="{name: 'user.member-card.scan'}"
+          <router-link v-if="userProfile?.can_check_member_cards || userProfile?.can_check_in_activities" :to="{name: 'user.member-card.scan'}"
                        class="flex items-center justify-between gap-4 px-6 py-4 rounded-2xl bg-haven-yellow text-haven-blue font-black text-sm shadow-sm">
             <span>{{ $t('member_card.scan.open') }}</span>
             <span aria-hidden="true">→</span>

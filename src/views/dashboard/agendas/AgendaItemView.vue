@@ -6,6 +6,7 @@ import type {AgendaItem} from "@/types/agendaItem.js";
 import AppLayout from "@/layouts/AppLayout.vue";
 import {useI18n} from "vue-i18n";
 import {sanitizeHtml} from "@/utils/sanitizeHtml";
+import ActivityRegistration from "@/components/agenda/ActivityRegistration.vue";
 
 const {t} = useI18n();
 const route = useRoute()
@@ -130,6 +131,8 @@ const handleBackClick = () => {
             <span class="font-black text-slate-800 dark:text-slate-100">{{ agendaItem.host }}</span>
           </div>
         </div>
+
+        <ActivityRegistration v-if="agendaItem.registration" :item="agendaItem" :agenda-slug="route.params.agendaSlug as string"/>
 
         <div>
           <h4 class="text-xs font-black uppercase text-slate-400 dark:text-slate-500 tracking-wide mb-1">{{ $t('agendas.description') }}</h4>

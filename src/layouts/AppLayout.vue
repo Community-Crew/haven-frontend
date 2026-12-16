@@ -31,9 +31,15 @@ onMounted(async () => {
   user.value = await userService.getCurrentUser();
 })
 
-// Former residents only have their profile left.
 const profileStore = useProfileStore()
-const visibleItems = computed(() => profileStore.isFormerResident ? [] : navigationItems)
+// Former residents only have their profile left, plus the agenda and their
+// pass while they're a member.
+const visibleItems = computed(() => {
+  const hasPass = !!profileStore.profile?.pass_kind
+  const items = navigationItems.filter(item => !item.needsPass || hasPass)
+  if (!profileStore.isFormerResident) return items
+  return profileStore.profile?.pass_kind === 'member' ? items.filter(item => ['agenda.index', 'user.member-card'].includes(item.to)) : []
+})
 
 const mobilePrimaryItems = computed(() =>
     visibleItems.value.filter(item => item.mobilePriority)

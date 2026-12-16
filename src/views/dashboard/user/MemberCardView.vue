@@ -31,6 +31,8 @@ const memberSince = computed(() => card.value?.member_since
     ? new Date(card.value.member_since).toLocaleDateString(undefined, {year: 'numeric', month: 'long'})
     : null)
 
+const isMember = computed(() => card.value?.kind === 'member')
+
 const clock = computed(() => new Date(now.value).toLocaleTimeString(undefined, {hour: '2-digit', minute: '2-digit', second: '2-digit'}))
 
 // Recomputed every step: a screenshot is useless within a minute or two.
@@ -53,8 +55,19 @@ watch(card, () => {
 })
 
 onMounted(async () => {
+  // Show the pass kept on the phone straight away, then refresh it: at a
+  // door, waiting for the network is what makes it slow.
+  const stored = await memberCardService.stored()
+  // A card stored by an app version from before the pass has no kind: it
+  // would show as BEWONER until refreshed, so wait for the fresh one.
+  if (stored?.kind) {
+    card.value = stored
+    isLoaded.value = true
+  }
+
   try {
-    card.value = await memberCardService.get()
+    const fresh = await memberCardService.get()
+    if (JSON.stringify(fresh) !== JSON.stringify(card.value)) card.value = fresh
   } catch (e) {
     console.error('Could not load member card:', e)
     error.value = 'member_card.load_failed'
@@ -129,40 +142,56 @@ async function reset() {
       </div>
 
       <template v-else>
-        <div class="relative overflow-hidden rounded-3xl bg-haven-blue text-haven-white shadow-xl p-6 member-card">
+        <!-- Members and residents look nothing alike, so the door can tell
+             from a distance: blue with LID, or yellow with BEWONER. -->
+        <div class="relative overflow-hidden rounded-3xl shadow-xl p-6 member-card"
+             :class="isMember ? 'bg-haven-blue text-haven-white member-card--member' : 'bg-haven-yellow text-haven-blue member-card--resident'">
           <!-- Moving sheen: a live card moves, a screenshot doesn't. It sweeps back
                and forth, so there's no jump when the loop restarts. -->
           <div class="member-card__sheen" aria-hidden="true"></div>
 
           <div class="relative flex items-start justify-between gap-4">
-            <div>
-              <p class="text-xs font-black uppercase tracking-widest text-haven-yellow">Haven Community</p>
-              <p class="text-xs font-semibold text-haven-white/70">{{ $t('member_card.member') }}</p>
-            </div>
-            <p class="font-mono text-sm font-black">#{{ card.member_number }}</p>
+            <p class="text-xs font-black uppercase tracking-widest" :class="isMember ? 'text-haven-yellow' : 'text-haven-blue/80'">Haven Community</p>
+            <p v-if="isMember && card.member_number" class="font-mono text-sm font-black">#{{ card.member_number }}</p>
           </div>
 
-          <h3 class="relative mt-5 text-2xl font-black leading-tight [overflow-wrap:anywhere]">{{ card.name }}</h3>
-          <p class="relative text-sm font-semibold text-haven-white/80">
-            {{ card.member_type }}<span v-if="memberSince"> · {{ $t('member_card.since', {date: memberSince}) }}</span>
+          <!-- Scales with the screen, so BEWONER fits a narrow phone too. -->
+          <p class="relative mt-3 text-[min(3.75rem,13vw)] font-black leading-none tracking-wider"
+             :class="isMember ? 'text-haven-yellow' : 'text-haven-blue'">
+            {{ isMember ? $t('member_card.kind.member') : $t('member_card.kind.resident') }}
+          </p>
+          <!-- A member who moved out: at a residents-only door that matters. -->
+          <p v-if="isMember && !card.is_resident"
+             class="relative mt-3 inline-block px-3 py-1 rounded-xl border-2 border-haven-yellow text-haven-yellow text-[min(1.5rem,6.5vw)] font-black uppercase leading-tight">
+            {{ $t('member_card.not_resident') }}
+          </p>
+
+          <h3 class="relative mt-4 text-2xl font-black leading-tight [overflow-wrap:anywhere]">{{ card.name }}</h3>
+          <p class="relative text-sm font-semibold" :class="isMember ? 'text-haven-white/80' : 'text-haven-blue/80'">
+            <template v-if="isMember">
+              {{ card.member_type }}<span v-if="memberSince"> · {{ $t('member_card.since', {date: memberSince}) }}</span>
+              <span v-if="card.is_resident"> · {{ $t('member_card.also_resident') }}</span>
+            </template>
+            <template v-else>{{ $t('member_card.resident_line') }}</template>
           </p>
 
           <div class="relative mt-6 rounded-2xl bg-white p-3 mx-auto w-full max-w-[16rem]">
             <img v-if="qr" :src="qr" :alt="$t('member_card.qr_alt')" class="w-full h-auto block" draggable="false"/>
           </div>
 
-          <div class="relative mt-4 flex items-center justify-between text-xs font-semibold text-haven-white/80">
+          <div class="relative mt-4 flex items-center justify-between text-xs font-semibold" :class="isMember ? 'text-haven-white/80' : 'text-haven-blue/80'">
             <span class="font-mono">{{ clock }}</span>
             <span>{{ $t('member_card.refreshes', {seconds: secondsLeft}) }}</span>
           </div>
-          <div class="relative mt-2 h-1 rounded-full bg-white/15 overflow-hidden">
-            <div class="h-full bg-haven-yellow transition-[width] duration-1000 ease-linear"
+          <div class="relative mt-2 h-1 rounded-full overflow-hidden" :class="isMember ? 'bg-white/15' : 'bg-haven-blue/15'">
+            <div class="h-full transition-[width] duration-1000 ease-linear" :class="isMember ? 'bg-haven-yellow' : 'bg-haven-blue'"
                  :style="{width: `${(secondsLeft / card.code.period) * 100}%`}"></div>
           </div>
         </div>
 
         <p class="text-xs text-haven-blue/70 dark:text-white/70 font-medium">
-          {{ card.has_voting_rights ? $t('member_card.voting') : $t('member_card.no_voting') }}
+          <template v-if="isMember">{{ card.has_voting_rights ? $t('member_card.voting') : $t('member_card.no_voting') }}</template>
+          <template v-else>{{ $t('member_card.resident_explainer') }}</template>
         </p>
 
         <p v-if="error" class="text-xs font-bold text-haven-red">{{ $t(error) }}</p>
@@ -187,6 +216,11 @@ async function reset() {
   position: absolute;
   inset: -50%;
   background: linear-gradient(115deg, transparent 40%, rgba(255, 191, 56, 0.18) 50%, transparent 60%);
+  animation: sheen 4s ease-in-out infinite alternate;
+}
+
+.member-card--resident .member-card__sheen {
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
   animation: sheen 4s ease-in-out infinite alternate;
 }
 

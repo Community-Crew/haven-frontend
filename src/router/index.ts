@@ -76,9 +76,13 @@ router.beforeEach(async (to) => {
         return {name: 'home.index'};
     }
 
-    // Former residents keep only their profile (and member card), to stay on as a beneficiary.
+    // Former residents keep only their profile (and Haven pass), to stay on
+    // as a beneficiary. While they're a member they also get the agenda, to
+    // sign up for members' activities.
     if (!profileStore.isActivated && profileStore.isFormerResident && !bypassActivationCheck) {
-        return to.name === 'user.profile' || to.name === 'user.member-card' ? true : {name: 'user.profile'};
+        const allowed = ['user.profile', 'user.member-card']
+        if (profileStore.profile.pass_kind === 'member') allowed.push('agenda.index', 'agenda.item')
+        return allowed.includes(to.name as string) ? true : {name: 'user.profile'};
     }
 
     if (!profileStore.isActivated && !bypassActivationCheck) {

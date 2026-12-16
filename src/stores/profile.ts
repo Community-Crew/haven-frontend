@@ -23,6 +23,10 @@ interface UserProfile {
     } | null
     is_former_resident: boolean
     can_check_member_cards?: boolean
+    // What their Haven pass says, or null when they have none.
+    pass_kind?: 'member' | 'resident' | null
+    // Organises (or may check passes at) an activity with sign-ups.
+    can_check_in_activities?: boolean
     postal_address: PostalAddress | null
     anonymizes_at: string | null
     is_activated: boolean
