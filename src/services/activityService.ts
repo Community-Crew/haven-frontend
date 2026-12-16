@@ -56,6 +56,8 @@ export interface ActivityCheckIn {
     kind: 'member' | 'resident' | null;
     is_resident: boolean | null;
     checked_in_at: string | null;
+    // Their answers to questions shown at check-in, like a diet or an allergy.
+    answers: { label: string; value: string | boolean }[];
 }
 
 export const activityService = {

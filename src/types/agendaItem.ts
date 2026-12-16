@@ -32,6 +32,8 @@ export interface RegistrationQuestion {
     type: 'short' | 'long' | 'choice' | 'boolean';
     options: string[];
     required: boolean;
+    // Shown to whoever checks people in at the door.
+    show_at_check_in: boolean;
 }
 
 export type RegistrationAnswers = Record<string, string | boolean>

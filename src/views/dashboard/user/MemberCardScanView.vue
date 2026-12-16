@@ -148,7 +148,8 @@ async function check(code: string) {
   // Valid cards clear by themselves, so a queue keeps moving; anything else
   // stays until it's been read and tapped away.
   if (resumeTimer) clearTimeout(resumeTimer)
-  const checkedInFine = !checkIn.value || checkIn.value.result === 'checked_in'
+  // With answers to read (an allergy), wait for a tap instead.
+  const checkedInFine = !checkIn.value || (checkIn.value.result === 'checked_in' && !checkIn.value.answers?.length)
   if (tone.value === 'ok' && checkedInFine) {
     resumeTimer = setTimeout(next, 3000)
   }
@@ -258,6 +259,12 @@ onBeforeUnmount(() => {
                 :class="checkIn.result === 'checked_in' ? 'bg-white text-emerald-700' : 'bg-white text-red-700'">
             {{ $t(`member_card.scan.check_in.${checkIn.result}`) }}
           </span>
+          <dl v-if="checkIn?.answers?.length" class="mt-3 self-stretch rounded-xl bg-black/20 px-3 py-2 text-base space-y-0.5">
+            <div v-for="answer in checkIn.answers" :key="answer.label">
+              <dt class="inline font-semibold text-white/85">{{ answer.label }}:</dt>
+              <dd class="inline font-black"> {{ answer.value === true ? $t('activities.yes') : answer.value === false ? $t('activities.no') : answer.value }}</dd>
+            </div>
+          </dl>
           <template v-if="'member' in outcome && outcome.member">
             <span class="mt-4 text-2xl font-black [overflow-wrap:anywhere]">{{ outcome.member.name }}</span>
             <span v-if="outcome.member.is_member" class="mt-1 text-sm font-semibold text-white/90">
