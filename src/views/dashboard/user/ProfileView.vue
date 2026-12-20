@@ -7,7 +7,7 @@ import ContactDetailsCard from "@/components/user/ContactDetailsCard.vue"
 import MembershipCard from "@/components/user/MembershipCard.vue"
 import DeleteAccountCard from "@/components/user/DeleteAccountCard.vue"
 import SubletCard from "@/components/user/SubletCard.vue"
-import type {Locale, Theme, UserSettings} from '@/types/userSettings.ts'
+import type {AgendaDesign, Locale, Theme, UserSettingsUpdate} from '@/types/userSettings.ts'
 
 const profileStore = useProfileStore()
 
@@ -18,10 +18,11 @@ const locales: { value: Locale, label: string }[] = [
   {value: 'en', label: 'English'},
 ]
 const themes: Theme[] = ['system', 'light', 'dark']
+const agendaDesigns: AgendaDesign[] = ['classic', 'new']
 
 const settingsError = ref(false)
 
-async function updateSetting(changes: Partial<UserSettings>) {
+async function updateSetting(changes: UserSettingsUpdate) {
   settingsError.value = false
   try {
     await profileStore.updateSettings(changes)
@@ -176,6 +177,25 @@ async function handleLogout() {
                         : 'bg-haven-blue/5 text-haven-blue border-haven-blue/10 hover:bg-haven-blue/10 dark:bg-white/10 dark:text-haven-white dark:border-white/10 dark:hover:bg-white/20'"
                   >
                     {{ $t(`profile.settings.theme_${theme}`) }}
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 py-3 sm:items-center">
+                <span class="text-haven-blue/50 dark:text-white/50 font-semibold">{{ $t('profile.settings.agenda_design') }}</span>
+                <div class="sm:col-span-2 flex flex-wrap gap-2">
+                  <button
+                      v-for="design in agendaDesigns"
+                      :key="design"
+                      type="button"
+                      @click="updateSetting({preferences: {agenda_design: design}})"
+                      :aria-pressed="profileStore.preferences.agenda_design === design"
+                      class="px-3 py-1.5 rounded-lg text-xs font-black border transition-colors cursor-pointer"
+                      :class="profileStore.preferences.agenda_design === design
+                        ? 'bg-haven-blue text-white border-haven-blue dark:bg-haven-yellow dark:text-haven-blue dark:border-haven-yellow'
+                        : 'bg-haven-blue/5 text-haven-blue border-haven-blue/10 hover:bg-haven-blue/10 dark:bg-white/10 dark:text-haven-white dark:border-white/10 dark:hover:bg-white/20'"
+                  >
+                    {{ $t(`profile.settings.agenda_design_${design}`) }}
                   </button>
                 </div>
               </div>
