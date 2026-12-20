@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest'
 import type {Agenda} from '@/types/agenda.ts'
-import {dayKey, flattenAgendas, groupByDay, isOngoing, parseApiDate, relativeDay} from './agendaTimeline.ts'
+import {dayKey, flattenAgendas, groupByDay, isOngoing, organisationFilters, parseApiDate, relativeDay, sourceLabel} from './agendaTimeline.ts'
 
 const item = (id: number, start: string, end: string) => ({
     id,
@@ -51,5 +51,48 @@ describe('agenda timeline', () => {
         expect(relativeDay(new Date(2026, 11, 21), now)).toBe('tomorrow')
         expect(relativeDay(new Date(2026, 11, 22), now)).toBeNull()
         expect(dayKey(new Date(2026, 0, 5))).toBe('2026-01-05')
+    })
+
+    describe('with organisations', () => {
+        const org = (id: number, name: string) => ({id, name, slug: name.toLowerCase()})
+        const meteor = org(1, 'Meteor')
+        const crew = org(2, 'Haven Crew')
+        const vestide = org(3, 'Vestide')
+        const later = '2026-12-30 23:00:00'
+        const withOrg = (id: number, organisation: ReturnType<typeof org>) => ({...item(id, '2026-12-30 20:00:00', later), organisation})
+
+        const items = flattenAgendas([
+            {id: 1, slug: 'meteor', name: 'Meteor', items: [withOrg(1, meteor), withOrg(2, meteor)]},
+            {id: 2, slug: 'vestide', name: 'Vestide', items: [withOrg(3, vestide)]},
+            {id: 3, slug: 'events', name: 'Events', items: [withOrg(4, crew), withOrg(5, crew), withOrg(6, meteor)]},
+        ], now)
+
+        it('leaves out an organisation filter that repeats an agenda filter', () => {
+            const onlyOwnAgenda = flattenAgendas([
+                {id: 1, slug: 'meteor', name: 'Meteor', items: [withOrg(1, meteor)]},
+                {id: 2, slug: 'vestide', name: 'Vestide', items: [withOrg(3, vestide)]},
+                {id: 3, slug: 'events', name: 'Events', items: [withOrg(4, crew), withOrg(5, vestide)]},
+            ], now)
+
+            expect(organisationFilters(onlyOwnAgenda).map((o) => o.name)).toEqual(['Haven Crew', 'Vestide'])
+            expect(organisationFilters(items).map((o) => o.name)).toEqual(['Haven Crew', 'Meteor'])
+        })
+
+        it('offers no organisation filter that just shows everything', () => {
+            const one = flattenAgendas([
+                {id: 1, slug: 'a', name: 'A', items: [withOrg(1, crew)]},
+                {id: 2, slug: 'b', name: 'B', items: [withOrg(2, crew)]},
+            ], now)
+
+            expect(organisationFilters(one)).toEqual([])
+        })
+
+        it('names the organisation only when it differs from the agenda', () => {
+            const byId = new Map(items.map((i) => [i.id, i]))
+
+            expect(sourceLabel(byId.get(1)!)).toBe('Meteor')
+            expect(sourceLabel(byId.get(6)!)).toBe('Meteor · Events')
+            expect(sourceLabel(flattenAgendas([{id: 9, slug: 'x', name: 'X', items: [item(9, '2026-12-30 20:00:00', later)]}], now)[0]!)).toBe('X')
+        })
     })
 })
