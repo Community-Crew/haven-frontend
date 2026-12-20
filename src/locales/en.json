@@ -177,11 +177,32 @@
     "show_all": "Show all",
     "item_not_found": "This agenda item could not be found.",
     "description": "Description",
-    "host": "Host"
+    "host": "Host",
+    "timeline": {
+      "up_next": "Up next",
+      "happening_now": "Happening now",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "now": "Now",
+      "now_until": "Now, until {time}",
+      "going": "You're going",
+      "on_waitlist": "Waiting list #{position}",
+      "full": "Full · waiting list",
+      "spots_left": "1 spot left | {count} spots left",
+      "sign_up": "Sign up",
+      "filter_going": "Going",
+      "by": "By",
+      "jump_to_day": "Jump to a day",
+      "empty": "Nothing planned yet. Check back soon!",
+      "empty_filtered": "Nothing here right now. Try another filter.",
+      "load_failed": "The agenda could not be loaded.",
+      "retry": "Try again"
+    }
   },
   "home": {
     "title": "Home",
-    "subtitle": "Welcome to the Haven Community!\n\nThis website was created by and for the Haven Community. It’s the place to keep each other informed, discover activities, and make use of the amenities within Haven.\n\nCheck the calendar, book a common room, and stay connected with everything happening in the community.\n\nQuestions, ideas, or need help? Contact us at crew{'@'}havencommunity.nl."
+    "subtitle": "Welcome to the Haven Community!\n\nThis website was created by and for the Haven Community. It’s the place to keep each other informed, discover activities, and make use of the amenities within Haven.\n\nCheck the calendar, book a common room, and stay connected with everything happening in the community.\n\nQuestions, ideas, or need help? Contact us at crew{'@'}havencommunity.nl.",
+    "dismiss": "Hide this message"
   },
   "profile": {
     "title": "Your Profile",
@@ -247,7 +268,10 @@
       "theme_system": "System",
       "theme_light": "Light",
       "theme_dark": "Dark",
-      "save_failed": "Could not save your settings. Please try again."
+      "save_failed": "Could not save your settings. Please try again.",
+      "agenda_design": "Agenda",
+      "agenda_design_classic": "Classic",
+      "agenda_design_new": "New (beta)"
     },
     "delete_account": {
       "title": "Delete account",

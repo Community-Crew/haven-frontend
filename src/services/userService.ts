@@ -1,5 +1,5 @@
 import {privateApi} from './api.ts';
-import type {UserSettings} from '@/types/userSettings.ts';
+import type {UserSettings, UserSettingsUpdate} from '@/types/userSettings.ts';
 
 export interface MembershipDocument {
     id: number;
@@ -91,7 +91,7 @@ export const userService = {
         return response.data?.data || response.data;
     },
 
-    updateSettings: async (settings: Partial<UserSettings>): Promise<UserSettings> => {
+    updateSettings: async (settings: UserSettingsUpdate): Promise<UserSettings> => {
         const response = await privateApi.patch('/user/settings', settings);
 
         return response.data?.data || response.data;

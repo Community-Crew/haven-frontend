@@ -8,6 +8,8 @@ export interface AgendaItem {
     end_date: string;
     host?: string;
     agenda_id?: number;
+    // Who organises it: a commission, café Meteor, ...
+    organisation?: { id: number; name: string; slug: string } | null;
     // Null when people don't sign up for this one.
     registration?: AgendaItemRegistrationInfo | null;
 }

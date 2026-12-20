@@ -1,7 +1,7 @@
 import {defineStore} from 'pinia'
 import {userService, type MembershipApplication, type PostalAddress} from '@/services/userService'
 import {applyLocale, applyTheme} from '@/utils/preferences.ts'
-import type {UserSettings} from '@/types/userSettings.ts'
+import {DEFAULT_PREFERENCES, type UserPreferences, type UserSettings, type UserSettingsUpdate} from '@/types/userSettings.ts'
 import type {Sublet} from '@/types/sublet.ts'
 
 interface UserProfile {
@@ -70,6 +70,9 @@ export const useProfileStore = defineStore('profile', {
         hasAcceptedPrivacyPolicy: (state) => state.profile?.privacy_policy_accepted ?? true,
         // Existing users get a reminder rather than a block - see
         // ContactDetailsBanner.vue.
+        // Defaults until the profile has loaded (or for an older API
+        // without preferences).
+        preferences: (state): UserPreferences => ({...DEFAULT_PREFERENCES, ...state.profile?.settings?.preferences}),
         isMissingContactDetails: (state) => {
             const profile = state.profile
             if (!profile?.is_activated) return false
@@ -97,11 +100,16 @@ export const useProfileStore = defineStore('profile', {
 
         // Applies the change right away and saves it to the account; rolls
         // back and rethrows if saving fails.
-        async updateSettings(changes: Partial<UserSettings>) {
+        async updateSettings(changes: UserSettingsUpdate) {
             if (!this.profile) return
 
             const previous = {...this.profile.settings}
-            this.profile.settings = {...previous, ...changes}
+            this.profile.settings = {
+                ...previous,
+                ...changes,
+                // Partial on both sides: only the preferences sent change.
+                preferences: {...DEFAULT_PREFERENCES, ...previous.preferences, ...changes.preferences},
+            } as UserSettings
             applySettings(this.profile.settings)
 
             try {
@@ -111,6 +119,10 @@ export const useProfileStore = defineStore('profile', {
                 applySettings(previous)
                 throw error
             }
+        },
+
+        async updatePreferences(changes: Partial<UserPreferences>) {
+            await this.updateSettings({preferences: changes})
         },
 
         async updateContactDetails(details: { phone?: string; birth_date?: string; postal_address?: PostalAddress }) {

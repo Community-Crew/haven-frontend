@@ -177,11 +177,32 @@
     "show_all": "Alle Agenda's",
     "item_not_found": "Dit agendaonderdeel kon niet worden gevonden.",
     "description": "Omschrijving",
-    "host": "Host"
+    "host": "Host",
+    "timeline": {
+      "up_next": "Hierna",
+      "happening_now": "Nu bezig",
+      "today": "Vandaag",
+      "tomorrow": "Morgen",
+      "now": "Nu",
+      "now_until": "Nu, tot {time}",
+      "going": "Je gaat",
+      "on_waitlist": "Wachtlijst #{position}",
+      "full": "Vol · wachtlijst",
+      "spots_left": "Nog 1 plek | Nog {count} plekken",
+      "sign_up": "Aanmelden",
+      "filter_going": "Ik ga",
+      "by": "Door",
+      "jump_to_day": "Spring naar een dag",
+      "empty": "Nog niets gepland. Kijk binnenkort nog eens!",
+      "empty_filtered": "Hier staat nu niets. Probeer een ander filter.",
+      "load_failed": "De agenda kon niet geladen worden.",
+      "retry": "Opnieuw proberen"
+    }
   },
   "home": {
     "title": "Home",
-    "subtitle": "Welkom bij de Haven Community!\nDeze website is gemaakt door en voor de Haven Community. Het is dé plek om elkaar te informeren, activiteiten te ontdekken en gebruik te maken van de voorzieningen binnen Haven.\nBekijk de agenda, reserveer een algemene ruimte en blijf verbonden met alles wat er binnen de community gebeurt.\nVragen, ideeën of hulp nodig? Neem contact op via crew{'@'}havencommunity.nl."
+    "subtitle": "Welkom bij de Haven Community!\nDeze website is gemaakt door en voor de Haven Community. Het is dé plek om elkaar te informeren, activiteiten te ontdekken en gebruik te maken van de voorzieningen binnen Haven.\nBekijk de agenda, reserveer een algemene ruimte en blijf verbonden met alles wat er binnen de community gebeurt.\nVragen, ideeën of hulp nodig? Neem contact op via crew{'@'}havencommunity.nl.",
+    "dismiss": "Verberg dit bericht"
   },
   "profile": {
     "title": "Jouw Profiel",
@@ -247,7 +268,10 @@
       "theme_system": "Systeem",
       "theme_light": "Licht",
       "theme_dark": "Donker",
-      "save_failed": "Je instellingen konden niet worden opgeslagen. Probeer het opnieuw."
+      "save_failed": "Je instellingen konden niet worden opgeslagen. Probeer het opnieuw.",
+      "agenda_design": "Agenda",
+      "agenda_design_classic": "Klassiek",
+      "agenda_design_new": "Nieuw (bèta)"
     },
     "delete_account": {
       "title": "Account verwijderen",

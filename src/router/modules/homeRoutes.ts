@@ -13,9 +13,12 @@ export const homeRoutes: Array<RouteRecordRaw> = [
                 redirect: {name: 'home.index'},
             },
             {
+                // The agenda is the home page. home.index stays as the name
+                // everything redirects to ("go home"), and old links to
+                // /dashboard/home keep working.
                 path: 'home',
                 name: 'home.index',
-                component: () => import('@/views/dashboard/home/HomeView.vue'),
+                redirect: {name: 'agenda.index'},
             }
         ],
     },
