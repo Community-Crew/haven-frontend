@@ -11,7 +11,9 @@ import {
   flattenAgendas,
   groupByDay,
   isOngoing,
+  organisationFilters,
   relativeDay,
+  sourceLabel,
   startOfDay,
   type TimelineItem,
 } from '@/utils/agendaTimeline.ts'
@@ -80,13 +82,7 @@ const agendaOptions = computed(() => {
   return [...seen].map(([slug, name]) => ({slug, name}))
 })
 
-const organisationOptions = computed(() => {
-  const seen = new Map<number, string>()
-  for (const item of allItems.value) {
-    if (item.organisation) seen.set(item.organisation.id, item.organisation.name)
-  }
-  return [...seen].map(([id, name]) => ({id, name})).sort((a, b) => a.name.localeCompare(b.name))
-})
+const organisationOptions = computed(() => organisationFilters(allItems.value))
 
 const matches = (item: TimelineItem): boolean => {
   const current = filter.value
@@ -106,14 +102,15 @@ const items = computed(() => allItems.value.filter(matches))
 const days = computed(() => groupByDay(items.value, now.value))
 const upNext = computed(() => items.value[0] ?? null)
 
-// Agendas and organisations only when there's more than one to choose.
+// Agendas only when there's more than one to choose.
 const filterOptions = computed(() => [
   {filter: {kind: 'all'} as Filter, label: t('agendas.show_all')},
   ...(mine.value.length > 0 ? [{filter: {kind: 'going'} as Filter, label: `✓ ${t('agendas.timeline.filter_going')}`}] : []),
   ...(agendaOptions.value.length > 1
       ? agendaOptions.value.map((agenda) => ({filter: {kind: 'agenda', slug: agenda.slug} as Filter, label: agenda.name}))
       : []),
-  ...(organisationOptions.value.length > 1
+  // Organisations that would only repeat another filter are already left out.
+  ...(organisationOptions.value.length > 0
       ? organisationOptions.value.map((organisation) => ({filter: {kind: 'organisation', id: organisation.id} as Filter, label: `${t('agendas.timeline.by')} ${organisation.name}`}))
       : []),
 ])
@@ -239,9 +236,7 @@ onUnmounted(() => clearInterval(clock))
           <h3 class="text-xl sm:text-2xl font-black leading-tight text-haven-blue dark:text-haven-white">{{ upNext.title }}</h3>
           <p v-if="upNext.short_description" class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2">{{ upNext.short_description }}</p>
           <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-haven-blue/70 dark:text-haven-white/60">
-            <span v-if="upNext.organisation">{{ upNext.organisation.name }}</span>
-            <span v-if="upNext.organisation" aria-hidden="true">·</span>
-            <span>{{ upNext.agenda.name }}</span>
+            <span>{{ sourceLabel(upNext) }}</span>
             <span v-if="status(upNext)" class="ml-auto rounded-full px-2.5 py-1 text-[11px] font-black uppercase tracking-wide" :class="statusClass[status(upNext)!.tone]">
               {{ status(upNext)!.label }}
             </span>
@@ -309,7 +304,7 @@ onUnmounted(() => clearInterval(clock))
               <div class="min-w-0 flex-1 flex flex-col justify-center gap-1">
                 <p class="font-black leading-tight text-haven-blue dark:text-haven-white line-clamp-2">{{ item.title }}</p>
                 <p class="text-xs font-semibold text-haven-blue/60 dark:text-white/50 truncate">
-                  <template v-if="item.organisation">{{ item.organisation.name }} · </template>{{ item.agenda.name }}
+                  {{ sourceLabel(item) }}
                 </p>
                 <span v-if="status(item)" class="self-start rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wide" :class="statusClass[status(item)!.tone]">
                   {{ status(item)!.label }}

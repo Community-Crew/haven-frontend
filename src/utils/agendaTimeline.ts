@@ -75,3 +75,42 @@ export const relativeDay = (date: Date, now: Date): 'today' | 'tomorrow' | null 
     if (key === dayKey(addDays(now, 1))) return 'tomorrow'
     return null
 }
+
+const sameName = (a: string, b: string): boolean => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase()
+
+/**
+ * Where an item comes from, for under its title: "Organisation · Agenda",
+ * or just the agenda when the organisation has the same name (Meteor's
+ * activities in the Meteor agenda read "Meteor", not "Meteor · Meteor").
+ */
+export const sourceLabel = (item: TimelineItem): string =>
+    item.organisation && !sameName(item.organisation.name, item.agenda.name)
+        ? `${item.organisation.name} · ${item.agenda.name}`
+        : item.agenda.name
+
+/**
+ * The organisations worth a filter of their own, by name: one that would
+ * show exactly what one of the agenda filters already shows (Meteor, whose
+ * activities are all in the Meteor agenda), or simply everything, is left
+ * out, so nothing is offered twice.
+ */
+export const organisationFilters = (items: TimelineItem[]): {id: number; name: string}[] => {
+    const idsOf = (key: (item: TimelineItem) => string | number | undefined) => {
+        const groups = new Map<string | number, number[]>()
+        for (const item of items) {
+            const k = key(item)
+            if (k === undefined) continue
+            if (!groups.has(k)) groups.set(k, [])
+            groups.get(k)!.push(item.id)
+        }
+        return groups
+    }
+
+    const shown = new Set([...idsOf((item) => item.agenda.slug).values(), items.map((item) => item.id)].map((ids) => ids.join(',')))
+    const names = new Map(items.flatMap((item) => item.organisation ? [[item.organisation.id, item.organisation.name] as const] : []))
+
+    return [...idsOf((item) => item.organisation?.id)]
+        .filter(([, ids]) => !shown.has(ids.join(',')))
+        .map(([id]) => ({id: Number(id), name: names.get(Number(id))!}))
+        .sort((a, b) => a.name.localeCompare(b.name))
+}
