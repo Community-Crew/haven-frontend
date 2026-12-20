@@ -18,7 +18,7 @@ const locales: { value: Locale, label: string }[] = [
   {value: 'en', label: 'English'},
 ]
 const themes: Theme[] = ['system', 'light', 'dark']
-const agendaDesigns: AgendaDesign[] = ['classic', 'new']
+const agendaDesigns: AgendaDesign[] = ['new', 'classic']
 
 const settingsError = ref(false)
 
