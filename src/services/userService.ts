@@ -33,6 +33,12 @@ export interface MembershipApplication {
     documents_accepted: boolean;
 }
 
+export interface CalendarLink {
+    url: string;
+    // The same link as webcal://, which phones open as "subscribe".
+    webcal_url: string;
+}
+
 export const userService = {
     getCurrentUser: async () => {
         const response = await privateApi.get('/user');
@@ -89,6 +95,17 @@ export const userService = {
         const response = await privateApi.post('/user/membership-application', application);
 
         return response.data?.data || response.data;
+    },
+
+    // Made on first request; reset gives a new one and stops the old link.
+    getCalendarLink: async (): Promise<CalendarLink> => {
+        const response = await privateApi.get('/user/calendar-feed');
+        return response.data.data;
+    },
+
+    resetCalendarLink: async (): Promise<CalendarLink> => {
+        const response = await privateApi.post('/user/calendar-feed/reset');
+        return response.data.data;
     },
 
     updateSettings: async (settings: UserSettingsUpdate): Promise<UserSettings> => {

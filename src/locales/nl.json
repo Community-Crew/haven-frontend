@@ -262,6 +262,19 @@
       "banner": "Je gegevens zijn nog niet compleet. Tik hier om ze in te vullen."
     },
     "settings_title": "Instellingen",
+    "calendar": {
+      "title": "Agenda in je eigen app",
+      "description": "Zet alle Haven-activiteiten in je agenda-app (Apple, Google, Outlook). Ze worden vanzelf bijgewerkt, en waar je je voor hebt aangemeld staat er met een ✓ bij.",
+      "show": "Toon mijn agendalink",
+      "subscribe": "Toevoegen aan agenda",
+      "google": "Google Agenda",
+      "copy": "Kopieer",
+      "copied": "Gekopieerd",
+      "private": "Deze link is persoonlijk: wie hem heeft, ziet de agenda en je aanmeldingen. Deel hem niet.",
+      "reset": "Nieuwe link maken (de oude stopt)",
+      "reset_confirm": "Een nieuwe link maken? Agenda's die de oude link gebruiken, worden niet meer bijgewerkt.",
+      "failed": "De agendalink kon niet worden geladen. Probeer het opnieuw."
+    },
     "settings": {
       "language": "Taal",
       "theme": "Thema",

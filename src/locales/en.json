@@ -262,6 +262,19 @@
       "banner": "Your details are incomplete. Tap here to fill them in."
     },
     "settings_title": "Settings",
+    "calendar": {
+      "title": "Agenda in your own app",
+      "description": "Put all Haven activities in your calendar app (Apple, Google, Outlook). They update by themselves, and what you signed up for is marked with a ✓.",
+      "show": "Show my calendar link",
+      "subscribe": "Add to calendar",
+      "google": "Google Calendar",
+      "copy": "Copy",
+      "copied": "Copied",
+      "private": "This link is personal: whoever has it sees the agenda and your sign-ups. Don't share it.",
+      "reset": "Make a new link (the old one stops)",
+      "reset_confirm": "Make a new link? Calendars using the old link stop updating.",
+      "failed": "The calendar link could not be loaded. Please try again."
+    },
     "settings": {
       "language": "Language",
       "theme": "Theme",
