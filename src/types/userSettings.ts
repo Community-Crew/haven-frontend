@@ -22,5 +22,5 @@ export type UserSettingsUpdate = Partial<Omit<UserSettings, 'preferences'>> & {
 };
 
 export const DEFAULT_PREFERENCES: UserPreferences = {
-    agenda_design: 'classic',
+    agenda_design: 'new',
 };

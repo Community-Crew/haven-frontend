@@ -199,11 +199,6 @@
       "retry": "Try again"
     }
   },
-  "home": {
-    "title": "Home",
-    "subtitle": "Welcome to the Haven Community!\n\nThis website was created by and for the Haven Community. It’s the place to keep each other informed, discover activities, and make use of the amenities within Haven.\n\nCheck the calendar, book a common room, and stay connected with everything happening in the community.\n\nQuestions, ideas, or need help? Contact us at crew{'@'}havencommunity.nl.",
-    "dismiss": "Hide this message"
-  },
   "profile": {
     "title": "Your Profile",
     "subtitle": "See your email, and other personal info.",
@@ -271,7 +266,7 @@
       "save_failed": "Could not save your settings. Please try again.",
       "agenda_design": "Agenda",
       "agenda_design_classic": "Classic",
-      "agenda_design_new": "New (beta)"
+      "agenda_design_new": "New"
     },
     "delete_account": {
       "title": "Delete account",
