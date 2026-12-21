@@ -197,7 +197,8 @@
       "empty_filtered": "Nothing here right now. Try another filter.",
       "load_failed": "The agenda could not be loaded.",
       "retry": "Try again"
-    }
+    },
+    "announcement_close": "Close announcement"
   },
   "profile": {
     "title": "Your Profile",
