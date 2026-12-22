@@ -67,15 +67,17 @@ async function handleLogout() {
       </div>
 
       <!--
-        Desktop: profile, pass and settings on the left, what you fill in
-        or connect on the right. Mobile: the same, one column, in DOM order
-        (settings after connections, deleting and logging out last).
+        Desktop: two columns that each stack on their own (no shared rows,
+        so neither leaves a gap for the other). Mobile: the columns dissolve
+        (display: contents) and order-N interleaves them into one list:
+        profile, pass, unit, details, membership, sublet, connections,
+        settings, delete account, log out.
       -->
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-3 md:grid-rows-[auto_1fr_auto] md:items-start">
+      <div class="flex flex-col gap-6 md:grid md:grid-cols-3 md:items-start">
 
-        <div class="min-w-0 space-y-4 md:col-start-1 md:row-start-1">
+        <div class="contents md:flex md:flex-col md:gap-6 md:min-w-0">
           <div
-              class="bg-white/40 dark:bg-slate-800 p-6 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm text-center flex flex-col items-center">
+              class="order-1 bg-white/40 dark:bg-slate-800 p-6 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm text-center flex flex-col items-center">
             <div
                 class="h-20 w-20 rounded-full bg-haven-blue/5 dark:bg-white/10 border-2 border-haven-blue/10 dark:border-white/10 flex items-center justify-center text-haven-blue dark:text-haven-white font-black text-2xl mb-4 shadow-inner">
               {{ userProfile?.name?.charAt(0) || 'U' }}
@@ -93,18 +95,18 @@ async function handleLogout() {
 
           <!-- Colour of the pass itself: blue for members, yellow for residents. -->
           <router-link v-if="userProfile?.pass_kind" :to="{name: 'user.member-card'}"
-                       class="flex items-center justify-between gap-4 px-6 py-4 rounded-2xl font-black text-sm shadow-sm"
+                       class="order-2 flex items-center justify-between gap-4 px-6 py-4 rounded-2xl font-black text-sm shadow-sm"
                        :class="userProfile.pass_kind === 'member' ? 'bg-haven-blue text-haven-white' : 'bg-haven-yellow text-haven-blue'">
             <span>{{ $t('member_card.show') }}</span>
             <span class="text-xs tracking-widest">{{ userProfile.pass_kind === 'member' ? $t('member_card.kind.member') : $t('member_card.kind.resident') }} →</span>
           </router-link>
           <router-link v-if="userProfile?.can_check_member_cards || userProfile?.can_check_in_activities" :to="{name: 'user.member-card.scan'}"
-                       class="flex items-center justify-between gap-4 px-6 py-4 rounded-2xl bg-haven-yellow text-haven-blue font-black text-sm shadow-sm">
+                       class="order-3 flex items-center justify-between gap-4 px-6 py-4 rounded-2xl bg-haven-yellow text-haven-blue font-black text-sm shadow-sm">
             <span>{{ $t('member_card.scan.open') }}</span>
             <span aria-hidden="true">→</span>
           </router-link>
 
-          <div class="bg-white/40 dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm overflow-hidden">
+          <div class="order-4 bg-white/40 dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm overflow-hidden">
             <div class="px-6 py-4 border-b border-gray-100 dark:border-white/10 bg-white/60 dark:bg-white/5">
               <h3 class="font-black text-sm text-haven-blue dark:text-haven-white tracking-wide uppercase">
                 {{ $t('profile.unit_title') }}
@@ -135,17 +137,8 @@ async function handleLogout() {
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="min-w-0 space-y-6 md:col-span-2 md:col-start-2 md:row-span-2 md:row-start-1">
-          <ContactDetailsCard/>
-          <MembershipCard/>
-          <SubletCard/>
-          <ConnectionsCard/>
-        </div>
-
-        <div class="min-w-0 md:col-start-1 md:row-start-2">
-          <div class="bg-white/40 dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm overflow-hidden">
+          <div class="order-9 bg-white/40 dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm overflow-hidden">
             <div class="px-6 py-4 border-b border-gray-100 dark:border-white/10 bg-white/60 dark:bg-white/5">
               <h3 class="font-black text-sm text-haven-blue dark:text-haven-white tracking-wide uppercase">
                 {{ $t('profile.settings_title') }}
@@ -215,21 +208,24 @@ async function handleLogout() {
               {{ $t('profile.settings.save_failed') }}
             </p>
           </div>
-        </div>
 
-        <div class="min-w-0 md:col-span-2 md:col-start-2 md:row-start-3">
-          <DeleteAccountCard/>
-        </div>
-
-        <div class="min-w-0 md:col-start-1 md:row-start-3">
           <button
-            @click="handleLogout"
-            type="button"
-            class="w-full min-h-11 px-4 rounded-xl border border-red-200 text-xs font-black text-red-700 hover:bg-red-50 active:bg-red-100 dark:border-haven-red/40 dark:text-haven-pink dark:hover:bg-haven-red/10 dark:active:bg-haven-red/20 transition-colors cursor-pointer"
-        >
-          {{ $t('general.logout') }}
-        </button>
+              @click="handleLogout"
+              type="button"
+              class="order-11 w-full min-h-11 px-4 rounded-xl border border-red-200 text-xs font-black text-red-700 hover:bg-red-50 active:bg-red-100 dark:border-haven-red/40 dark:text-haven-pink dark:hover:bg-haven-red/10 dark:active:bg-haven-red/20 transition-colors cursor-pointer"
+          >
+            {{ $t('general.logout') }}
+          </button>
         </div>
+
+        <div class="contents md:flex md:flex-col md:gap-6 md:col-span-2 md:min-w-0">
+          <ContactDetailsCard class="order-5"/>
+          <MembershipCard class="order-6"/>
+          <SubletCard class="order-7"/>
+          <ConnectionsCard class="order-8"/>
+          <DeleteAccountCard class="order-10"/>
+        </div>
+
       </div>
 
     </div>
