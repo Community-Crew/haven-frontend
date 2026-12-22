@@ -271,6 +271,24 @@
       "reset_confirm": "Een nieuwe link maken? Agenda's die de oude link gebruiken, worden niet meer bijgewerkt.",
       "failed": "De agendalink kon niet worden geladen. Probeer het opnieuw."
     },
+    "discord": {
+      "title": "Discord",
+      "description": "Haven heeft een eigen Discord-server, alleen voor bewoners en leden. Koppel je Discord-account en je komt er direct in.",
+      "link": "Koppel Discord",
+      "linked": "Gekoppeld als {username}. Je hebt toegang tot de Haven-server.",
+      "linked_no_name": "Gekoppeld. Je hebt toegang tot de Haven-server.",
+      "unlink": "Ontkoppelen",
+      "unlink_confirm": "Discord ontkoppelen? Je verliest dan de toegang tot de kanalen in de Haven-server.",
+      "busy": "Bezig…",
+      "outcome": {
+        "linked": "Gelukt! Je zit nu in de Haven-server op Discord.",
+        "denied": "Je hebt het koppelen geannuleerd.",
+        "expired": "Dat duurde te lang. Probeer het opnieuw.",
+        "taken": "Dit Discord-account is al aan een ander Haven-account gekoppeld.",
+        "not_eligible": "Alleen bewoners en leden kunnen in de Discord-server.",
+        "failed": "Koppelen is niet gelukt. Probeer het later opnieuw."
+      }
+    },
     "settings": {
       "language": "Taal",
       "theme": "Thema",

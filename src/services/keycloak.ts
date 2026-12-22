@@ -5,6 +5,7 @@ import {Browser} from "@capacitor/browser";
 import {App} from "@capacitor/app";
 import {Preferences} from "@capacitor/preferences";
 import {useProfileStore} from "@/stores/profile";
+import {DISCORD_RETURN_EVENT} from "@/utils/discord";
 
 interface AuthState {
     isAuthenticated: boolean;
@@ -161,6 +162,13 @@ export const login = async (): Promise<void> => {
 const setupDeepLinkListener = () => {
     App.addListener('appUrlOpen', async (data: any) => {
         const url = new URL(data.url);
+
+        // Back from linking Discord (see DiscordCard.vue), not a login.
+        if (url.protocol === 'havenportal:' && url.host === 'discord') {
+            await Browser.close();
+            window.dispatchEvent(new CustomEvent(DISCORD_RETURN_EVENT, {detail: url.searchParams.get('discord')}));
+            return;
+        }
 
         if (url.host === 'authentication' || url.protocol === 'havenportal:') {
             await Browser.close();

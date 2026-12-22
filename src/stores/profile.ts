@@ -12,6 +12,14 @@ interface UserProfile {
     phone_verified?: boolean
     phone_verification_required?: boolean
     phone_verification_available?: boolean
+    // Access to Haven's Discord server: available = set up at all,
+    // eligible = resident or member, so they may link.
+    discord?: {
+        available: boolean
+        eligible: boolean
+        linked: boolean
+        username: string | null
+    }
     birth_date: string | null
     membership: {
         status: string
