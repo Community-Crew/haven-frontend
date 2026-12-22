@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import {computed, ref} from 'vue'
 import {useProfileStore} from '@/stores/profile'
-import {logout} from '@/services/keycloak'
 import AppLayout from "@/layouts/AppLayout.vue"
 import ContactDetailsCard from "@/components/user/ContactDetailsCard.vue"
 import MembershipCard from "@/components/user/MembershipCard.vue"
@@ -13,6 +12,7 @@ import type {AgendaDesign, Locale, Theme, UserSettingsUpdate} from '@/types/user
 const profileStore = useProfileStore()
 
 const userProfile = computed(() => profileStore.profile)
+const canScan = computed(() => !!userProfile.value?.can_check_member_cards || !!userProfile.value?.can_check_in_activities)
 
 const locales: { value: Locale, label: string }[] = [
   {value: 'nl', label: 'Nederlands'},
@@ -43,14 +43,6 @@ const formattedActivationDate = computed(() => {
     day: 'numeric'
   })
 })
-
-async function handleLogout() {
-  try {
-    await logout()
-  } catch (error) {
-    console.error('Logout operation failed:', error)
-  }
-}
 </script>
 
 <template>
@@ -70,8 +62,9 @@ async function handleLogout() {
         Desktop: two columns that each stack on their own (no shared rows,
         so neither leaves a gap for the other). Mobile: the columns dissolve
         (display: contents) and order-N interleaves them into one list:
-        profile, pass, unit, details, membership, sublet, connections,
-        settings, delete account, log out.
+        profile (with pass), unit (with the sublet link when there's no
+        sublet), details, membership, an open sublet, connections, settings,
+        delete account. Logging out lives in the navigation (AppLayout).
       -->
       <div class="flex flex-col gap-6 md:grid md:grid-cols-3 md:items-start">
 
@@ -91,20 +84,27 @@ async function handleLogout() {
             <p class="text-xs md:text-sm text-haven-blue/60 dark:text-white/60 font-semibold">
               Since: {{ formattedActivationDate }}
             </p>
+
+            <div v-if="userProfile?.pass_kind || canScan" class="mt-5 w-full space-y-2">
+              <!-- Colour of the pass itself: blue for members, yellow for
+                   residents. The ring keeps the blue one visible on the dark
+                   theme's blue page. -->
+              <router-link v-if="userProfile?.pass_kind" :to="{name: 'user.member-card'}"
+                           class="flex items-center justify-between gap-3 min-h-11 px-4 rounded-xl font-black text-xs md:text-sm shadow-sm"
+                           :class="userProfile.pass_kind === 'member'
+                             ? 'bg-haven-blue text-haven-white ring-1 ring-inset ring-white/25'
+                             : 'bg-haven-yellow text-haven-blue'">
+                <span>{{ $t('member_card.show') }}</span>
+                <span class="text-[10px] md:text-xs tracking-widest">{{ userProfile.pass_kind === 'member' ? $t('member_card.kind.member') : $t('member_card.kind.resident') }} →</span>
+              </router-link>
+              <router-link v-if="canScan" :to="{name: 'user.member-card.scan'}"
+                           class="flex items-center justify-between gap-3 min-h-11 px-4 rounded-xl border border-haven-blue/15 dark:border-white/15 text-haven-blue dark:text-haven-white font-black text-xs md:text-sm hover:bg-haven-blue/5 dark:hover:bg-white/10">
+                <span>{{ $t('member_card.scan.open') }}</span>
+                <span aria-hidden="true">→</span>
+              </router-link>
+            </div>
           </div>
 
-          <!-- Colour of the pass itself: blue for members, yellow for residents. -->
-          <router-link v-if="userProfile?.pass_kind" :to="{name: 'user.member-card'}"
-                       class="order-2 flex items-center justify-between gap-4 px-6 py-4 rounded-2xl font-black text-sm shadow-sm"
-                       :class="userProfile.pass_kind === 'member' ? 'bg-haven-blue text-haven-white' : 'bg-haven-yellow text-haven-blue'">
-            <span>{{ $t('member_card.show') }}</span>
-            <span class="text-xs tracking-widest">{{ userProfile.pass_kind === 'member' ? $t('member_card.kind.member') : $t('member_card.kind.resident') }} →</span>
-          </router-link>
-          <router-link v-if="userProfile?.can_check_member_cards || userProfile?.can_check_in_activities" :to="{name: 'user.member-card.scan'}"
-                       class="order-3 flex items-center justify-between gap-4 px-6 py-4 rounded-2xl bg-haven-yellow text-haven-blue font-black text-sm shadow-sm">
-            <span>{{ $t('member_card.scan.open') }}</span>
-            <span aria-hidden="true">→</span>
-          </router-link>
 
           <div class="order-4 bg-white/40 dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm overflow-hidden">
             <div class="px-6 py-4 border-b border-gray-100 dark:border-white/10 bg-white/60 dark:bg-white/5">
@@ -138,7 +138,9 @@ async function handleLogout() {
             </div>
           </div>
 
-          <div class="order-9 bg-white/40 dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm overflow-hidden">
+          <SubletCard v-if="!userProfile?.sublet" class="order-4"/>
+
+          <div class="order-10 bg-white/40 dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm overflow-hidden">
             <div class="px-6 py-4 border-b border-gray-100 dark:border-white/10 bg-white/60 dark:bg-white/5">
               <h3 class="font-black text-sm text-haven-blue dark:text-haven-white tracking-wide uppercase">
                 {{ $t('profile.settings_title') }}
@@ -208,22 +210,15 @@ async function handleLogout() {
               {{ $t('profile.settings.save_failed') }}
             </p>
           </div>
-
-          <button
-              @click="handleLogout"
-              type="button"
-              class="order-11 w-full min-h-11 px-4 rounded-xl border border-red-200 text-xs font-black text-red-700 hover:bg-red-50 active:bg-red-100 dark:border-haven-red/40 dark:text-haven-pink dark:hover:bg-haven-red/10 dark:active:bg-haven-red/20 transition-colors cursor-pointer"
-          >
-            {{ $t('general.logout') }}
-          </button>
         </div>
 
         <div class="contents md:flex md:flex-col md:gap-6 md:col-span-2 md:min-w-0">
           <ContactDetailsCard class="order-5"/>
           <MembershipCard class="order-6"/>
-          <SubletCard class="order-7"/>
+          <!-- An open sublet matters; otherwise it's a small link under Unit. -->
+          <SubletCard v-if="userProfile?.sublet" class="order-7"/>
           <ConnectionsCard class="order-8"/>
-          <DeleteAccountCard class="order-10"/>
+          <DeleteAccountCard class="order-11"/>
         </div>
 
       </div>

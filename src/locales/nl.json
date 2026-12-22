@@ -313,6 +313,8 @@
     },
     "sublet": {
       "title": "Onderverhuur",
+      "open_form": "Kamer tijdelijk onderverhuren?",
+      "close_form": "Annuleren",
       "intro": "Verhuur je je kamer tijdelijk onder? Vul de periode in. Je krijgt een code voor je subletter, waarmee die een eigen account voor jouw kamer activeert. Met het aanmaken van de code geef je toestemming.",
       "starts_on": "Eerste dag",
       "ends_on": "Laatste dag",

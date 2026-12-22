@@ -313,6 +313,8 @@
     },
     "sublet": {
       "title": "Subletting",
+      "open_form": "Subletting your room for a while?",
+      "close_form": "Cancel",
       "intro": "Subletting your room for a while? Enter the period. You get a code for your subletter, who uses it to activate their own account for your room. Creating the code is your permission.",
       "starts_on": "First day",
       "ends_on": "Last day",

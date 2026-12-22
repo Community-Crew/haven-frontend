@@ -9,6 +9,7 @@ import MissedPhotosModal from "@/components/reservations/MissedPhotosModal.vue";
 import ContactDetailsBanner from "@/components/user/ContactDetailsBanner.vue";
 import { navigationItems } from "@/config/navigation.ts";
 import { useProfileStore } from "@/stores/profile.ts";
+import { logout } from "@/services/keycloak";
 import packageInfo from '../../package.json' // 🏷️ Import your package JSON to grab the version
 
 const isCollapsed = ref(false)
@@ -24,6 +25,15 @@ const toggleSidebar = () => {
 
 const closeMoreMenu = () => {
   isMoreMenuOpen.value = false
+}
+
+async function handleLogout() {
+  closeMoreMenu()
+  try {
+    await logout()
+  } catch (error) {
+    console.error('Logout operation failed:', error)
+  }
 }
 
 onMounted(async () => {
@@ -108,6 +118,13 @@ const mobileOverflowItems = computed(() =>
             </div>
           </div>
         </router-link>
+
+        <button type="button" @click="handleLogout" :title="$t('general.logout')"
+                class="mx-3 mb-3 flex items-center gap-3 p-3 rounded-xl text-sm text-haven-pink hover:bg-white/10 transition-all cursor-pointer"
+                :class="isCollapsed ? 'justify-center' : ''">
+          <span class="text-lg" aria-hidden="true">⎋</span>
+          <span v-if="!isCollapsed" class="font-bold">{{ $t('general.logout') }}</span>
+        </button>
 
         <div v-if="!isCollapsed" class="px-6 pb-3 flex flex-col gap-0.5 text-[9px] font-bold text-white/30">
           <span class="font-mono tracking-wider">{{ appVersion }}<template v-if="apiVersion"> · API {{ apiVersion }}</template></span>
@@ -201,6 +218,11 @@ const mobileOverflowItems = computed(() =>
             </div>
             <span class="text-white/40 text-sm">➔</span>
           </router-link>
+
+          <button type="button" @click="handleLogout"
+                  class="p-3 rounded-2xl border border-haven-pink/30 text-haven-pink text-sm font-black cursor-pointer active:scale-95 transition-transform">
+            {{ $t('general.logout') }}
+          </button>
 
           <div class="text-center text-[10px] font-bold text-white/30 pt-1">
             <span class="font-mono tracking-widest">{{ appVersion }}<template v-if="apiVersion"> · API {{ apiVersion }}</template></span>
