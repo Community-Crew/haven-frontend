@@ -96,15 +96,9 @@ const outcomeIsGood = computed(() => outcome.value === 'linked')
 </script>
 
 <template>
-  <div v-if="discord?.available && (discord.eligible || discord.linked)"
-       class="bg-white/40 dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm overflow-hidden">
-    <div class="px-6 py-4 border-b border-gray-100 dark:border-white/10 bg-white/60 dark:bg-white/5">
-      <h3 class="font-black text-sm text-haven-blue dark:text-haven-white tracking-wide uppercase">
-        {{ $t('profile.discord.title') }}
-      </h3>
-    </div>
-
-    <div class="px-6 py-4 space-y-4 text-xs md:text-sm">
+  <!-- A section of ConnectionsCard, not a card of its own. -->
+  <section v-if="discord?.available && (discord.eligible || discord.linked)" class="px-6 py-4 space-y-3 text-xs md:text-sm">
+      <h4 class="font-black text-haven-blue dark:text-haven-white">{{ $t('profile.discord.title') }}</h4>
       <p v-if="outcome" class="font-bold" role="status"
          :class="outcomeIsGood ? 'text-emerald-600 dark:text-emerald-400' : 'text-haven-red'">
         {{ $t(`profile.discord.outcome.${outcome}`) }}
@@ -129,6 +123,5 @@ const outcomeIsGood = computed(() => outcome.value === 'linked')
       </template>
 
       <p v-if="failed" class="font-bold text-haven-red" role="alert">{{ $t('profile.discord.outcome.failed') }}</p>
-    </div>
-  </div>
+  </section>
 </template>

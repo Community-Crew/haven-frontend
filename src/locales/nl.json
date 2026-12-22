@@ -204,6 +204,7 @@
     "title": "Jouw Profiel",
     "subtitle": "Bekijk je email, en andere persoonlijke gegevens.",
     "unit_title": "Unit",
+    "connections_title": "Koppelingen",
     "unit": {
       "building": "Gebouw",
       "floor": "Verdieping",

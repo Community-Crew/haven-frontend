@@ -7,8 +7,7 @@ import ContactDetailsCard from "@/components/user/ContactDetailsCard.vue"
 import MembershipCard from "@/components/user/MembershipCard.vue"
 import DeleteAccountCard from "@/components/user/DeleteAccountCard.vue"
 import SubletCard from "@/components/user/SubletCard.vue"
-import CalendarLinkCard from "@/components/user/CalendarLinkCard.vue"
-import DiscordCard from "@/components/user/DiscordCard.vue"
+import ConnectionsCard from "@/components/user/ConnectionsCard.vue"
 import type {AgendaDesign, Locale, Theme, UserSettingsUpdate} from '@/types/userSettings.ts'
 
 const profileStore = useProfileStore()
@@ -67,25 +66,43 @@ async function handleLogout() {
         </p>
       </div>
 
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-3 md:grid-rows-[auto_1fr] md:items-start">
+      <!--
+        Desktop: profile, pass and settings on the left, what you fill in
+        or connect on the right. Mobile: the same, one column, in DOM order
+        (settings after connections, deleting and logging out last).
+      -->
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3 md:grid-rows-[auto_1fr_auto] md:items-start">
 
-        <div class="min-w-0 space-y-6">
-        <div
-            class="bg-white/40 dark:bg-slate-800 p-6 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm text-center flex flex-col items-center">
+        <div class="min-w-0 space-y-4 md:col-start-1 md:row-start-1">
           <div
-              class="h-20 w-20 rounded-full bg-haven-blue/5 dark:bg-white/10 border-2 border-haven-blue/10 dark:border-white/10 flex items-center justify-center text-haven-blue dark:text-haven-white font-black text-2xl mb-4 shadow-inner">
-            {{ userProfile?.name?.charAt(0) || 'U' }}
+              class="bg-white/40 dark:bg-slate-800 p-6 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm text-center flex flex-col items-center">
+            <div
+                class="h-20 w-20 rounded-full bg-haven-blue/5 dark:bg-white/10 border-2 border-haven-blue/10 dark:border-white/10 flex items-center justify-center text-haven-blue dark:text-haven-white font-black text-2xl mb-4 shadow-inner">
+              {{ userProfile?.name?.charAt(0) || 'U' }}
+            </div>
+            <h2 class="w-full text-xl font-black text-haven-blue dark:text-haven-white [overflow-wrap:anywhere]">
+              {{ userProfile?.name || 'Resident User' }}
+            </h2>
+            <p class="text-xs md:text-sm text-haven-blue/60 dark:text-white/60 font-semibold mb-3 w-full [overflow-wrap:anywhere]">
+              {{ userProfile?.email }}
+            </p>
+            <p class="text-xs md:text-sm text-haven-blue/60 dark:text-white/60 font-semibold">
+              Since: {{ formattedActivationDate }}
+            </p>
           </div>
-          <h2 class="w-full text-xl font-black text-haven-blue dark:text-haven-white [overflow-wrap:anywhere]">
-            {{ userProfile?.name || 'Resident User' }}
-          </h2>
-          <p class="text-xs md:text-sm text-haven-blue/60 dark:text-white/60 font-semibold mb-3 w-full [overflow-wrap:anywhere]">
-            {{ userProfile?.email }}
-          </p>
-          <p class="text-xs md:text-sm text-haven-blue/60 dark:text-white/60 font-semibold">
-            Since: {{ formattedActivationDate }}
-          </p>
-        </div>
+
+          <!-- Colour of the pass itself: blue for members, yellow for residents. -->
+          <router-link v-if="userProfile?.pass_kind" :to="{name: 'user.member-card'}"
+                       class="flex items-center justify-between gap-4 px-6 py-4 rounded-2xl font-black text-sm shadow-sm"
+                       :class="userProfile.pass_kind === 'member' ? 'bg-haven-blue text-haven-white' : 'bg-haven-yellow text-haven-blue'">
+            <span>{{ $t('member_card.show') }}</span>
+            <span class="text-xs tracking-widest">{{ userProfile.pass_kind === 'member' ? $t('member_card.kind.member') : $t('member_card.kind.resident') }} →</span>
+          </router-link>
+          <router-link v-if="userProfile?.can_check_member_cards || userProfile?.can_check_in_activities" :to="{name: 'user.member-card.scan'}"
+                       class="flex items-center justify-between gap-4 px-6 py-4 rounded-2xl bg-haven-yellow text-haven-blue font-black text-sm shadow-sm">
+            <span>{{ $t('member_card.scan.open') }}</span>
+            <span aria-hidden="true">→</span>
+          </router-link>
 
           <div class="bg-white/40 dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm overflow-hidden">
             <div class="px-6 py-4 border-b border-gray-100 dark:border-white/10 bg-white/60 dark:bg-white/5">
@@ -120,23 +137,14 @@ async function handleLogout() {
           </div>
         </div>
 
-        <div class="min-w-0 md:col-span-2 md:col-start-2 md:row-span-2 md:row-start-1 space-y-6">
+        <div class="min-w-0 space-y-6 md:col-span-2 md:col-start-2 md:row-span-2 md:row-start-1">
           <ContactDetailsCard/>
-          <SubletCard/>
-          <!-- Colour of the pass itself: blue for members, yellow for residents. -->
-          <router-link v-if="userProfile?.pass_kind" :to="{name: 'user.member-card'}"
-                       class="flex items-center justify-between gap-4 px-6 py-4 rounded-2xl font-black text-sm shadow-sm"
-                       :class="userProfile.pass_kind === 'member' ? 'bg-haven-blue text-haven-white' : 'bg-haven-yellow text-haven-blue'">
-            <span>{{ $t('member_card.show') }}</span>
-            <span class="text-xs tracking-widest">{{ userProfile.pass_kind === 'member' ? $t('member_card.kind.member') : $t('member_card.kind.resident') }} →</span>
-          </router-link>
           <MembershipCard/>
-          <router-link v-if="userProfile?.can_check_member_cards || userProfile?.can_check_in_activities" :to="{name: 'user.member-card.scan'}"
-                       class="flex items-center justify-between gap-4 px-6 py-4 rounded-2xl bg-haven-yellow text-haven-blue font-black text-sm shadow-sm">
-            <span>{{ $t('member_card.scan.open') }}</span>
-            <span aria-hidden="true">→</span>
-          </router-link>
+          <SubletCard/>
+          <ConnectionsCard/>
+        </div>
 
+        <div class="min-w-0 md:col-start-1 md:row-start-2">
           <div class="bg-white/40 dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm overflow-hidden">
             <div class="px-6 py-4 border-b border-gray-100 dark:border-white/10 bg-white/60 dark:bg-white/5">
               <h3 class="font-black text-sm text-haven-blue dark:text-haven-white tracking-wide uppercase">
@@ -145,9 +153,9 @@ async function handleLogout() {
             </div>
 
             <div class="divide-y divide-gray-100 dark:divide-white/10 px-6 py-2 text-xs md:text-sm">
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 py-3 sm:items-center">
-                <span class="text-haven-blue/50 dark:text-white/50 font-semibold">{{ $t('profile.settings.language') }}</span>
-                <div class="sm:col-span-2 flex flex-wrap gap-2">
+              <div class="space-y-2 py-3">
+                <span class="block text-haven-blue/50 dark:text-white/50 font-semibold">{{ $t('profile.settings.language') }}</span>
+                <div class="flex flex-wrap gap-2">
                   <button
                       v-for="option in locales"
                       :key="option.value"
@@ -164,9 +172,9 @@ async function handleLogout() {
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 py-3 sm:items-center">
-                <span class="text-haven-blue/50 dark:text-white/50 font-semibold">{{ $t('profile.settings.theme') }}</span>
-                <div class="sm:col-span-2 flex flex-wrap gap-2">
+              <div class="space-y-2 py-3">
+                <span class="block text-haven-blue/50 dark:text-white/50 font-semibold">{{ $t('profile.settings.theme') }}</span>
+                <div class="flex flex-wrap gap-2">
                   <button
                       v-for="theme in themes"
                       :key="theme"
@@ -183,9 +191,9 @@ async function handleLogout() {
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 py-3 sm:items-center">
-                <span class="text-haven-blue/50 dark:text-white/50 font-semibold">{{ $t('profile.settings.agenda_design') }}</span>
-                <div class="sm:col-span-2 flex flex-wrap gap-2">
+              <div class="space-y-2 py-3">
+                <span class="block text-haven-blue/50 dark:text-white/50 font-semibold">{{ $t('profile.settings.agenda_design') }}</span>
+                <div class="flex flex-wrap gap-2">
                   <button
                       v-for="design in agendaDesigns"
                       :key="design"
@@ -207,23 +215,21 @@ async function handleLogout() {
               {{ $t('profile.settings.save_failed') }}
             </p>
           </div>
-
-          <CalendarLinkCard/>
-
-          <DiscordCard/>
-
-          <DeleteAccountCard/>
-
         </div>
 
-        <!-- Last in the DOM so it ends the page on mobile; under Unit on desktop. -->
-        <button
+        <div class="min-w-0 md:col-span-2 md:col-start-2 md:row-start-3">
+          <DeleteAccountCard/>
+        </div>
+
+        <div class="min-w-0 md:col-start-1 md:row-start-3">
+          <button
             @click="handleLogout"
             type="button"
-            class="w-full min-h-11 px-4 rounded-xl border border-red-200 text-xs font-black text-red-700 hover:bg-red-50 active:bg-red-100 dark:border-haven-red/40 dark:text-haven-pink dark:hover:bg-haven-red/10 dark:active:bg-haven-red/20 transition-colors cursor-pointer md:col-start-1 md:row-start-2"
+            class="w-full min-h-11 px-4 rounded-xl border border-red-200 text-xs font-black text-red-700 hover:bg-red-50 active:bg-red-100 dark:border-haven-red/40 dark:text-haven-pink dark:hover:bg-haven-red/10 dark:active:bg-haven-red/20 transition-colors cursor-pointer"
         >
           {{ $t('general.logout') }}
         </button>
+        </div>
       </div>
 
     </div>

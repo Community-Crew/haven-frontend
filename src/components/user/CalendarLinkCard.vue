@@ -52,17 +52,12 @@ const secondary = 'flex-1 min-h-11 px-4 inline-flex items-center justify-center 
 </script>
 
 <template>
-  <div class="bg-white/40 dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm overflow-hidden">
-    <div class="px-6 py-4 border-b border-gray-100 dark:border-white/10 bg-white/60 dark:bg-white/5">
-      <h3 class="font-black text-sm text-haven-blue dark:text-haven-white tracking-wide uppercase">
-        {{ $t('profile.calendar.title') }}
-      </h3>
-    </div>
-
-    <div class="px-6 py-4 space-y-4 text-xs md:text-sm">
+  <!-- A section of ConnectionsCard, not a card of its own. -->
+  <section class="px-6 py-4 space-y-3 text-xs md:text-sm">
+      <h4 class="font-black text-haven-blue dark:text-haven-white">{{ $t('profile.calendar.title') }}</h4>
       <p class="text-haven-blue/70 dark:text-white/70 font-medium">{{ $t('profile.calendar.description') }}</p>
 
-      <button v-if="!link" type="button" @click="load()" :disabled="busy" :class="primary" class="w-full">
+      <button v-if="!link" type="button" @click="load()" :disabled="busy" :class="primary" class="w-full sm:w-auto sm:flex-none">
         {{ $t('profile.calendar.show') }}
       </button>
 
@@ -93,6 +88,5 @@ const secondary = 'flex-1 min-h-11 px-4 inline-flex items-center justify-center 
       </template>
 
       <p v-if="failed" class="font-bold text-haven-red" role="alert">{{ $t('profile.calendar.failed') }}</p>
-    </div>
-  </div>
+  </section>
 </template>
