@@ -28,6 +28,8 @@ const minEnd = computed(() => {
 
 const isSaving = ref(false)
 const confirmingEnd = ref(false)
+// Rarely needed, so the form stays folded away until asked for.
+const showForm = ref(false)
 const error = ref<string | null>(null)
 const copied = ref(false)
 
@@ -112,7 +114,13 @@ const secondaryButton = 'w-full sm:w-auto px-5 py-3 rounded-xl border border-gra
 </script>
 
 <template>
-  <div v-if="isVisible"
+  <!-- No sublet: just a small link, the card only once asked for. -->
+  <button v-if="isVisible && !sublet && !showForm" type="button" @click="showForm = true"
+          class="-mt-3 w-full text-left px-1 text-xs font-bold text-haven-blue/60 dark:text-white/60 underline underline-offset-2 hover:text-haven-blue dark:hover:text-white cursor-pointer">
+    {{ $t('profile.sublet.open_form') }}
+  </button>
+
+  <div v-else-if="isVisible"
        class="bg-white/40 dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm overflow-hidden">
     <div class="px-6 py-4 border-b border-gray-100 dark:border-white/10 bg-white/60 dark:bg-white/5">
       <h3 class="font-black text-sm text-haven-blue dark:text-haven-white tracking-wide uppercase">
@@ -161,11 +169,12 @@ const secondaryButton = 'w-full sm:w-auto px-5 py-3 rounded-xl border border-gra
         </template>
       </template>
 
-      <!-- No sublet yet: create one. -->
+      <!-- Create one. -->
       <form v-else class="space-y-4" @submit.prevent="create">
         <p class="font-medium text-haven-blue/80 dark:text-white/80">{{ $t('profile.sublet.intro') }}</p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- One column: in the left, narrow column on desktop too. -->
+        <div class="grid grid-cols-1 gap-3">
           <div class="space-y-1">
             <label for="sublet-starts-on" :class="labelClass">{{ $t('profile.sublet.starts_on') }}</label>
             <input id="sublet-starts-on" v-model="startsOn" type="date" required :min="today" :class="inputClass"/>
@@ -180,9 +189,14 @@ const secondaryButton = 'w-full sm:w-auto px-5 py-3 rounded-xl border border-gra
 
         <p v-if="error" class="font-bold text-haven-red" role="alert">{{ error }}</p>
 
-        <button type="submit" :disabled="isSaving || !endsOn" :class="primaryButton">
-          {{ $t('profile.sublet.create') }}
-        </button>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button type="submit" :disabled="isSaving || !endsOn" :class="primaryButton">
+            {{ $t('profile.sublet.create') }}
+          </button>
+          <button type="button" @click="showForm = false" :disabled="isSaving" :class="secondaryButton">
+            {{ $t('profile.sublet.close_form') }}
+          </button>
+        </div>
       </form>
     </div>
   </div>

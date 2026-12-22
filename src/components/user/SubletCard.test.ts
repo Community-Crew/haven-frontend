@@ -39,14 +39,14 @@ describe('SubletCard', () => {
         store.profile = null
     })
 
-    it('offers a resident to create a sublet', async () => {
+    it('offers a resident only a small link to set up a sublet', async () => {
         store.profile = resident()
 
         const text = await render()
 
-        expect(text).toContain('Onderverhuur')
-        expect(text).toContain('Code aanmaken')
-        expect(text).toContain('Eerste dag')
+        expect(text).toContain('Kamer tijdelijk onderverhuren?')
+        expect(text).not.toContain('Eerste dag')
+        expect(text).not.toContain('Code aanmaken')
     })
 
     it('shows the code to share while nobody used it', async () => {
