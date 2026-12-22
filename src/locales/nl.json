@@ -31,11 +31,16 @@
   },
   "phone_verification": {
     "start": "Verifieer via WhatsApp",
-    "open_again": "Open WhatsApp opnieuw",
     "explanation": "Bevestig dat dit nummer van jou is: stuur ons een code via WhatsApp. Dat kost je niets.",
-    "waiting": "Verstuur het bericht met {code} in WhatsApp en kom daarna terug. We wachten op je bericht…",
+    "waiting": "Verstuur het bericht in WhatsApp en kom daarna terug. We wachten op je bericht…",
     "verified": "Geverifieerd via WhatsApp",
-    "failed": "Verifiëren lukt nu niet. Probeer het later opnieuw."
+    "failed": "Verifiëren lukt nu niet. Probeer het later opnieuw.",
+    "open": "Open WhatsApp",
+    "manual": "Opent WhatsApp niet? Stuur dan zelf een WhatsApp-bericht met alleen deze code:",
+    "to": "Naar",
+    "message": "Bericht",
+    "copy": "Kopieer",
+    "copied": "Gekopieerd"
   },
   "room_scheduler": {
     "title": "Ruimteplanner",

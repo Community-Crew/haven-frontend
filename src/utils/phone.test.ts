@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest'
-import {countryOptions, isValidPhone, joinPhone, splitPhone} from './phone'
+import {countryOptions, isValidPhone, joinPhone, splitPhone, whatsAppNumber} from './phone'
 
 describe('joinPhone', () => {
     it('reads a number without a country code as the picked country', () => {
@@ -43,5 +43,16 @@ describe('countryOptions', () => {
         const options = countryOptions('nl')
         expect(options.find(o => o.code === 'NL')).toMatchObject({name: 'Nederland', dial: '+31', flag: '🇳🇱'})
         expect(options.length).toBeGreaterThan(200)
+    })
+})
+
+describe('whatsAppNumber', () => {
+    it('reads the number from a wa.me link', () => {
+        expect(whatsAppNumber('https://wa.me/31201234567?text=HAVEN-ABC123')).toBe('+31 20 123 4567')
+    })
+
+    it('ignores other links', () => {
+        expect(whatsAppNumber('https://example.com/31201234567')).toBeNull()
+        expect(whatsAppNumber('not a url')).toBeNull()
     })
 })

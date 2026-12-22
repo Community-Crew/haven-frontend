@@ -31,11 +31,16 @@
   },
   "phone_verification": {
     "start": "Verify with WhatsApp",
-    "open_again": "Open WhatsApp again",
     "explanation": "Confirm this number is yours by sending us a code on WhatsApp. It's free.",
-    "waiting": "Send the message with {code} in WhatsApp, then come back. Waiting for your message…",
+    "waiting": "Send the message in WhatsApp, then come back. Waiting for your message…",
     "verified": "Verified with WhatsApp",
-    "failed": "Verification isn't possible right now. Please try again later."
+    "failed": "Verification isn't possible right now. Please try again later.",
+    "open": "Open WhatsApp",
+    "manual": "WhatsApp didn't open? Send a WhatsApp message yourself with just this code:",
+    "to": "To",
+    "message": "Message",
+    "copy": "Copy",
+    "copied": "Copied"
   },
   "room_scheduler": {
     "title": "Room Scheduler",
