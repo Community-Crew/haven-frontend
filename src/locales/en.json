@@ -271,6 +271,24 @@
       "reset_confirm": "Make a new link? Calendars using the old link stop updating.",
       "failed": "The calendar link could not be loaded. Please try again."
     },
+    "discord": {
+      "title": "Discord",
+      "description": "Haven has its own Discord server, just for residents and members. Link your Discord account and you're in straight away.",
+      "link": "Link Discord",
+      "linked": "Linked as {username}. You have access to the Haven server.",
+      "linked_no_name": "Linked. You have access to the Haven server.",
+      "unlink": "Unlink",
+      "unlink_confirm": "Unlink Discord? You'll lose access to the channels in the Haven server.",
+      "busy": "Working…",
+      "outcome": {
+        "linked": "Done! You're now in the Haven server on Discord.",
+        "denied": "You cancelled linking.",
+        "expired": "That took too long. Please try again.",
+        "taken": "This Discord account is already linked to another Haven account.",
+        "not_eligible": "Only residents and members can join the Discord server.",
+        "failed": "Linking didn't work. Please try again later."
+      }
+    },
     "settings": {
       "language": "Language",
       "theme": "Theme",

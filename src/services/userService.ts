@@ -73,6 +73,19 @@ export const userService = {
         return response.data.data;
     },
 
+    // The Discord page to open. app: started in the iOS/Android app, so
+    // Discord's redirect comes back to havenportal://discord.
+    startDiscordLink: async (app: boolean): Promise<string> => {
+        const response = await privateApi.post('/user/discord', {app});
+        return response.data.data.url;
+    },
+
+    // Takes the Bewoner/Lid roles away; they stay in the server.
+    unlinkDiscord: async () => {
+        const response = await privateApi.delete('/user/discord');
+        return response.data?.data || response.data;
+    },
+
     activateAccount: async (code: string, phone: string) => {
         const response = await privateApi.post('/user/activate', {code, phone});
 

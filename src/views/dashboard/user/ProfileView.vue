@@ -8,6 +8,7 @@ import MembershipCard from "@/components/user/MembershipCard.vue"
 import DeleteAccountCard from "@/components/user/DeleteAccountCard.vue"
 import SubletCard from "@/components/user/SubletCard.vue"
 import CalendarLinkCard from "@/components/user/CalendarLinkCard.vue"
+import DiscordCard from "@/components/user/DiscordCard.vue"
 import type {AgendaDesign, Locale, Theme, UserSettingsUpdate} from '@/types/userSettings.ts'
 
 const profileStore = useProfileStore()
@@ -208,6 +209,8 @@ async function handleLogout() {
           </div>
 
           <CalendarLinkCard/>
+
+          <DiscordCard/>
 
           <DeleteAccountCard/>
 
