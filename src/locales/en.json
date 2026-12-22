@@ -204,6 +204,7 @@
     "title": "Your Profile",
     "subtitle": "See your email, and other personal info.",
     "unit_title": "Unit",
+    "connections_title": "Connections",
     "unit": {
       "building": "Building:",
       "floor": "Floor:",
