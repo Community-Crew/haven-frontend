@@ -62,3 +62,20 @@ export function joinPhone(country: CountryCode, national: string): string {
 export function isValidPhone(value: string): boolean {
     return !!parsePhoneNumberFromString(value, DEFAULT_COUNTRY)?.isValid()
 }
+
+/**
+ * The number a wa.me link sends to, readable (+31 20 123 4567), so someone
+ * whose WhatsApp didn't open can send the message by hand. Null for
+ * anything that isn't a wa.me link.
+ */
+export function whatsAppNumber(url: string): string | null {
+    try {
+        const parsed = new URL(url)
+        if (parsed.hostname !== 'wa.me') return null
+        const digits = parsed.pathname.replace(/\D/g, '')
+        if (!digits) return null
+        return parsePhoneNumberFromString(`+${digits}`)?.formatInternational() ?? `+${digits}`
+    } catch {
+        return null
+    }
+}
