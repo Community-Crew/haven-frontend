@@ -572,7 +572,9 @@
       "join_online": "Online meedoen",
       "leave_online": "Online stoppen",
       "open_stream": "Videolink openen",
-      "conditions": "Voorwaarden (art. 15.5 statuten)"
+      "conditions": "Voorwaarden (art. 15.5 statuten)",
+      "not_attending_room_only": "Je bent nog niet aangemeld. Het bestuur scant je pas bij de deur; daarna kun je hier stemmen.",
+      "later_room_only": "Tijdens de vergadering stem je in de zaal hier in de app. Dit wordt een uur voor de start actief."
     },
     "vote": {
       "open": "Stemming geopend",

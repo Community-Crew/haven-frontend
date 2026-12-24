@@ -64,6 +64,8 @@ export interface GeneralMeeting {
     minutes_url: string | null;
     electronic_voting: {
         conditions: string | null;
+        // Whether members can take part from elsewhere at all, or only in the room.
+        online_allowed: boolean;
         join_online: boolean;
         attending: boolean;
         online: boolean;

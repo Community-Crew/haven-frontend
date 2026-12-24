@@ -141,7 +141,9 @@ const secondaryButton = 'px-4 py-2 rounded-xl bg-haven-blue/10 dark:bg-white/10 
             <p v-if="electronic.attending" class="text-sm font-bold text-emerald-700 dark:text-emerald-300">
               {{ electronic.online ? $t('general_meetings.electronic.attending_online') : $t('general_meetings.electronic.attending_room') }}
             </p>
-            <p v-else class="text-sm text-haven-blue/80 dark:text-white/80">{{ $t('general_meetings.electronic.not_attending') }}</p>
+            <p v-else class="text-sm text-haven-blue/80 dark:text-white/80">
+              {{ electronic.online_allowed ? $t('general_meetings.electronic.not_attending') : $t('general_meetings.electronic.not_attending_room_only') }}
+            </p>
 
             <div class="flex flex-wrap gap-2">
               <button v-if="!electronic.attending && electronic.join_online" :class="primaryButton" :disabled="isBusy" @click="joinOnline">
@@ -155,7 +157,9 @@ const secondaryButton = 'px-4 py-2 rounded-xl bg-haven-blue/10 dark:bg-white/10 
               </button>
             </div>
           </template>
-          <p v-else class="text-sm text-haven-blue/80 dark:text-white/80">{{ $t('general_meetings.electronic.later') }}</p>
+          <p v-else class="text-sm text-haven-blue/80 dark:text-white/80">
+            {{ electronic.online_allowed ? $t('general_meetings.electronic.later') : $t('general_meetings.electronic.later_room_only') }}
+          </p>
 
           <details class="text-sm text-haven-blue/80 dark:text-white/80">
             <summary class="cursor-pointer font-bold">{{ $t('general_meetings.electronic.conditions') }}</summary>

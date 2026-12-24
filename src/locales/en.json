@@ -572,7 +572,9 @@
       "join_online": "Take part online",
       "leave_online": "Stop taking part online",
       "open_stream": "Open the video link",
-      "conditions": "Conditions (art. 15.5 of the statutes)"
+      "conditions": "Conditions (art. 15.5 of the statutes)",
+      "not_attending_room_only": "You haven't joined yet. The board scans your pass at the door; then you can vote here.",
+      "later_room_only": "During the meeting you vote here in the app, in the room. This becomes active an hour before the start."
     },
     "vote": {
       "open": "Vote open",
