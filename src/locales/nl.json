@@ -8,7 +8,8 @@
     "close": "Sluiten",
     "more_menu_title": "Functies & Instellingen",
     "faq": "Veelgestelde vragen",
-    "pass": "Pas"
+    "pass": "Pas",
+    "general_meetings": "ALV"
   },
   "general": {
     "loading": "Objecten laden...",
@@ -516,6 +517,79 @@
       "empty": "Nog niemand aangemeld.",
       "forbidden": "Alleen de organisator, de commissie en het bestuur kunnen de deelnemers zien.",
       "privacy": "Deel deze antwoorden niet verder dan nodig. Ze worden 30 dagen na de activiteit gewist."
+    }
+  },
+  "general_meetings": {
+    "title": "ALV",
+    "subtitle": "De algemene ledenvergaderingen van de vereniging: agenda, stukken, uitslagen en notulen.",
+    "load_failed": "De ALV's konden niet worden geladen. Probeer het later opnieuw.",
+    "empty": "Er zijn nog geen ALV's.",
+    "upcoming": "Komend",
+    "past": "Eerder",
+    "live": "Nu",
+    "has_agenda": "Agenda",
+    "has_minutes": "Notulen",
+    "attended": "Je was erbij",
+    "action_failed": "Dat lukte niet. Controleer je verbinding en probeer het opnieuw.",
+    "agenda": "Agenda",
+    "no_agenda": "Het bestuur heeft de agenda nog niet gepubliceerd.",
+    "candidates": "Kandidaten",
+    "document": "Stuk bekijken",
+    "minutes": "Notulen",
+    "open_minutes": "Notulen openen",
+    "types": {
+      "proposal": "Voorstel",
+      "statute_amendment": "Statutenwijziging",
+      "dissolution": "Ontbinding",
+      "election": "Verkiezing"
+    },
+    "choices": {
+      "for": "Voor",
+      "against": "Tegen",
+      "blank": "Blanco"
+    },
+    "outcomes": {
+      "adopted": "Aangenomen",
+      "rejected": "Verworpen",
+      "no_quorum": "Te weinig leden aanwezig",
+      "elected": "Gekozen: {name}",
+      "next_round": "Nieuwe stemronde",
+      "lot_needed": "Loting volgt"
+    },
+    "result": {
+      "numbers": "{for} voor, {against} tegen, {blank} blanco",
+      "blank": "{blank} blanco",
+      "acclamation": "Bij acclamatie",
+      "by_lot": "door loting",
+      "by_mail": "{count} per mail"
+    },
+    "electronic": {
+      "title": "Stemmen in de app",
+      "later": "Tijdens de vergadering stem je hier in de app, in de zaal of online. Dit wordt een uur voor de start actief.",
+      "not_attending": "Je bent nog niet aangemeld. In de zaal scant het bestuur je pas bij de deur; je kunt ook online meedoen.",
+      "attending_room": "Je bent aanwezig in de zaal. Je kunt hier stemmen zodra de voorzitter een stemming opent.",
+      "attending_online": "Je doet online mee. Volg de vergadering via de videolink; je kunt hier stemmen zodra de voorzitter een stemming opent.",
+      "join_online": "Online meedoen",
+      "leave_online": "Online stoppen",
+      "open_stream": "Videolink openen",
+      "conditions": "Voorwaarden (art. 15.5 statuten)",
+      "not_attending_room_only": "Je bent nog niet aangemeld. Het bestuur scant je pas bij de deur; daarna kun je hier stemmen.",
+      "later_room_only": "Tijdens de vergadering stem je in de zaal hier in de app. Dit wordt een uur voor de start actief."
+    },
+    "vote": {
+      "open": "Stemming geopend",
+      "round": "Stemronde {round}",
+      "secret": "Geheime stemming: wat je stemt wordt niet met je naam bewaard.",
+      "not_secret": "Open stemming: je stem wordt met je naam vastgelegd.",
+      "own": "Jouw stem",
+      "for_proxy": "Namens {name} (machtiging)",
+      "confirm": "Stem uitbrengen: {choice}",
+      "final": "Je stem is definitief en kan niet meer worden gewijzigd.",
+      "done": "Gestemd"
+    },
+    "advance": {
+      "title": "Vooraf stemmen per mail",
+      "text": "Kun je niet komen? Vanaf {from} kun je per mail stemmen over de agendapunten. Die stemmen tellen mee alsof je er was (art. 15.6 statuten)."
     }
   }
 }

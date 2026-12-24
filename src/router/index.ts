@@ -81,7 +81,7 @@ router.beforeEach(async (to) => {
     // sign up for members' activities.
     if (!profileStore.isActivated && profileStore.isFormerResident && !bypassActivationCheck) {
         const allowed = ['user.profile', 'user.member-card']
-        if (profileStore.profile.pass_kind === 'member') allowed.push('agenda.index', 'agenda.item')
+        if (profileStore.profile.pass_kind === 'member') allowed.push('agenda.index', 'agenda.item', 'general-meetings.index', 'general-meetings.show')
         return allowed.includes(to.name as string) ? true : {name: 'user.profile'};
     }
 
