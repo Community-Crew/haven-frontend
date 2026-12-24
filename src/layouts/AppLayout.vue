@@ -46,9 +46,10 @@ const profileStore = useProfileStore()
 // pass while they're a member.
 const visibleItems = computed(() => {
   const hasPass = !!profileStore.profile?.pass_kind
-  const items = navigationItems.filter(item => !item.needsPass || hasPass)
+  const isMember = profileStore.profile?.pass_kind === 'member'
+  const items = navigationItems.filter(item => (!item.needsPass || hasPass) && (!item.needsMembership || isMember))
   if (!profileStore.isFormerResident) return items
-  return profileStore.profile?.pass_kind === 'member' ? items.filter(item => ['agenda.index', 'user.member-card'].includes(item.to)) : []
+  return isMember ? items.filter(item => ['agenda.index', 'user.member-card', 'general-meetings.index'].includes(item.to)) : []
 })
 
 const mobilePrimaryItems = computed(() =>

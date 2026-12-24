@@ -8,7 +8,8 @@
     "close": "Close",
     "more_menu_title": "Features & Settings",
     "faq": "FAQ",
-    "pass": "Pass"
+    "pass": "Pass",
+    "general_meetings": "General meetings"
   },
   "general": {
     "loading": "Fetching objects...",
@@ -516,6 +517,77 @@
       "empty": "Nobody signed up yet.",
       "forbidden": "Only the organiser, the commission and the board can see the participants.",
       "privacy": "Don't share these answers further than needed. They are wiped 30 days after the activity."
+    }
+  },
+  "general_meetings": {
+    "title": "General meetings",
+    "subtitle": "The association's general meetings (ALV): agenda, documents, results and minutes.",
+    "load_failed": "The general meetings couldn't be loaded. Please try again later.",
+    "empty": "There are no general meetings yet.",
+    "upcoming": "Upcoming",
+    "past": "Earlier",
+    "live": "Now",
+    "has_agenda": "Agenda",
+    "has_minutes": "Minutes",
+    "attended": "You were there",
+    "action_failed": "That didn't work. Check your connection and try again.",
+    "agenda": "Agenda",
+    "no_agenda": "The board hasn't published the agenda yet.",
+    "candidates": "Candidates",
+    "document": "View document",
+    "minutes": "Minutes",
+    "open_minutes": "Open the minutes",
+    "types": {
+      "proposal": "Proposal",
+      "statute_amendment": "Change of the statutes",
+      "dissolution": "Dissolution",
+      "election": "Election"
+    },
+    "choices": {
+      "for": "For",
+      "against": "Against",
+      "blank": "Blank"
+    },
+    "outcomes": {
+      "adopted": "Adopted",
+      "rejected": "Rejected",
+      "no_quorum": "Not enough members present",
+      "elected": "Elected: {name}",
+      "next_round": "New round",
+      "lot_needed": "To be drawn by lot"
+    },
+    "result": {
+      "numbers": "{for} for, {against} against, {blank} blank",
+      "blank": "{blank} blank",
+      "acclamation": "By acclamation",
+      "by_lot": "by lot",
+      "by_mail": "{count} by mail"
+    },
+    "electronic": {
+      "title": "Voting in the app",
+      "later": "During the meeting you vote here in the app, in the room or online. This becomes active an hour before the start.",
+      "not_attending": "You haven't joined yet. In the room the board scans your pass at the door; you can also take part online.",
+      "attending_room": "You're in the room. You can vote here as soon as the chair opens a vote.",
+      "attending_online": "You're taking part online. Follow the meeting on the video link; you can vote here as soon as the chair opens a vote.",
+      "join_online": "Take part online",
+      "leave_online": "Stop taking part online",
+      "open_stream": "Open the video link",
+      "conditions": "Conditions (art. 15.5 of the statutes)"
+    },
+    "vote": {
+      "open": "Vote open",
+      "round": "Round {round}",
+      "secret": "Secret vote: what you vote isn't kept with your name.",
+      "not_secret": "Open vote: your vote is recorded with your name.",
+      "own": "Your vote",
+      "for_proxy": "For {name} (proxy)",
+      "confirm": "Cast vote: {choice}",
+      "final": "Your vote is final and can't be changed.",
+      "done": "Voted"
+    },
+    "advance": {
+      "title": "Voting in advance by mail",
+      "text": "Can't come? From {from} you can vote on the agenda items by mail. Those votes count as if you were there (art. 15.6 of the statutes)."
     }
   }
 }
