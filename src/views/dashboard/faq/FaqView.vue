@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
-import { useI18n } from 'vue-i18n'
+import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from "@/layouts/AppLayout.vue"
 import PageTitle from "@/components/utils/PageTitle.vue"
@@ -8,37 +7,27 @@ import LoadingPlaceholder from "@/components/utils/LoadingPlaceholder.vue"
 import FlowChart from "@/components/faq/FlowChart.vue"
 import { faqService } from "@/services/faqService.ts"
 import type { FaqCategory } from "@/types/faq.ts"
-import { sanitizeHtml } from "@/utils/sanitizeHtml.ts"
+import { useFaqSearch } from "@/composables/useFaqSearch.ts"
 import { openLink } from "@/utils/openLink.ts"
 
-const { locale } = useI18n()
 const router = useRouter()
 
 const categories = ref<FaqCategory[]>([])
 const isLoading = ref(true)
 const loadFailed = ref(false)
 
-const search = ref('')
-const activeCategory = ref<number | null>(null)
+const { search, activeCategory, visibleCategories, localized } = useFaqSearch(categories)
 const openQuestions = ref(new Set<number>())
 
 onMounted(async () => {
   try {
-    categories.value = await faqService.getFaq()
+    categories.value = await faqService.getResidentFaq()
   } catch {
     loadFailed.value = true
   } finally {
     isLoading.value = false
   }
 })
-
-// English falls back to the Dutch text where nothing was translated.
-const localized = (dutch: string, english: string | null) =>
-    locale.value === 'en' && english ? english : dutch
-
-// For searching: the answer's text without its HTML.
-const plainText = (html: string) =>
-    new DOMParser().parseFromString(html, 'text/html').body.textContent ?? ''
 
 // Links in an answer go through openLink(), so an app path stays inside the
 // app instead of reloading it (and on iOS/Android, leaving it).
@@ -56,28 +45,6 @@ const toggle = (id: number) => {
   next.has(id) ? next.delete(id) : next.add(id)
   openQuestions.value = next
 }
-
-// Searching ignores the category filter, so nothing is hidden behind a chip.
-const visibleCategories = computed(() => {
-  const query = search.value.trim().toLowerCase()
-
-  return categories.value
-      .filter(category => query || activeCategory.value === null || category.id === activeCategory.value)
-      .map(category => ({
-        id: category.id,
-        icon: category.icon,
-        title: localized(category.title, category.title_en),
-        flowchart: category.flowchart?.length ? category.flowchart : null,
-        questions: category.questions
-            .map(question => ({
-              id: question.id,
-              question: localized(question.question, question.question_en),
-              answer: sanitizeHtml(localized(question.answer, question.answer_en)),
-            }))
-            .filter(question => !query || `${question.question} ${plainText(question.answer)}`.toLowerCase().includes(query)),
-      }))
-      .filter(category => category.questions.length || (!query && category.flowchart))
-})
 
 const isOpen = (id: number) => openQuestions.value.has(id) || !!search.value
 </script>
@@ -118,7 +85,7 @@ const isOpen = (id: number) => openQuestions.value.has(id) || !!search.value
               :class="activeCategory === category.id ? 'bg-haven-blue text-white dark:bg-haven-yellow dark:text-haven-blue' : 'bg-white/60 dark:bg-white/10 text-haven-blue dark:text-white/80'"
               @click="activeCategory = category.id"
           >
-            {{ category.icon }} {{ localized(category.title, category.title_en) }}
+            {{ category.icon }} {{ localized(category, 'title') }}
           </button>
         </div>
 

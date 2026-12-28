@@ -406,7 +406,14 @@
     "all": "All",
     "no_results": "No questions match your search.",
     "load_failed": "The FAQ couldn't be loaded. Please try again later.",
-    "empty": "There are no questions yet."
+    "empty": "There are no questions yet.",
+    "public_subtitle": "All about living at Haven, the rooms and the app.",
+    "categories": "Topics",
+    "step_by_step": "See it step by step",
+    "show_all": "All frequently asked questions",
+    "residents_title": "Do you live at Haven?",
+    "residents_text": "As a resident, the portal also has the answers that are only for residents.",
+    "residents_open": "Go to the residents' FAQ"
   },
   "member_card": {
     "title": "Haven pass",

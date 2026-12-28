@@ -33,7 +33,7 @@ export type VideoBlock = { type: 'video'; provider: 'youtube' | 'vimeo'; video_i
 export type RoomsBlock = { type: 'rooms' } & Text<'title'>
 export type AgendaBlock = { type: 'agenda'; agenda_id: number | null; limit: number } & Text<'title'>
 export type BoardBlock = { type: 'board'; show: 'all' | 'board' | 'commissions' } & Text<'title'>
-export type FaqBlock = { type: 'faq'; category_id: number | null } & Text<'title'>
+export type FaqBlock = { type: 'faq'; category_id: number | null; limit: number } & Text<'title'>
 
 export type PageBlock =
     | RichTextBlock | HeroBlock | ImageTextBlock | GalleryBlock | CardsBlock | ButtonsBlock

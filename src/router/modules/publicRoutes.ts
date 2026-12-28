@@ -17,6 +17,11 @@ export const publicRoutes: Array<RouteRecordRaw> = [
                 component: () => import('@/views/public/HomeView.vue'),
             },
             {
+                path: 'faq',
+                name: 'public.faq',
+                component: () => import('@/views/public/PublicFaqView.vue'),
+            },
+            {
                 path: 'page-preview/:id(\\d+)',
                 name: 'public.page-preview',
                 component: () => import('@/views/public/PagePreviewView.vue'),
