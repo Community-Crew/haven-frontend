@@ -16,6 +16,12 @@ export const publicPageService = {
         return response.data.data;
     },
 
+    // Includes unpublished changes; rejects when the link expired.
+    getPreview: async (id: string, signature: { expires: string; signature: string }): Promise<PublicPage> => {
+        const response = await publicApi.get(`/page-previews/${encodeURIComponent(id)}`, {params: signature});
+        return response.data.data;
+    },
+
     // Everyone whose position is marked public.
     getBoard: async (): Promise<BoardMember[]> => {
         const response = await publicApi.get('/board');

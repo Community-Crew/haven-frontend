@@ -1,16 +1,14 @@
 <script setup lang="ts">
-import {computed, onUnmounted, ref, watch} from 'vue'
+import {ref, watch} from 'vue'
 import {useRouter} from 'vue-router'
 import {isAxiosError} from 'axios'
 import {publicPageService} from '@/services/publicPageService.ts'
 import type {PublicPage} from '@/types/publicPage.ts'
-import {useLocalized} from '@/composables/useLocalized.ts'
 import LoadingPlaceholder from '@/components/utils/LoadingPlaceholder.vue'
-import PageBlocks from '@/components/pages/PageBlocks.vue'
+import PageArticle from '@/components/pages/PageArticle.vue'
 
 const props = defineProps<{ slug: string }>()
 
-const localized = useLocalized()
 const router = useRouter()
 
 const page = ref<PublicPage | null>(null)
@@ -41,17 +39,6 @@ watch(() => props.slug, async (slug) => {
     if (slug === props.slug) isLoading.value = false
   }
 }, {immediate: true})
-
-const title = computed(() => page.value ? localized(page.value, 'title') : '')
-const summary = computed(() => page.value ? localized(page.value, 'summary') : '')
-
-const siteTitle = document.title
-watch(title, (value) => {
-  document.title = value ? `${value} - ${siteTitle}` : siteTitle
-})
-onUnmounted(() => {
-  document.title = siteTitle
-})
 </script>
 
 <template>
@@ -66,11 +53,5 @@ onUnmounted(() => {
     </p>
   </div>
 
-  <article v-else-if="page" class="space-y-10">
-    <header class="max-w-3xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-black text-haven-blue dark:text-white tracking-tight">{{ title }}</h1>
-      <p v-if="summary" class="mt-3 text-base text-slate-500 dark:text-slate-400">{{ summary }}</p>
-    </header>
-    <PageBlocks :key="page.slug" :blocks="page.blocks"/>
-  </article>
+  <PageArticle v-else-if="page" :key="page.slug" :page="page"/>
 </template>

@@ -177,7 +177,9 @@
     "load_failed": "Deze pagina kon niet worden geladen. Probeer het later opnieuw.",
     "video": "Video",
     "play": "Afspelen via {provider}",
-    "no_activities": "Er staan geen activiteiten gepland."
+    "no_activities": "Er staan geen activiteiten gepland.",
+    "preview": "Voorbeeld - dit is nog niet zo te zien voor bezoekers.",
+    "preview_failed": "Dit voorbeeld kon niet worden geladen. De link is misschien verlopen; open een nieuwe vanuit het beheer."
   },
   "agendas": {
     "title": "Agenda's",

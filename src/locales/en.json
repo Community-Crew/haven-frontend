@@ -177,7 +177,9 @@
     "load_failed": "This page couldn't be loaded. Please try again later.",
     "video": "Video",
     "play": "Play on {provider}",
-    "no_activities": "No activities planned."
+    "no_activities": "No activities planned.",
+    "preview": "Preview - visitors don't see it like this yet.",
+    "preview_failed": "This preview couldn't be loaded. The link may have expired; open a new one from the admin."
   },
   "agendas": {
     "title": "Agendas",

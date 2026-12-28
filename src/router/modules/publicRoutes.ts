@@ -17,6 +17,12 @@ export const publicRoutes: Array<RouteRecordRaw> = [
                 component: () => import('@/views/public/HomeView.vue'),
             },
             {
+                path: 'page-preview/:id(\\d+)',
+                name: 'public.page-preview',
+                component: () => import('@/views/public/PagePreviewView.vue'),
+                props: true,
+            },
+            {
                 // Made by admins, e.g. /about-us. Fixed routes win from
                 // this one; the API's PublicPage::RESERVED_SLUGS keeps
                 // pages off their addresses - add new top-level routes there.
