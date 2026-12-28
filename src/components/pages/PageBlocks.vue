@@ -14,7 +14,7 @@ import AgendaBlock from './AgendaBlock.vue'
 import BoardBlock from './BoardBlock.vue'
 import FaqBlock from './FaqBlock.vue'
 
-defineProps<{ blocks: PageBlock[] }>()
+defineProps<{ blocks: PageBlock[]; hasTitle?: boolean }>()
 
 // A type that isn't here is skipped: the installed app can be older than
 // the API.
@@ -35,9 +35,9 @@ const components: Partial<Record<string, Component>> = {
 </script>
 
 <template>
-  <div class="space-y-12">
+  <div class="space-y-14 md:space-y-20">
     <template v-for="(block, index) in blocks" :key="index">
-      <component :is="components[block.type]" v-if="components[block.type]" :block="block"/>
+      <component :is="components[block.type]" v-if="components[block.type]" :block="block" v-bind="block.type === 'hero' ? {asTitle: index === 0 && !hasTitle} : {}"/>
     </template>
   </div>
 </template>

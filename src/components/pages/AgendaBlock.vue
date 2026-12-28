@@ -24,11 +24,13 @@ const when = (item: AgendaItem) => parseApiDate(item.start_date)
     <BlockTitle :block="block"/>
     <LoadingPlaceholder :is-loading="isLoading"/>
     <p v-if="!isLoading && !items.length" class="text-sm text-slate-500 dark:text-slate-400">{{ $t('public_page.no_activities') }}</p>
-    <ul class="space-y-3">
-      <li v-for="item in items" :key="item.id" class="rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/60 dark:border-white/10 shadow-sm p-5">
-        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">{{ when(item) }}</p>
-        <h3 class="mt-1 font-black text-haven-blue dark:text-white">{{ item.title }}</h3>
+    <ul v-if="items.length" class="max-w-3xl border-t border-slate-200 dark:border-white/10">
+      <li v-for="item in items" :key="item.id" class="grid gap-1 sm:grid-cols-[14rem_1fr] sm:gap-6 border-b border-slate-200 dark:border-white/10 py-4">
+        <p class="text-slate-600 dark:text-slate-300">{{ when(item) }}</p>
+        <div>
+        <h3 class="font-bold text-haven-blue dark:text-white">{{ item.title }}</h3>
         <p v-if="item.short_description" class="mt-1 text-sm text-slate-600 dark:text-slate-300">{{ item.short_description }}</p>
+        </div>
       </li>
     </ul>
   </section>

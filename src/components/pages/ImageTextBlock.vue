@@ -16,7 +16,7 @@ const localized = useLocalized()
         :src="block.image_url"
         :alt="localized(block, 'alt')"
         loading="lazy"
-        class="w-full aspect-[4/3] object-cover rounded-3xl"
+        class="w-full aspect-[4/3] object-cover rounded-2xl"
         :class="block.image_side === 'right' ? 'md:order-2' : ''"
     />
     <div>

@@ -27,7 +27,7 @@ const questions = computed(() => items.value.map(question => ({
 </script>
 
 <template>
-  <section v-if="isLoading || questions.length" class="max-w-3xl mx-auto">
+  <section v-if="isLoading || questions.length" class="max-w-3xl">
     <BlockTitle :block="block"/>
     <LoadingPlaceholder :is-loading="isLoading"/>
     <template v-if="questions.length">

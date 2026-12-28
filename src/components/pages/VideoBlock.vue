@@ -21,9 +21,9 @@ const embedUrl = computed(() => {
 </script>
 
 <template>
-  <section class="max-w-3xl mx-auto">
+  <section class="max-w-3xl">
     <BlockTitle :block="block"/>
-    <div class="aspect-video rounded-3xl overflow-hidden bg-haven-blue">
+    <div class="aspect-video rounded-2xl overflow-hidden bg-haven-blue">
       <iframe
           v-if="isPlaying"
           :src="embedUrl"
