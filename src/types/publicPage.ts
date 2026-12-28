@@ -1,16 +1,13 @@
 // Dutch text plus an optional English translation (null = not translated,
 // show the Dutch) - same split as the FAQ. See useLocalized().
 
-export interface PublicPageSummary {
+export interface PublicPage {
     slug: string;
     title: string;
     title_en: string | null;
     summary: string | null;
     summary_en: string | null;
     updated_at: string;
-}
-
-export interface PublicPage extends PublicPageSummary {
     blocks: PageBlock[];
 }
 
@@ -44,4 +41,19 @@ export interface BoardMember {
     title: string;
     // Null for the board itself, otherwise the commission's name.
     organisation: string | null;
+}
+
+export interface MenuItem {
+    label: string;
+    label_en: string | null;
+    // Null when it only opens its submenu.
+    url: string | null;
+    children: MenuItem[];
+}
+
+export interface PublicSite {
+    // Slug of the page shown at /, or null when there is none.
+    home: string | null;
+    header: MenuItem[];
+    footer: MenuItem[];
 }

@@ -13,8 +13,8 @@ export const publicRoutes: Array<RouteRecordRaw> = [
         children: [
             {
                 path: '',
-                name: 'public.wip',
-                component: () => import('@/views/public/WipView.vue'),
+                name: 'public.home',
+                component: () => import('@/views/public/HomeView.vue'),
             },
             {
                 // Made by admins, e.g. /about-us. Fixed routes win from

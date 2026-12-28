@@ -1,11 +1,11 @@
 import {publicApi} from "@/services/api.ts";
-import type {BoardMember, PublicPage, PublicPageSummary} from "@/types/publicPage.ts";
+import type {BoardMember, PublicPage, PublicSite} from "@/types/publicPage.ts";
 
 // Public, edited by admins in Filament (Content → Public pages).
 export const publicPageService = {
-    // Every published page in order, without its content.
-    getPages: async (): Promise<PublicPageSummary[]> => {
-        const response = await publicApi.get('/pages');
+    // The menus and which page is the home page - see usePublicSite().
+    getSite: async (): Promise<PublicSite> => {
+        const response = await publicApi.get('/site');
         return response.data.data;
     },
 

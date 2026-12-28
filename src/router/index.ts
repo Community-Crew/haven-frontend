@@ -30,7 +30,7 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to) => {
-    if (Capacitor.isNativePlatform() && to.name === 'public.wip') {
+    if (Capacitor.isNativePlatform() && to.name === 'public.home') {
         return {name: 'home.index'};
     }
 
