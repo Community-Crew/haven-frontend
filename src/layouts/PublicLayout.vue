@@ -7,6 +7,8 @@ import { usePublicSite } from "@/composables/usePublicSite.ts";
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { useLocalized } from "@/composables/useLocalized.ts";
+import "@fontsource/caprasimo/latin-400.css";
+import "@fontsource/caprasimo/latin-ext-400.css";
 
 const localized = useLocalized();
 const router = useRouter();

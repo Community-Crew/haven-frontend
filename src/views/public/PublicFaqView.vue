@@ -47,7 +47,7 @@ onUnmounted(() => {
 <template>
   <div class="space-y-10">
     <header class="rounded-2xl bg-haven-blue text-white px-6 py-10 md:px-12 md:py-14">
-      <h1 class="text-3xl md:text-4xl font-bold">{{ $t('faq.title') }}</h1>
+      <h1 class="haven-title text-4xl md:text-5xl text-haven-yellow">{{ $t('faq.title') }}</h1>
       <input
           v-model="search"
           type="search"
@@ -83,7 +83,7 @@ onUnmounted(() => {
         </p>
 
         <section v-for="category in visibleCategories" :key="category.id" class="space-y-5">
-          <h2 class="text-2xl font-bold text-haven-blue dark:text-white">{{ category.title }}</h2>
+          <h2 class="haven-title text-3xl text-haven-blue dark:text-white">{{ category.title }}</h2>
           <FaqList v-if="category.questions.length" :key="String(isSearching)" :questions="category.questions" :open="isSearching"/>
           <details v-if="category.flowchart && !isSearching" class="px-5 md:px-7">
             <summary class="font-semibold text-haven-blue dark:text-white cursor-pointer">{{ $t('faq.step_by_step') }}</summary>

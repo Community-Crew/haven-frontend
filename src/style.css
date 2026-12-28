@@ -8,8 +8,8 @@
     --color-haven-light-blue: #95d3de;
     --color-haven-black: #000000;
     --color-haven-red: #f05737;
-    /* Titles on the public pages; loaded in PageArticle.vue. */
-    --font-haven-title: 'DM Serif Display', Georgia, serif;
+    /* Titles on the public pages; loaded in PublicLayout.vue. */
+    --font-haven-title: 'Caprasimo', Georgia, serif;
     --color-haven-green: #305248;
     --color-haven-blue: #091d4b;
 

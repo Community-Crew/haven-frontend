@@ -3,8 +3,6 @@ import {computed, onUnmounted, watch} from 'vue'
 import type {PublicPage} from '@/types/publicPage.ts'
 import {useLocalized} from '@/composables/useLocalized.ts'
 import PageBlocks from './PageBlocks.vue'
-import '@fontsource/dm-serif-display/latin-400.css'
-import '@fontsource/dm-serif-display/latin-ext-400.css'
 
 const props = defineProps<{ page: PublicPage }>()
 
