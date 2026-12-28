@@ -7,6 +7,9 @@ export interface PublicPage {
     title_en: string | null;
     summary: string | null;
     summary_en: string | null;
+    // For the browser tab. Null: use the title.
+    seo_title: string | null;
+    seo_title_en: string | null;
     updated_at: string;
     blocks: PageBlock[];
 }

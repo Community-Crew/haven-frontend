@@ -11,11 +11,19 @@ const localized = useLocalized()
 const siteTitle = document.title
 const title = computed(() => localized(props.page, 'title'))
 
-watch(title, (value) => {
-  document.title = `${value} - ${siteTitle}`
+// For search engines, which do run JavaScript. Link previews don't: the API
+// serves those (docs/public-pages.md there).
+const description = document.createElement('meta')
+description.name = 'description'
+document.head.append(description)
+
+watch(() => [localized(props.page, 'seo_title') || title.value, localized(props.page, 'summary')] as const, ([tabTitle, summary]) => {
+  document.title = `${tabTitle} - ${siteTitle}`
+  description.content = summary
 }, {immediate: true})
 onUnmounted(() => {
   document.title = siteTitle
+  description.remove()
 })
 </script>
 
