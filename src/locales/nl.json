@@ -407,13 +407,12 @@
     "no_results": "Geen vragen gevonden.",
     "load_failed": "De veelgestelde vragen konden niet geladen worden. Probeer het later opnieuw.",
     "empty": "Er zijn nog geen vragen.",
-    "public_subtitle": "Alles over wonen bij Haven, de ruimtes en de app.",
-    "categories": "Onderwerpen",
-    "step_by_step": "Stap voor stap bekijken",
     "show_all": "Alle veelgestelde vragen",
-    "residents_title": "Woon je bij Haven?",
-    "residents_text": "Als bewoner vind je in het portaal ook de antwoorden die alleen voor bewoners zijn.",
-    "residents_open": "Naar de vragen voor bewoners"
+    "search_short": "Zoeken",
+    "step_by_step": "Bekijk de stappen",
+    "residents_text": "Woon je bij Haven? Sommige antwoorden staan alleen in het portaal.",
+    "residents_login": "Log in",
+    "residents_open": "Naar het portaal"
   },
   "member_card": {
     "title": "Haven-pas",

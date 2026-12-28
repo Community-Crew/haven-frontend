@@ -34,7 +34,7 @@ const questions = computed(() => items.value.map(question => ({
       <FaqList :questions="questions"/>
       <router-link
           :to="{name: 'public.faq', query: block.category_id === null ? {} : {category: block.category_id}}"
-          class="inline-block mt-5 text-sm font-black text-haven-blue dark:text-haven-yellow underline underline-offset-4"
+          class="inline-block mt-4 font-semibold text-haven-blue dark:text-white underline underline-offset-4"
       >
         {{ $t('faq.show_all') }}
       </router-link>
