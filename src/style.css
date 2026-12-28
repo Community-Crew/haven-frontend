@@ -9,7 +9,7 @@
     --color-haven-black: #000000;
     --color-haven-red: #f05737;
     /* Titles on the public pages; loaded in PublicLayout.vue. */
-    --font-haven-title: 'Caprasimo', Georgia, serif;
+    --font-haven-title: 'Fraunces', Georgia, serif;
     --color-haven-green: #305248;
     --color-haven-blue: #091d4b;
 
@@ -86,8 +86,8 @@
     }
 }
 
-/* This font has one weight. */
+/* The one weight PublicLayout.vue loads. */
 .haven-title {
     font-family: var(--font-haven-title);
-    font-weight: 400;
+    font-weight: 700;
 }
