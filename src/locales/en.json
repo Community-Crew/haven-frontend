@@ -408,7 +408,7 @@
     "load_failed": "The FAQ couldn't be loaded. Please try again later.",
     "empty": "There are no questions yet.",
     "show_all": "All frequently asked questions",
-    "search_short": "Search",
+    "categories": "Topics",
     "step_by_step": "Show the steps",
     "residents_text": "Do you live at Haven? Some answers are only in the portal.",
     "residents_login": "Log in",

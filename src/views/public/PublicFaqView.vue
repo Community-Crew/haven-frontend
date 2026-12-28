@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {computed, nextTick, onMounted, onUnmounted, ref, watch} from 'vue'
+import {computed, onMounted, onUnmounted, ref, watch} from 'vue'
 import {useRoute} from 'vue-router'
 import {useI18n} from 'vue-i18n'
 import {faqService} from '@/services/faqService.ts'
@@ -18,21 +18,18 @@ const categories = ref<FaqCategory[]>([])
 const isLoading = ref(true)
 const loadFailed = ref(false)
 
-const {search, visibleCategories} = useFaqSearch(categories)
+const {search, activeCategory, visibleCategories, localized} = useFaqSearch(categories)
 
 onMounted(async () => {
   try {
     categories.value = await faqService.getFaq()
+    // One category at a time, from a link like /faq?category=2 if it exists.
+    const linked = categories.value.find(category => String(category.id) === route.query.category)
+    activeCategory.value = (linked ?? categories.value[0])?.id ?? null
   } catch {
     loadFailed.value = true
   } finally {
     isLoading.value = false
-  }
-
-  // From a link to one category, like /faq?category=2.
-  if (route.query.category) {
-    await nextTick()
-    document.getElementById(`faq-${route.query.category}`)?.scrollIntoView()
   }
 })
 
@@ -48,39 +45,55 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="max-w-5xl mx-auto py-6 md:py-10">
-    <header class="grid gap-6 md:grid-cols-[1fr_20rem] md:items-end mb-12 md:mb-16">
-      <h1 class="text-3xl md:text-4xl font-bold text-haven-blue dark:text-white">{{ $t('faq.title') }}</h1>
+  <div class="space-y-10">
+    <header class="rounded-2xl bg-haven-blue text-white px-6 py-10 md:px-12 md:py-14">
+      <h1 class="text-3xl md:text-4xl font-bold">{{ $t('faq.title') }}</h1>
       <input
           v-model="search"
           type="search"
           :aria-label="$t('faq.search_placeholder')"
-          :placeholder="$t('faq.search_short')"
-          class="w-full rounded-md border border-slate-400 dark:border-white/30 bg-white dark:bg-transparent px-3 py-2 text-haven-blue dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-2 focus:outline-offset-1 focus:outline-haven-blue dark:focus:outline-haven-yellow"
+          :placeholder="$t('faq.search_placeholder')"
+          class="mt-6 w-full max-w-xl rounded-lg bg-white px-4 py-3 text-haven-blue placeholder:text-slate-500 focus:outline-3 focus:outline-offset-2 focus:outline-haven-yellow"
       />
     </header>
 
     <LoadingPlaceholder :is-loading="isLoading"/>
-    <p v-if="loadFailed" class="text-slate-700 dark:text-slate-300">{{ $t('faq.load_failed') }}</p>
+    <p v-if="loadFailed" class="py-8 text-center text-slate-600 dark:text-slate-300">{{ $t('faq.load_failed') }}</p>
 
-    <div v-if="!isLoading && !loadFailed" class="space-y-12 md:space-y-16" aria-live="polite">
-      <p v-if="!visibleCategories.length" class="text-slate-700 dark:text-slate-300">
-        {{ isSearching ? $t('faq.no_results') : $t('faq.empty') }}
-      </p>
+    <div v-if="!isLoading && !loadFailed" class="grid gap-8 lg:gap-12" :class="isSearching || categories.length < 2 ? 'max-w-3xl mx-auto' : 'lg:grid-cols-[17rem_1fr]'">
+      <nav v-if="!isSearching && categories.length > 1" :aria-label="$t('faq.categories')" class="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:sticky lg:top-6 lg:self-start">
+        <button
+            v-for="category in categories"
+            :key="category.id"
+            type="button"
+            :aria-pressed="activeCategory === category.id"
+            class="shrink-0 rounded-lg px-4 py-2.5 text-left font-semibold cursor-pointer transition-colors"
+            :class="activeCategory === category.id
+              ? 'bg-haven-blue text-white dark:bg-haven-yellow dark:text-haven-blue'
+              : 'bg-white dark:bg-slate-800 lg:bg-transparent lg:dark:bg-transparent text-haven-blue dark:text-white hover:bg-haven-blue/5 dark:hover:bg-white/5'"
+            @click="activeCategory = category.id"
+        >
+          <span class="whitespace-nowrap lg:whitespace-normal">{{ localized(category, 'title') }}</span>
+        </button>
+      </nav>
 
-      <section v-for="category in visibleCategories" :id="`faq-${category.id}`" :key="category.id" class="grid gap-4 md:grid-cols-[14rem_1fr] md:gap-10 scroll-mt-8">
-        <h2 class="text-lg font-bold text-haven-blue dark:text-white md:pt-4">{{ category.title }}</h2>
-        <div class="min-w-0">
+      <div class="min-w-0 space-y-10" aria-live="polite">
+        <p v-if="!visibleCategories.length" class="py-8 text-center text-slate-600 dark:text-slate-300">
+          {{ isSearching ? $t('faq.no_results') : $t('faq.empty') }}
+        </p>
+
+        <section v-for="category in visibleCategories" :key="category.id" class="space-y-5">
+          <h2 class="text-2xl font-bold text-haven-blue dark:text-white">{{ category.title }}</h2>
           <FaqList v-if="category.questions.length" :key="String(isSearching)" :questions="category.questions" :open="isSearching"/>
-          <details v-if="category.flowchart && !isSearching" class="mt-4 text-sm">
-            <summary class="cursor-pointer text-slate-700 dark:text-slate-300 hover:underline underline-offset-4">{{ $t('faq.step_by_step') }}</summary>
-            <div class="max-w-lg pt-6"><FlowChart :steps="category.flowchart"/></div>
+          <details v-if="category.flowchart && !isSearching" class="px-5 md:px-7">
+            <summary class="font-semibold text-haven-blue dark:text-white cursor-pointer">{{ $t('faq.step_by_step') }}</summary>
+            <div class="max-w-lg mx-auto pt-6"><FlowChart :steps="category.flowchart"/></div>
           </details>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
 
-    <p class="mt-14 md:mt-20 md:pl-66 text-slate-700 dark:text-slate-300">
+    <p class="border-t border-slate-200 dark:border-white/10 pt-6 text-slate-700 dark:text-slate-300">
       {{ $t('faq.residents_text') }}
       <router-link :to="{name: 'faq.index'}" class="font-semibold text-haven-blue dark:text-white underline underline-offset-4">{{ authState.isAuthenticated ? $t('faq.residents_open') : $t('faq.residents_login') }}</router-link>
     </p>
