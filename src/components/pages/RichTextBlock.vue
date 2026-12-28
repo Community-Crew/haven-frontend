@@ -9,5 +9,5 @@ const localized = useLocalized()
 </script>
 
 <template>
-  <PageHtml :html="localized(block, 'content')" class="max-w-3xl"/>
+  <PageHtml :html="localized(block, 'content')"/>
 </template>

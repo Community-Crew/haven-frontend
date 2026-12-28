@@ -9,7 +9,7 @@ const localized = useLocalized()
 </script>
 
 <template>
-  <div class="flex flex-wrap gap-3">
+  <div class="flex flex-wrap justify-center gap-3">
     <PageLink
         v-for="(item, index) in block.items"
         :key="index"

@@ -21,7 +21,7 @@ const embedUrl = computed(() => {
 </script>
 
 <template>
-  <section class="max-w-3xl">
+  <section>
     <BlockTitle :block="block"/>
     <div class="aspect-video rounded-2xl overflow-hidden bg-haven-blue">
       <iframe

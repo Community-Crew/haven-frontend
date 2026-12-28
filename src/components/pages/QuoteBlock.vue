@@ -8,7 +8,7 @@ const localized = useLocalized()
 </script>
 
 <template>
-  <figure class="max-w-2xl">
+  <figure class="text-center">
     <blockquote class="text-xl md:text-2xl font-semibold text-haven-blue dark:text-white">“{{ localized(block, 'text') }}”</blockquote>
     <figcaption v-if="block.author" class="mt-3 text-sm text-slate-500 dark:text-slate-400">{{ block.author }}</figcaption>
   </figure>

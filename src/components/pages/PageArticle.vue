@@ -31,7 +31,7 @@ onUnmounted(() => {
 
 <template>
   <article class="space-y-10">
-    <header v-if="!opensWithHero" class="max-w-3xl">
+    <header v-if="!opensWithHero" class="max-w-3xl mx-auto">
       <h1 class="haven-title text-4xl md:text-5xl text-haven-blue dark:text-white">{{ title }}</h1>
       <p v-if="localized(page, 'summary')" class="mt-3 text-base text-slate-500 dark:text-slate-400">{{ localized(page, 'summary') }}</p>
     </header>
