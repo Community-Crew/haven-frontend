@@ -1,26 +1,28 @@
 <script setup lang="ts">
-import type {BoardBlock, BoardMember} from '@/types/publicPage.ts'
+import type {BoardBlock} from '@/types/publicPage.ts'
 import {publicPageService} from '@/services/publicPageService.ts'
 import {useLiveBlock} from '@/composables/useLiveBlock.ts'
+import {mergeBoardMembers, type BoardPerson} from '@/utils/mergeBoardMembers.ts'
+import {brandTile} from '@/utils/brandColours.ts'
 import LoadingPlaceholder from '@/components/utils/LoadingPlaceholder.vue'
 import BlockTitle from './BlockTitle.vue'
 
 const props = defineProps<{ block: BoardBlock }>()
 
-const {items: members, isLoading} = useLiveBlock<BoardMember>(async () =>
-    (await publicPageService.getBoard()).filter(member =>
-        props.block.show === 'all' || (props.block.show === 'board') === (member.organisation === null)))
+const {items: members, isLoading} = useLiveBlock<BoardPerson>(async () =>
+    mergeBoardMembers((await publicPageService.getBoard()).filter(member =>
+        props.block.show === 'all' || (props.block.show === 'board') === (member.organisation === null))))
 </script>
 
 <template>
   <section v-if="isLoading || members.length">
     <BlockTitle :block="block"/>
     <LoadingPlaceholder :is-loading="isLoading"/>
-    <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
-      <li v-for="(member, index) in members" :key="index" class="rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/10 p-5">
-        <p class="font-bold text-haven-blue dark:text-white">{{ member.name }}</p>
-        <p class="text-sm text-slate-600 dark:text-slate-300">{{ member.title }}</p>
-        <p v-if="member.organisation" class="text-xs text-slate-500 dark:text-slate-400">{{ member.organisation }}</p>
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <li v-for="(person, index) in members" :key="index" class="rounded-xl p-6" :class="brandTile(index)">
+        <p class="haven-title text-2xl">{{ person.name }}</p>
+        <p v-for="title in person.titles" :key="title" class="mt-1">{{ title }}</p>
+        <p v-if="person.organisation" class="mt-3 text-sm">{{ person.organisation }}</p>
       </li>
     </ul>
   </section>
