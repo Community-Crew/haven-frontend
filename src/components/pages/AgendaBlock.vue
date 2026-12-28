@@ -20,16 +20,16 @@ const when = (item: AgendaItem) => parseApiDate(item.start_date)
 </script>
 
 <template>
-  <section>
+  <section class="rounded-2xl bg-haven-white text-haven-blue p-6 md:p-10 [&_h2]:!text-haven-blue">
     <BlockTitle :block="block"/>
     <LoadingPlaceholder :is-loading="isLoading"/>
-    <p v-if="!isLoading && !items.length" class="text-sm text-slate-500 dark:text-slate-400">{{ $t('public_page.no_activities') }}</p>
-    <ul v-if="items.length" class="max-w-3xl border-t border-slate-200 dark:border-white/10">
-      <li v-for="item in items" :key="item.id" class="grid gap-1 sm:grid-cols-[14rem_1fr] sm:gap-6 border-b border-slate-200 dark:border-white/10 py-4">
-        <p class="text-slate-600 dark:text-slate-300">{{ when(item) }}</p>
+    <p v-if="!isLoading && !items.length" class="text-sm">{{ $t('public_page.no_activities') }}</p>
+    <ul v-if="items.length" class="border-t border-haven-blue/20">
+      <li v-for="item in items" :key="item.id" class="grid gap-1 sm:grid-cols-[14rem_1fr] sm:gap-6 border-b border-haven-blue/20 py-4">
+        <p class="font-semibold">{{ when(item) }}</p>
         <div>
-        <h3 class="font-bold text-haven-blue dark:text-white">{{ item.title }}</h3>
-        <p v-if="item.short_description" class="mt-1 text-sm text-slate-600 dark:text-slate-300">{{ item.short_description }}</p>
+        <h3 class="font-bold">{{ item.title }}</h3>
+        <p v-if="item.short_description" class="mt-1 text-sm">{{ item.short_description }}</p>
         </div>
       </li>
     </ul>

@@ -8,6 +8,8 @@
     --color-haven-light-blue: #95d3de;
     --color-haven-black: #000000;
     --color-haven-red: #f05737;
+    /* Titles on the public pages; loaded in PageArticle.vue. */
+    --font-haven-title: 'DM Serif Display', Georgia, serif;
     --color-haven-green: #305248;
     --color-haven-blue: #091d4b;
 
@@ -82,4 +84,10 @@
     .webkit-scrolling-touch {
         -webkit-overflow-scrolling: touch;
     }
+}
+
+/* This font has one weight. */
+.haven-title {
+    font-family: var(--font-haven-title);
+    font-weight: 400;
 }
