@@ -167,12 +167,17 @@
     }
   },
   "public_layout": {
-    "brand_name": "",
+    "brand_name": "Haven Community",
     "nav": {
-      "explore_rooms": "",
-      "resident_login": ""
+      "resident_login": "Inloggen voor bewoners"
     },
-    "footer_all_rights": ""
+    "footer_all_rights": "Alle rechten voorbehouden"
+  },
+  "public_page": {
+    "load_failed": "Deze pagina kon niet worden geladen. Probeer het later opnieuw.",
+    "video": "Video",
+    "play": "Afspelen via {provider}",
+    "no_activities": "Er staan geen activiteiten gepland."
   },
   "agendas": {
     "title": "Agenda's",

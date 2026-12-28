@@ -167,12 +167,17 @@
     }
   },
   "public_layout": {
-    "brand_name": "",
+    "brand_name": "Haven Community",
     "nav": {
-      "explore_rooms": "",
-      "resident_login": ""
+      "resident_login": "Resident login"
     },
-    "footer_all_rights": ""
+    "footer_all_rights": "All rights reserved"
+  },
+  "public_page": {
+    "load_failed": "This page couldn't be loaded. Please try again later.",
+    "video": "Video",
+    "play": "Play on {provider}",
+    "no_activities": "No activities planned."
   },
   "agendas": {
     "title": "Agendas",
