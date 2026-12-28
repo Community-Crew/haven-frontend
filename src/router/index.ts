@@ -2,6 +2,7 @@ import {createRouter, createWebHistory, type RouteRecordRaw} from 'vue-router'
 import {Capacitor} from "@capacitor/core"
 import {authState, login} from "@/services/keycloak.ts"
 import {useProfileStore} from "@/stores/profile.ts";
+import {appRouteFor} from "@/utils/websiteRoutes.ts";
 
 const modules = import.meta.glob('./modules/*.ts', {eager: true})
 const moduleRoutes: Array<RouteRecordRaw> = []
@@ -30,8 +31,9 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to) => {
-    if (Capacitor.isNativePlatform() && to.name === 'public.home') {
-        return {name: 'home.index'};
+    const appRoute = Capacitor.isNativePlatform() ? appRouteFor(to) : null;
+    if (appRoute) {
+        return {name: appRoute};
     }
 
     const isPublic = to.matched.some((record) => record.meta.isPublic === true) && !to.path.startsWith('/dashboard');

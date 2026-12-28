@@ -51,4 +51,14 @@ describe('openLink', () => {
 
     expect(Browser.open).toHaveBeenCalledWith({url: 'https://vestide.nl'})
   })
+
+  it('opens a public page on the website on iOS/Android', async () => {
+    vi.mocked(Capacitor.isNativePlatform).mockReturnValueOnce(true)
+    const resolve = () => ({matched: [{meta: {websiteOnly: true}}], meta: {}, fullPath: '/contact'})
+
+    await openLink('/contact', {...router, resolve} as unknown as Router)
+
+    expect(Browser.open).toHaveBeenCalledWith({url: 'https://havencommunity.nl/contact'})
+    expect(router.push).not.toHaveBeenCalled()
+  })
 })

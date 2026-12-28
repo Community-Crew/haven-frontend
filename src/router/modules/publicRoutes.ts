@@ -9,17 +9,21 @@ export const publicRoutes: Array<RouteRecordRaw> = [
         // running on every non-public route) caused an authenticated,
         // not-yet-accepted visitor to bounce between "/" and the accept
         // page forever.
-        meta: {isPublic: true},
+        // websiteOnly: the iOS and Android apps don't have these pages; they
+        // show the portal's appRoute instead (utils/websiteRoutes.ts).
+        meta: {isPublic: true, websiteOnly: true},
         children: [
             {
                 path: '',
                 name: 'public.home',
                 component: () => import('@/views/public/HomeView.vue'),
+                meta: {appRoute: 'home.index'},
             },
             {
                 path: 'faq',
                 name: 'public.faq',
                 component: () => import('@/views/public/PublicFaqView.vue'),
+                meta: {appRoute: 'faq.index'},
             },
             {
                 path: 'page-preview/:id(\\d+)',
