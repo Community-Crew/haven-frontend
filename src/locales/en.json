@@ -167,12 +167,19 @@
     }
   },
   "public_layout": {
-    "brand_name": "",
+    "brand_name": "Haven Community",
     "nav": {
-      "explore_rooms": "",
-      "resident_login": ""
+      "resident_login": "Resident login"
     },
-    "footer_all_rights": ""
+    "footer_all_rights": "All rights reserved"
+  },
+  "public_page": {
+    "load_failed": "This page couldn't be loaded. Please try again later.",
+    "video": "Video",
+    "play": "Play on {provider}",
+    "no_activities": "No activities planned.",
+    "preview": "Preview - visitors don't see it like this yet.",
+    "preview_failed": "This preview couldn't be loaded. The link may have expired; open a new one from the admin."
   },
   "agendas": {
     "title": "Agendas",
@@ -399,7 +406,13 @@
     "all": "All",
     "no_results": "No questions match your search.",
     "load_failed": "The FAQ couldn't be loaded. Please try again later.",
-    "empty": "There are no questions yet."
+    "empty": "There are no questions yet.",
+    "show_all": "All frequently asked questions",
+    "categories": "Topics",
+    "step_by_step": "Show the steps",
+    "residents_text": "Do you live at Haven? Some answers are only in the portal.",
+    "residents_login": "Log in",
+    "residents_open": "Go to the portal"
   },
   "member_card": {
     "title": "Haven pass",

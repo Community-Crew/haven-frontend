@@ -167,12 +167,19 @@
     }
   },
   "public_layout": {
-    "brand_name": "",
+    "brand_name": "Haven Community",
     "nav": {
-      "explore_rooms": "",
-      "resident_login": ""
+      "resident_login": "Inloggen voor bewoners"
     },
-    "footer_all_rights": ""
+    "footer_all_rights": "Alle rechten voorbehouden"
+  },
+  "public_page": {
+    "load_failed": "Deze pagina kon niet worden geladen. Probeer het later opnieuw.",
+    "video": "Video",
+    "play": "Afspelen via {provider}",
+    "no_activities": "Er staan geen activiteiten gepland.",
+    "preview": "Voorbeeld - dit is nog niet zo te zien voor bezoekers.",
+    "preview_failed": "Dit voorbeeld kon niet worden geladen. De link is misschien verlopen; open een nieuwe vanuit het beheer."
   },
   "agendas": {
     "title": "Agenda's",
@@ -399,7 +406,13 @@
     "all": "Alles",
     "no_results": "Geen vragen gevonden.",
     "load_failed": "De veelgestelde vragen konden niet geladen worden. Probeer het later opnieuw.",
-    "empty": "Er zijn nog geen vragen."
+    "empty": "Er zijn nog geen vragen.",
+    "show_all": "Alle veelgestelde vragen",
+    "categories": "Onderwerpen",
+    "step_by_step": "Bekijk de stappen",
+    "residents_text": "Woon je bij Haven? Sommige antwoorden staan alleen in het portaal.",
+    "residents_login": "Log in",
+    "residents_open": "Naar het portaal"
   },
   "member_card": {
     "title": "Haven-pas",
