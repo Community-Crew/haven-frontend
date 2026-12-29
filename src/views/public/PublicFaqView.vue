@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {computed, onMounted, onUnmounted, ref, watch} from 'vue'
+import {computed, nextTick, onMounted, onUnmounted, ref, watch} from 'vue'
 import {useRoute} from 'vue-router'
 import {useI18n} from 'vue-i18n'
 import {faqService} from '@/services/faqService.ts'
@@ -9,6 +9,7 @@ import {useFaqSearch} from '@/composables/useFaqSearch.ts'
 import LoadingPlaceholder from '@/components/utils/LoadingPlaceholder.vue'
 import FlowChart from '@/components/faq/FlowChart.vue'
 import FaqList from '@/components/pages/FaqList.vue'
+import {SITE_NAME, showApp} from '@/utils/prerendered.ts'
 
 // The part of the FAQ everyone may read. Residents find all of it in the app.
 const {t} = useI18n()
@@ -30,17 +31,17 @@ onMounted(async () => {
     loadFailed.value = true
   } finally {
     isLoading.value = false
+    nextTick(showApp)
   }
 })
 
 const isSearching = computed(() => !!search.value.trim())
 
-const siteTitle = document.title
 watch(() => t('faq.title'), (title) => {
-  document.title = `${title} - ${siteTitle}`
+  document.title = `${title} - ${SITE_NAME}`
 }, {immediate: true})
 onUnmounted(() => {
-  document.title = siteTitle
+  document.title = SITE_NAME
 })
 </script>
 

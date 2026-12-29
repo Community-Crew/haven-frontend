@@ -171,7 +171,8 @@
     "nav": {
       "resident_login": "Resident login"
     },
-    "footer_all_rights": "All rights reserved"
+    "footer_all_rights": "All rights reserved",
+    "association": "Vereniging Haven Community is a non-profit association · Chamber of Commerce (KvK) 42260714 · Blauwe Loper 61 A, 5612 TA Eindhoven, the Netherlands"
   },
   "public_page": {
     "load_failed": "This page couldn't be loaded. Please try again later.",

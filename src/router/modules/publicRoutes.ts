@@ -43,9 +43,16 @@ export const publicRoutes: Array<RouteRecordRaw> = [
         ],
     },
     {
+        // Not among the pages above: the iOS and Android apps have this one.
         path: '/privacy-policy',
-        name: 'public.privacy-policy',
-        component: () => import('@/views/public/PrivacyPolicyView.vue'),
+        component: () => import('@/layouts/PublicLayout.vue'),
         meta: {isPublic: true},
+        children: [
+            {
+                path: '',
+                name: 'public.privacy-policy',
+                component: () => import('@/views/public/PrivacyPolicyView.vue'),
+            },
+        ],
     },
 ]

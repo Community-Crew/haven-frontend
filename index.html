@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <link rel="icon" href="/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- The web server replaces these comments with the page as plain HTML from
+         the API, for visitors without JavaScript, search engines and link
+         previews (docs/public-pages.md there). Elsewhere they do nothing. -->
+    <!--# block name="head" -->
     <title>Haven Community</title>
+    <!--# endblock -->
+    <!--# include virtual="/_html/head" stub="head" -->
     <script>
       // Apply the theme before first paint. ThemeSwitcher isn't always mounted
       // (on mobile it only lives in the "More" menu), so it can't be the one to do this.
@@ -31,6 +37,9 @@
     </style>
   </head>
   <body>
+    <!-- Shown instead of #app until that has loaded the page - see utils/prerendered.ts. -->
+    <!--# block name="body" --><!--# endblock -->
+    <div id="prerendered"><!--# include virtual="/_html/body" stub="body" --></div>
     <div id="app">
       <!-- Shown until Vue mounts (Keycloak + profile can take a few seconds); replaced on mount. -->
       <div class="boot-loader" role="status" aria-label="Loading"></div>

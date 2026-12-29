@@ -1,0 +1,187 @@
+/* The public pages as plain HTML from the API (resources/views/public/html
+   there), until the app takes over. Close to what PublicLayout.vue shows. */
+#prerendered:has(main) ~ #app {
+    display: none;
+}
+
+#prerendered {
+    a {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1.5rem;
+    }
+
+    nav a, .pre-brand {
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    main {
+        flex: 1;
+        width: 100%;
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 2.5rem 0;
+    }
+
+    h1, h2 {
+        font-family: var(--font-haven-title);
+        font-weight: 700;
+        color: var(--color-haven-blue);
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        line-height: 1.15;
+    }
+
+    h2 {
+        margin: 2rem 0 0.75rem;
+        font-size: 1.875rem;
+        line-height: 1.2;
+    }
+
+    h3 {
+        margin: 1.25rem 0 0.5rem;
+        font-weight: 700;
+    }
+
+    main p {
+        margin-bottom: 0.75rem;
+        line-height: 1.625;
+    }
+
+    main ul, main ol {
+        margin-bottom: 0.75rem;
+        padding-left: 1.25rem;
+        list-style: disc;
+    }
+
+    main ol {
+        list-style: decimal;
+    }
+
+    main li {
+        margin-bottom: 0.25rem;
+    }
+
+    main img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 1rem;
+    }
+
+    details {
+        padding: 1rem 0;
+        border-bottom: 1px solid rgb(127 127 127 / 0.3);
+    }
+
+    summary {
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .pre-page {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        padding: 1.5rem 1rem;
+        background: var(--color-slate-50, #f8fafc);
+        color: #1e293b;
+    }
+
+    .pre-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        width: 100%;
+        max-width: 76rem;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+        border-radius: 1.5rem;
+        background: white;
+    }
+
+    .pre-hero {
+        padding: 2.5rem 1.5rem;
+        border-radius: 1rem;
+        background: var(--color-haven-blue);
+        color: white;
+    }
+
+    .pre-hero :is(h1, h2) {
+        margin-top: 0;
+        color: var(--color-haven-yellow);
+    }
+
+    .pre-hero p {
+        margin-top: 1rem;
+    }
+
+    .pre-button {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        background: var(--color-haven-yellow);
+        color: var(--color-haven-blue);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .pre-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+        gap: 1rem;
+    }
+
+    .pre-card {
+        padding: 1.25rem;
+        border: 1px solid rgb(127 127 127 / 0.3);
+        border-radius: 0.75rem;
+    }
+
+    .pre-card h3 {
+        margin-top: 0;
+    }
+
+    .pre-footer {
+        padding-top: 1.5rem;
+        border-top: 1px solid rgb(127 127 127 / 0.3);
+        text-align: center;
+        font-size: 0.75rem;
+        line-height: 1.625;
+    }
+
+    .pre-footer nav {
+        justify-content: center;
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+    }
+}
+
+html.dark #prerendered {
+    .pre-page {
+        background: var(--color-slate-900, #0f172a);
+        color: #f1f5f9;
+    }
+
+    .pre-header {
+        background: var(--color-slate-800, #1e293b);
+    }
+
+    h1, h2 {
+        color: white;
+    }
+
+    .pre-hero :is(h1, h2) {
+        color: var(--color-haven-yellow);
+    }
+}

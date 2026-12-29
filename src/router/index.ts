@@ -3,6 +3,7 @@ import {Capacitor} from "@capacitor/core"
 import {authState, login} from "@/services/keycloak.ts"
 import {useProfileStore} from "@/stores/profile.ts";
 import {appRouteFor} from "@/utils/websiteRoutes.ts";
+import {forgetPrerenderedHead, showApp} from "@/utils/prerendered.ts";
 
 const modules = import.meta.glob('./modules/*.ts', {eager: true})
 const moduleRoutes: Array<RouteRecordRaw> = []
@@ -133,8 +134,13 @@ window.addEventListener('vite:preloadError', (event) => {
     }
 })
 
-router.afterEach((_to, _from, failure) => {
+router.afterEach((to, from, failure) => {
     if (failure) return
+    // Not the page the server sent (anymore).
+    if (from.matched.length && to.path !== from.path) {
+        forgetPrerenderedHead()
+        showApp()
+    }
     try {
         sessionStorage.removeItem(CHUNK_RELOAD_KEY)
     } catch {

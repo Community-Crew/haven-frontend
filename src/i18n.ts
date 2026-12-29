@@ -24,6 +24,10 @@ const getCookie = (name: string): string | null => {
 }
 
 const determineInitialLocale = (): string => {
+    // The language links of the page as plain HTML - see utils/prerendered.ts.
+    const linkedLocale = new URLSearchParams(window.location.search).get('lang')
+    if (linkedLocale === 'en' || linkedLocale === 'nl') return linkedLocale
+
     const cookieLocale = getCookie('user-locale')
     if (cookieLocale) return cookieLocale
 

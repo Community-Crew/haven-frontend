@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import { useRoute } from "vue-router";
 import AppLayout from "@/layouts/AppLayout.vue";
+import PublicLayout from "@/layouts/PublicLayout.vue";
 import DashboardNotFound from "@/views/utils/DashboardNotFound.vue";
 import PublicNotFound from "@/views/utils/PublicNotFound.vue";
 
@@ -17,7 +18,7 @@ const isDashboardPath = computed(() => {
     <DashboardNotFound />
   </AppLayout>
 
-  <div v-else>
+  <PublicLayout v-else>
     <PublicNotFound />
-  </div>
+  </PublicLayout>
 </template>

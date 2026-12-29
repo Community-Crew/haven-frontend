@@ -43,6 +43,8 @@ export const applyTheme = (theme: Theme) => {
 export const applyLocale = (locale: Locale) => {
     i18n.global.locale.value = locale
     document.documentElement.lang = locale
+    // Also for the server, which sends the public pages as plain HTML.
+    document.cookie = `user-locale=${locale}; path=/; max-age=31536000; samesite=lax`
     try {
         localStorage.setItem('user-locale', locale)
     } catch {

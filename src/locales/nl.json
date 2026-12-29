@@ -171,7 +171,8 @@
     "nav": {
       "resident_login": "Inloggen voor bewoners"
     },
-    "footer_all_rights": "Alle rechten voorbehouden"
+    "footer_all_rights": "Alle rechten voorbehouden",
+    "association": "Vereniging Haven Community is een vereniging zonder winstoogmerk · KvK 42260714 · Blauwe Loper 61 A, 5612 TA Eindhoven"
   },
   "public_page": {
     "load_failed": "Deze pagina kon niet worden geladen. Probeer het later opnieuw.",

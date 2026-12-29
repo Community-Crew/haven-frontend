@@ -4,6 +4,7 @@ import LocaleSwitcher from "@/components/utils/LocaleSwitcher.vue";
 import HeaderMenu from "@/components/pages/HeaderMenu.vue";
 import PageLink from "@/components/pages/PageLink.vue";
 import { usePublicSite } from "@/composables/usePublicSite.ts";
+import { Capacitor } from "@capacitor/core";
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { useLocalized } from "@/composables/useLocalized.ts";
@@ -14,6 +15,9 @@ const localized = useLocalized();
 const router = useRouter();
 const isMobileMenuOpen = ref(false);
 const { site } = usePublicSite();
+
+// The apps only have the privacy policy of these pages, so no website menu.
+const isApp = Capacitor.isNativePlatform();
 
 const toggleMobileMenu = () => {
   isMobileMenuOpen.value = !isMobileMenuOpen.value;
@@ -34,7 +38,7 @@ const navigateHome = () => {
       </svg>
     </div>
 
-    <header class="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-6">
+    <header v-if="!isApp" class="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 md:pt-6">
       <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/50 dark:border-white/10 rounded-2xl md:rounded-3xl shadow-sm px-4 md:px-6 py-3.5 flex items-center justify-between transition-all">
 
         <div @click="navigateHome" class="flex items-center gap-2 cursor-pointer group select-none">
@@ -113,7 +117,7 @@ const navigateHome = () => {
     </header>
 
     <main class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-      <router-view />
+      <slot><router-view /></slot>
     </main>
 
     <footer class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-slate-200/40 dark:border-white/5 text-center text-xs font-semibold text-slate-400 dark:text-slate-500">
@@ -122,6 +126,9 @@ const navigateHome = () => {
           {{ localized(item, 'label') }}
         </PageLink>
       </nav>
+      <p class="mb-4 leading-relaxed text-slate-600 dark:text-slate-300">
+        {{ $t('public_layout.association') }} · <a href="mailto:crew@havencommunity.nl" class="underline underline-offset-2">crew@havencommunity.nl</a>
+      </p>
       <p>&copy; {{ new Date().getFullYear() }} {{ $t('public_layout.brand_name') }}. {{ $t('public_layout.footer_all_rights') }}.</p>
       <p class="mt-1"><BuiltBy/></p>
     </footer>

@@ -4,7 +4,7 @@ const router = useRouter();
 </script>
 
 <template>
-  <div class="min-h-screen w-screen flex flex-col items-center justify-center text-center px-6 bg-slate-50 dark:bg-slate-900 transition-colors duration-200">
+  <div class="min-h-[65vh] flex flex-col items-center justify-center text-center">
     <div class="relative mb-8 flex items-center justify-center">
       <div class="absolute inset-0 bg-slate-200 dark:bg-white/5 rounded-full blur-2xl h-28 w-28 -z-10 opacity-60"></div>
       <div class="h-24 w-24 rounded-3xl bg-white dark:bg-white/5 border border-slate-200/60 dark:border-white/10 flex items-center justify-center text-4xl shadow-sm select-none">

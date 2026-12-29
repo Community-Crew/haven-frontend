@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import {ref, watch} from 'vue'
+import {nextTick, ref, watch} from 'vue'
 import {useRouter} from 'vue-router'
 import {isAxiosError} from 'axios'
 import {publicPageService} from '@/services/publicPageService.ts'
 import type {PublicPage} from '@/types/publicPage.ts'
 import LoadingPlaceholder from '@/components/utils/LoadingPlaceholder.vue'
 import PageArticle from '@/components/pages/PageArticle.vue'
+import {showApp} from '@/utils/prerendered.ts'
 
 const props = defineProps<{ slug: string }>()
 
@@ -36,7 +37,10 @@ watch(() => props.slug, async (slug) => {
   } catch (err) {
     if (slug === props.slug) error.value = isAxiosError(err) && err.response?.status === 404 ? 'not_found' : 'failed'
   } finally {
-    if (slug === props.slug) isLoading.value = false
+    if (slug === props.slug) {
+      isLoading.value = false
+      nextTick(showApp)
+    }
   }
 }, {immediate: true})
 </script>

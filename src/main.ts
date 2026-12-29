@@ -1,11 +1,13 @@
 import {createApp} from 'vue'
 import {createPinia} from 'pinia'
 import './style.css'
+import './prerendered.css'
 
 import App from './App.vue'
 import router from './router'
 import {initKeycloak} from './services/keycloak'
 import {i18n} from "@/i18n.ts"
+import {showApp} from "@/utils/prerendered.ts"
 
 const app = createApp(App)
 
@@ -19,6 +21,8 @@ const mountApp = async () => {
     app.use(router)
     await router.isReady()
     app.mount('#app')
+    // The public pages do this themselves once loaded; never wait longer.
+    setTimeout(showApp, 5000)
 }
 
 initKeycloak()
